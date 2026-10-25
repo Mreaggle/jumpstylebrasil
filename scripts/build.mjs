@@ -265,7 +265,7 @@ function renderGoogleTag() {
 
 function renderCredit(language) {
   const label = language === "en" ? "Developed &amp; Powered-By" : "Desenvolvido e sustentado por";
-  const handle = language === "en" ? "@Mreaggle" : "@Mreggle";
+  const handle = "@Mreaggle";
   return `<div class="site-credit"><p>${label} <a href="https://instagram.com/mreaggle" target="_blank" rel="noopener noreferrer">${handle}</a></p></div>`;
 }
 

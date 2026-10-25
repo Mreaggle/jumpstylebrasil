@@ -18,7 +18,7 @@ for (const page of siteData.pages) {
   if (!html.includes("data-menu-button")) errors.push(`Menu mobile ausente: ${page.route}`);
   if (html.includes("Texto original preservado") || html.includes("Registro original")) errors.push(`Texto de bastidor exposto: ${page.route}`);
   const expectedCredit = page.route === "/JUN/" ? "Developed &amp; Powered-By" : "Desenvolvido e sustentado por";
-  const expectedHandle = page.route === "/JUN/" ? "@Mreaggle" : "@Mreggle";
+  const expectedHandle = "@Mreaggle";
   if (!html.includes(expectedCredit) || !html.includes(`>${expectedHandle}</a>`) || !html.includes('href="https://instagram.com/mreaggle"')) errors.push(`Credito de desenvolvimento ausente ou incorreto: ${page.route}`);
   if (html.indexOf('class="site-credit"') < html.lastIndexOf("</footer>")) errors.push(`Credito deve ficar abaixo do rodape: ${page.route}`);
 }
@@ -129,7 +129,7 @@ if (!mainJs.includes("createRoadmapImage") || !mainJs.includes('meu-roadmap-jump
 
 if (!fs.existsSync("dist/404.html")) errors.push("404.html ausente");
 const notFound = fs.existsSync("dist/404.html") ? fs.readFileSync("dist/404.html", "utf8") : "";
-if (!notFound.includes("Desenvolvido e sustentado por") || !notFound.includes(">@Mreggle</a>") || notFound.indexOf('class="site-credit"') < notFound.lastIndexOf("</footer>")) errors.push("Credito de desenvolvimento ausente ou fora do lugar na pagina 404");
+if (!notFound.includes("Desenvolvido e sustentado por") || !notFound.includes(">@Mreaggle</a>") || notFound.indexOf('class="site-credit"') < notFound.lastIndexOf("</footer>")) errors.push("Credito de desenvolvimento ausente ou fora do lugar na pagina 404");
 if (fs.existsSync("dist/reference-renders")) errors.push("Evidencias internas copiadas para o site publico");
 
 if (errors.length) {
