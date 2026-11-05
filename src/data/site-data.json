@@ -223,7 +223,7 @@
       { "order": 20, "name": "Dannyux", "grade": "revelator", "active": false, "titles": ["desertor"] },
       { "order": 21, "name": "Jads0nz", "grade": "revelator", "active": true, "titles": [] },
       { "order": 22, "name": "Figura", "grade": "revelator", "active": true, "titles": ["praetor"] },
-      { "order": 23, "name": "Nakpov", "grade": "revelator", "active": false, "titles": ["desertor"] },
+      { "order": 23, "name": "Nakpov", "grade": "revelator", "active": true, "titles": [] },
       { "order": 24, "name": "Icro", "grade": "neophytus", "active": true, "titles": ["praetor"] },
       { "order": 25, "name": "Davz", "grade": "neophytus", "active": true, "titles": [] },
       { "order": 26, "name": "C0mila", "grade": "revelator", "active": true, "titles": ["praetor"] },

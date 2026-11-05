@@ -17,11 +17,14 @@ for (const route of ["/", "/all-star/", "/historia/", "/como-dancar/", "/roadmap
 }
 
 if (siteData.fbsTeam.members.length !== 28) errors.push("Registro FBS deve conter 28 membros");
-if (siteData.fbsTeam.members.filter((member) => member.active).length !== 21) errors.push("Registro FBS deve conter 21 membros ativos");
-if (siteData.fbsTeam.members.filter((member) => !member.active).length !== 7) errors.push("Registro FBS deve conter 7 desertores");
+if (siteData.fbsTeam.members.filter((member) => member.active).length !== 22) errors.push("Registro FBS deve conter 22 membros ativos");
+if (siteData.fbsTeam.members.filter((member) => !member.active).length !== 6) errors.push("Registro FBS deve conter 6 desertores");
 const blackzin = siteData.fbsTeam.members.find((member) => member.name === "Blackzin");
 if (!blackzin) errors.push("Blackzin ausente do registro FBS");
 if (blackzin?.active || !blackzin?.titles.includes("desertor")) errors.push("Blackzin deve constar como desertor inativo na FBS");
+const nakpov = siteData.fbsTeam.members.find((member) => member.name === "Nakpov");
+if (!nakpov) errors.push("Nakpov ausente do registro FBS");
+if (!nakpov?.active || nakpov?.titles.includes("desertor")) errors.push("Nakpov deve constar como membro ativo e sem o titulo de desertor na FBS");
 if (!fs.existsSync("fbs.png")) errors.push("Brasao FBS ausente na raiz");
 if (!fs.existsSync("JUN LOGO.png")) errors.push("Logo JUN ausente na raiz");
 if (!fs.existsSync("src/assets/fonts/PixelOperator.woff") || !fs.existsSync("src/assets/fonts/PixelOperator-Bold.woff")) errors.push("Fonte Pixel Operator ausente");

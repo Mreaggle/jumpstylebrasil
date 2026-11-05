@@ -59,6 +59,9 @@ if (!fbs.includes("A Fênix deixa rastro")) errors.push("Mascote Fenix ausente d
 if (!/fbs-member is-desertor[\s\S]*fbs-status is-out[\s\S]*<strong>Blackzin<\/strong><small>Desertor<\/small>/.test(fbs)) {
   errors.push("Blackzin deve aparecer com status visual de desertor no registro FBS");
 }
+if (!/fbs-member is-active[\s\S]*fbs-status is-online[\s\S]*<strong>Nakpov<\/strong><small>Na formação<\/small>/.test(fbs)) {
+  errors.push("Nakpov deve aparecer como membro ativo no registro FBS");
+}
 
 const jun = fs.readFileSync("dist/JUN/index.html", "utf8");
 if (!jun.includes('<html lang="en">') || !jun.includes('class="jun-page"')) errors.push("Tema exclusivo em ingles da JUN ausente");
