@@ -31,6 +31,7 @@ const groups = (selector) => [...document.querySelectorAll(selector)].map((eleme
 const chapters = groups("[data-jun-chapter]");
 const years = groups("[data-jun-full-year]");
 const fullEras = [...document.querySelectorAll("[data-jun-full-era]")];
+const players = [...document.querySelectorAll("[data-jun-player]")];
 
 const initial = new URLSearchParams(location.search);
 query.value = initial.get("q") ?? "";
@@ -100,7 +101,19 @@ function updateTimeline() {
       bestList.append(item);
     }
   }
+  players.forEach(syncPlayer);
 }
+
+function syncPlayer(slot) {
+  if (slot.closest("[hidden], details:not([open])")) {
+    if (slot.firstElementChild) slot.replaceChildren();
+  }
+  else if (!slot.firstElementChild) slot.append(slot.nextElementSibling.content.cloneNode(true));
+}
+
+document.addEventListener("toggle", ({ target }) => {
+  if (target.matches("[data-jun-media], [data-jun-full-year]")) target.querySelectorAll("[data-jun-player]").forEach(syncPlayer);
+}, true);
 
 function countLabel(count, singular, plural = `${singular}s`) {
   return `${count} ${count === 1 ? singular : plural}`;

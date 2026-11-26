@@ -35,6 +35,7 @@ O build final fica em `dist/`.
 - `src/data/global-timeline.md`: copia gerada da timeline canonica; nao deve ser editada manualmente.
 - `src/data/jun-research.json` e `src/generated/`: países por registro, índice de vídeo, busca e parser sincronizados a partir da JUN.
 - `src/data/archive-media.json`: mídia selecionada para as eras da JUN, galerias, créditos e licenças.
+- `src/data/jun-media.json`: imagens e players conferidos nas fontes da JUN, com vínculos pelos IDs estáveis do registro completo. Os vídeos do índice canônico também entram automaticamente pelo URL citado. O build usa o catálogo local e dispensa consultar as fontes novamente.
 - `src/data/history.json`: artigo enciclopédico em português, com seções e referências numeradas.
 - `src/styles/site.css`: tokens visuais e UI responsiva.
 - `src/scripts/main.js`: interacoes locais.

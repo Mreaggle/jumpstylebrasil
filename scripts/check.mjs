@@ -1,8 +1,12 @@
 import crypto from "node:crypto";
 import fs from "node:fs";
+import { parseGlobalTimeline } from "../src/generated/jun-timeline.mjs";
+import { sourceKey, youtubeId } from "../src/generated/jun-search.mjs";
 
 const siteData = readJson("src/data/site-data.json");
 const junData = readJson("src/data/jun-data.json");
+const junResearch = readJson("src/data/jun-research.json");
+const junMedia = readJson("src/data/jun-media.json");
 const translationData = readJson("src/data/translation-languages.json");
 const globalTimeline = fs.readFileSync("src/data/global-timeline.md", "utf8");
 const originalContent = readJson("src/data/original-content.json");
@@ -51,6 +55,27 @@ if (!junData.figures.some((figure) => figure.name === "Mr. Covin" && figure.code
 if (junData.figures.some((figure) => figure.note.startsWith("Community-indexed figure"))) errors.push("Key Figures nao pode exibir comentarios genericos no frontend");
 for (const event of junData.timeline) {
   if (!event.year || !event.country || !event.title || !event.text || !event.url || !event.impact) errors.push(`Marco JUN incompleto ou sem avaliacao de impacto: ${event.title || "sem titulo"}`);
+}
+
+const junIds = new Set(parseGlobalTimeline(globalTimeline).events.map(({ id }) => id));
+const isPublicMediaUrl = (url) => /^https:\/\//.test(url) && Boolean(sourceKey(url));
+const junVideoSources = new Set(Object.keys(junMedia.videos).map(sourceKey));
+const junMediaSources = new Set(Object.keys(junMedia.sources).map(sourceKey));
+function isKnownVideo(url) {
+  return junVideoSources.has(sourceKey(url)) || Object.hasOwn(junResearch.videos, youtubeId(url));
+}
+for (const [url, { image, videos = [] }] of Object.entries(junMedia.sources)) {
+  if (!isPublicMediaUrl(url) || videos.some((video) => !isKnownVideo(video)) || (!image && !videos.length)) errors.push(`Fonte de mídia JUN inválida: ${url}`);
+  if (image && (!isPublicMediaUrl(image.url) || !image.caption || ![image.width, image.height].every((size) => Number.isInteger(size) && size > 0))) errors.push(`Imagem JUN inválida: ${url}`);
+}
+for (const [url, { title, embed, file }] of Object.entries(junMedia.videos)) {
+  if (!isPublicMediaUrl(url) || !title || (!youtubeId(url) && (Boolean(embed) === Boolean(file) || !isPublicMediaUrl(embed ?? file)))) errors.push(`Vídeo JUN inválido: ${url}`);
+}
+for (const [id, urls] of Object.entries(junMedia.records)) {
+  if (!junIds.has(id) || urls.some((url) => !isPublicMediaUrl(url) || (!junMediaSources.has(sourceKey(url)) && !isKnownVideo(url)))) errors.push(`Mídia JUN sem vínculo verificável no registro ${id}`);
+}
+for (const id of Object.values(junMedia.highlights)) {
+  if (!junIds.has(id)) errors.push(`Destaque de mídia JUN vinculado a um registro inexistente: ${id}`);
 }
 
 for (const page of originalContent.pages) {

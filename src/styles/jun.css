@@ -118,10 +118,18 @@
 .jun-record-links a { display: inline-flex; gap: .23rem; align-items: baseline; min-height: 38px; padding: .32rem 0; overflow-wrap: anywhere; color: var(--jun-cyan); font-size: .91rem; font-weight: 600; text-underline-offset: .18em; }
 .jun-record-links .jun-permalink { margin-left: auto; color: var(--jun-muted); text-decoration: none; }
 .jun-record-links a:hover { color: var(--jun-text); }
-.jun-record-media summary { display: flex; gap: .45rem; align-items: center; width: fit-content; min-height: 38px; color: var(--jun-cyan); font-size: .91rem; cursor: pointer; }
+.jun-record-media summary { display: flex; gap: .45rem; align-items: center; width: fit-content; min-height: 40px; padding-inline: .45rem; border-radius: 4px; color: var(--jun-cyan); font-size: .91rem; font-weight: 650; cursor: pointer; }
 .jun-record-media summary::-webkit-details-marker { display: none; }
+.jun-record-media summary:hover { background: var(--jun-blue); }
 .jun-record-media[open] summary { color: var(--jun-green); }
+.jun-record-media:not([open]) summary span:last-child,
+.jun-record-media[open] summary span:first-of-type { display: none; }
 .jun-record-media > div { display: grid; gap: .75rem; max-width: 620px; padding: .25rem 0 .75rem; }
+.jun-record-image > div { max-width: 350px; }
+.jun-page [data-jun-player]:empty { display: none; }
+.jun-video-poster { position: absolute; width: 100%; height: 100%; object-fit: cover; }
+.jun-page .archive-video-frame video { display: block; width: 100%; height: 100%; }
+.jun-page .jun-portrait-video { max-width: 440px; margin-inline: auto; aspect-ratio: 4 / 5; }
 
 .jun-full-archive { max-width: 920px; margin-inline: auto; }
 .jun-full-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem 1rem; color: var(--jun-muted); }

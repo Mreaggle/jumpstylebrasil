@@ -2,7 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { execFileSync } from "node:child_process";
 import { markdownLinks, parseGlobalTimeline, timelineText } from "../src/generated/jun-timeline.mjs";
-import { compileQuery, countrySearchNames, indexFields, searchScore, sourceKey } from "../src/generated/jun-search.mjs";
+import { compileQuery, countrySearchNames, indexFields, searchScore, sourceKey, youtubeId } from "../src/generated/jun-search.mjs";
 
 const siteData = JSON.parse(fs.readFileSync("src/data/site-data.json", "utf8"));
 const junData = JSON.parse(fs.readFileSync("src/data/jun-data.json", "utf8"));
@@ -98,7 +98,18 @@ for (const country of junData.countries) {
 for (const filter of ["search", "country", "era", "source-filter", "media-filter"]) {
   if (!jun.includes(`data-jun-${filter}`)) errors.push(`Filtro da timeline JUN ausente: ${filter}`);
 }
-if (!jun.includes('data-archive-video="AxL1BJcTx00"') || jun.includes('data-archive-video="B4FP-ACzWks"') || jun.includes('src="https://www.youtube-nocookie.com/embed/')) errors.push("Facades de vídeos da JUN incorretas ou player carregado antes da interação");
+const junExhibition = jun.slice(jun.indexOf('id="jun-curated-timeline"'), jun.indexOf('id="complete-archive"'));
+if (!junExhibition.includes('data-jun-media open') || !junExhibition.includes('src="https://www.youtube-nocookie.com/embed/AxL1BJcTx00') || jun.includes('/embed/B4FP-ACzWks') || junExhibition.includes("Watch video")) errors.push("Vídeos da exposição JUN devem iniciar abertos e corresponder à fonte");
+const renderedJunRecords = new Map([...jun.matchAll(/<li class="jun-full-record" id="jun-record-(\d+)"([^>]*>[\s\S]*?)<\/li>/g)].map(([, id, markup]) => [id, markup]));
+for (const [id, marker] of [["197", "/embed/otrfSJ7DMVI"], ["290", "Jumpstyle Revolution, EP cover"], ["292", "/embed/NgykUNCFTI0"]]) {
+  const record = renderedJunRecords.get(id);
+  if (!record?.includes(marker) || !record.includes('data-record-media="true"') || !record.includes("Show image") || record.includes("data-jun-media open")) errors.push(`Mídia esperada ausente no registro completo JUN ${id}`);
+}
+for (const event of fullTimelineEvents) {
+  const videos = [...markdownLinks(event.markdown)].map(({ url }) => youtubeId(url)).filter((id) => Object.hasOwn(junResearch.videos, id));
+  const record = renderedJunRecords.get(event.id);
+  if (videos.some((id) => !record?.includes(`/embed/${id}?rel=0`)) || (videos.length && !record?.includes("Show video"))) errors.push(`Vídeo citado ausente no registro completo JUN ${event.id}`);
+}
 if (!jun.includes('assets/archive/koefnoen-2007.webp') || !jun.includes('creativecommons.org/licenses/by/2.0/')) errors.push("Fotografia de arquivo da JUN sem crédito ou licença");
 if (!jun.includes('"@type":"CollectionPage"') || !jun.includes('"@type":"ItemList"')) errors.push("Dados estruturados da JUN ausentes");
 if (!jun.includes('<link rel="canonical" href="https://jumpstyle.com.br/JUN/">')) errors.push("Canonical da JUN incorreto");

@@ -10,6 +10,7 @@ const siteData = readJson("src/data/site-data.json");
 const junData = readJson("src/data/jun-data.json");
 const junResearch = readJson("src/data/jun-research.json");
 const archiveMedia = readJson("src/data/archive-media.json");
+const junMedia = readJson("src/data/jun-media.json");
 const historyData = readJson("src/data/history.json");
 const translationData = readJson("src/data/translation-languages.json");
 const globalTimelineMarkdown = fs.readFileSync(path.join(root, "src/data/global-timeline.md"), "utf8");
@@ -33,6 +34,13 @@ const assetVersion = crypto.createHash("sha256")
 const originalByPage = new Map(originalContent.pages.map((page) => [page.page, page]));
 const junCountries = new Map(junData.countries.map((country) => [country.code, country]));
 const countryCodes = new Set(junData.countries.map((country) => country.code));
+const junMediaBySource = new Map(Object.entries(junMedia.sources).map(([url, entry]) => [sourceKey(url), { ...entry, url }]));
+const junVideoBySource = new Map(Object.entries(junMedia.videos).map(([url, entry]) => [sourceKey(url), entry]));
+const junRecordMedia = new Map(globalTimeline.events.map(({ id, markdown }) => {
+  const citationUrls = [...markdownLinks(markdown)].map(({ url }) => url);
+  const sourceUrls = [...(junMedia.records[id] ?? []), ...citationUrls];
+  return [id, collectJunMedia(sourceUrls, archiveMedia.recordImages[id])];
+}));
 
 fs.rmSync(dist, { recursive: true, force: true });
 fs.mkdirSync(dist, { recursive: true });
@@ -621,7 +629,8 @@ function renderJunChapter(era) {
   const chapter = archiveMedia.chapters[era.id];
   const recordId = chapter.record ?? globalTimeline.events.find((event) => [...markdownLinks(event.markdown)].some(({ url }) => sourceKey(url) === sourceKey(chapter.recordSource)))?.id;
   if (!recordId || !Object.hasOwn(junResearch.recordCountries, recordId)) throw new Error(`Unknown exhibit record for ${era.id}`);
-  const artifact = chapter.image ? renderArchiveImage(chapter.image, "en") : renderArchiveVideo(chapter.video, "en");
+  const video = chapter.video && junVideo(youtubeUrl(chapter.video));
+  const artifact = chapter.image ? renderArchiveImage(chapter.image, "en") : video ? renderJunVideo(video) : renderArchiveVideo(chapter.video, "en");
   return `<section class="jun-chapter" data-jun-chapter>
     <div class="jun-chapter-intro">
       <div><p class="jun-section-code">${escapeHtml(era.label)} · ${escapeHtml(era.years)}</p><h3>${escapeHtml(chapter.title)}</h3><p>${escapeHtml(chapter.text)}</p><a class="jun-text-link" href="#jun-record-${recordId}">Explore the record <span aria-hidden="true">→</span></a></div>
@@ -633,12 +642,13 @@ function renderJunChapter(era) {
 
 function renderJunFullTimeline() {
   const anchoredYears = new Set();
+  const mediaCount = [...junRecordMedia.values()].filter(({ images, videos }) => images.length || videos.length).length;
   const eras = globalTimeline.eras.map((era) => `<section class="jun-full-era" data-jun-full-era>
     <h3>${escapeHtml(era.title)}</h3>
     ${era.years.map((year) => renderJunFullYear(year, anchoredYears)).join("")}
   </section>`).join("");
   return `<div class="jun-full-head">
-    <p>Complete transcription of the community timeline, including historical context and entries still awaiting public evidence.</p>
+    <p>Open a year to browse the complete timeline. ${mediaCount} records include source images or videos.</p>
     <a class="jun-text-link" href="${sitePath("JUN/global-timeline.md")}">Read the Markdown source <span aria-hidden="true">↗</span></a>
   </div>
   <details class="jun-year-menu"><summary>Jump to a year</summary><nav aria-label="Complete timeline years">${[...anchoredYears].map((year) => `<a href="#jun-full-${year}">${year}</a>`).join("")}</nav></details>
@@ -665,19 +675,20 @@ function renderJunFullRecord(event) {
   const countries = junResearch.recordCountries[event.id];
   if (!countries) throw new Error(`Missing country assignments for record ${event.id}`);
   const codes = countries.length ? countries : ["GLOBAL"];
-  const videos = recordVideos(links.map(({ url }) => url));
-  const images = archiveMedia.recordImages[event.id] ?? [];
-  const linked = links.some(({ url }) => /^https?:\/\//.test(url));
+  const media = junRecordMedia.get(event.id);
+  const supplemental = (junMedia.records[event.id] ?? []).filter((url) => !links.some((link) => sourceKey(link.url) === sourceKey(url)));
+  const citations = [...links, ...supplemental.map((url) => ({ url, text: sourceHost(url) }))];
+  const linked = citations.some(({ url }) => /^https?:\/\//.test(url));
   const title = text.split(/(?<=[.!?])\s/)[0];
-  return `<li class="jun-full-record" id="jun-record-${event.id}" ${junSearchAttributes("complete", { title, text, date: event.month, year: event.year, end: event.end, era: junEraForYear(Number(event.year)), codes, links, linked, hasMedia: videos.length + images.length > 0 })}>
+  return `<li class="jun-full-record" id="jun-record-${event.id}" ${junSearchAttributes("complete", { title, text, date: event.month, year: event.year, end: event.end, era: junEraForYear(Number(event.year)), codes, links: citations, linked, hasMedia: media.images.length + media.videos.length > 0 })}>
     <div class="jun-record-meta"><span>${escapeHtml(event.month)}</span>${countries.length ? `<span>${renderJunCountryNames(countries)}</span>` : ""}</div>
     <p class="jun-record-text">${renderTimelineText(event.markdown)}</p>
-    <div class="jun-record-links">${links.map((link) => {
+    <div class="jun-record-links">${citations.map((link) => {
       const href = timelineHref(link.url);
       const label = link.text.length <= 60 ? link.text.replace(/[.。]$/, "") : sourceHost(href);
       return `<a href="${escapeHtml(href)}" target="_blank" rel="noopener noreferrer">${escapeHtml(label)} <span aria-hidden="true">↗</span></a>`;
     }).join("")}<a class="jun-permalink" href="#jun-record-${event.id}" aria-label="Permanent link to record ${event.id}">#${event.id}</a></div>
-    ${renderRecordMedia(videos, images)}
+    ${renderJunRecordMedia(media)}
   </li>`;
 }
 
@@ -716,11 +727,18 @@ function junSearchAttributes(view, { title, text, date, year, end = year, era, c
 
 function renderJunEvent(event) {
   const id = `${event.year}-${slug(event.title)}`;
-  const videos = recordVideos([event.url], archiveMedia.highlights[id]);
+  const extras = (archiveMedia.highlights[id] ?? []).map(youtubeUrl);
+  const media = collectJunMedia([...extras, event.url]);
+  const linkedRecord = junRecordMedia.get(junMedia.highlights[id]);
+  if (linkedRecord) {
+    if (!media.images.length || media.images[0].videoStill) media.images = linkedRecord.images.length ? linkedRecord.images : media.images;
+    media.videos = uniqueJunVideos([...media.videos, ...linkedRecord.videos]);
+  }
+  media.videos = media.videos.slice(0, 1);
   const codes = event.code.split(" ");
   const fields = junSearchAttributes("curated", {
     title: event.title, text: `${event.text} ${event.impact}`, date: event.date, year: event.year, era: event.era,
-    codes, links: [{ url: event.url, text: event.source }], linked: true, hasMedia: videos.length > 0
+    codes, links: [{ url: event.url, text: event.source }], linked: true, hasMedia: media.images.length + media.videos.length > 0
   });
   return `<article class="jun-event" id="jun-highlight-${id}" ${fields}>
     <time class="jun-event-year" datetime="${event.year}">${event.year}</time>
@@ -729,19 +747,80 @@ function renderJunEvent(event) {
       <h4>${escapeHtml(event.title)}</h4><p class="jun-event-description">${escapeHtml(event.text)}</p>
       <p class="jun-event-impact"><strong>Why it matters</strong> ${escapeHtml(event.impact)}</p>
       <div class="jun-record-links"><a href="${escapeHtml(event.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(event.source)} <span aria-hidden="true">↗</span></a><a class="jun-permalink" href="#jun-highlight-${id}" aria-label="Permanent link to this highlight">#</a></div>
-      ${renderRecordMedia(videos)}
+      ${renderJunRecordMedia(media, { expanded: true })}
     </div>
   </article>`;
 }
 
-function recordVideos(urls, extraIds = []) {
-  return [...new Set([...extraIds, ...urls.map(youtubeId)])].filter((id) => Object.hasOwn(junResearch.videos, id));
+function youtubeUrl(id) {
+  return `https://www.youtube.com/watch?v=${id}`;
 }
 
-function renderRecordMedia(videos, images = []) {
-  if (!videos.length && !images.length) return "";
-  const label = images.length && videos.length ? "View media" : images.length ? "View image" : videos.length === 1 ? "Watch video" : `Watch ${videos.length} videos`;
-  return `<details class="jun-record-media"><summary>${icon(videos.length ? "play" : "archive")}${label}</summary><div>${images.map((id) => renderArchiveImage(id, "en")).join("")}${videos.map((id) => renderArchiveVideo(id, "en")).join("")}</div></details>`;
+function junVideo(url) {
+  const id = youtubeId(url);
+  const entry = junVideoBySource.get(sourceKey(url)) ?? junResearch.videos[id];
+  if (!entry) return undefined;
+  if (id) {
+    const source = youtubeUrl(id);
+    return {
+      ...entry, source, embed: `https://www.youtube-nocookie.com/embed/${id}?rel=0`,
+      image: { url: `https://i.ytimg.com/vi/${id}/hqdefault.jpg`, width: 480, height: 360,
+        caption: `Video thumbnail: ${entry.title}`, credit: entry.channel, source, videoStill: true },
+    };
+  }
+  const picture = junMediaBySource.get(sourceKey(url));
+  const image = picture?.image ? { ...picture.image, source: picture.url, videoStill: true } : undefined;
+  return { ...entry, source: url, image };
+}
+
+function uniqueJunVideos(videos) {
+  return [...new Map(videos.map((video) => [sourceKey(video.source), video])).values()];
+}
+
+function collectJunMedia(urls, localImages = []) {
+  const sources = urls.map((url) => junMediaBySource.get(sourceKey(url))).filter(Boolean);
+  const videos = uniqueJunVideos([...urls, ...sources.flatMap(({ videos = [] }) => videos)].map(junVideo).filter(Boolean));
+  const images = localImages.map((id) => ({ id }));
+  if (!images.length) {
+    const source = sources.find(({ image }) => image);
+    const poster = videos.find(({ image }) => image)?.image;
+    if (source) images.push({ ...source.image, source: source.url });
+    else if (poster) images.push(poster);
+  }
+  return { images, videos };
+}
+
+function renderJunRecordMedia({ images, videos }, { expanded = false } = {}) {
+  function disclosure(kind, items, render) {
+    if (!items.length) return "";
+    const label = items.length === 1 ? kind : `${kind}s`;
+    const open = expanded && kind === "video" ? " open" : "";
+    return `<details class="jun-record-media jun-record-${kind}" data-jun-media${open}><summary>${icon(kind === "video" ? "play" : "archive")}<span>Show ${label}</span><span>Hide ${label}</span></summary><div>${items.map(render).join("")}</div></details>`;
+  }
+  const image = disclosure("image", images, renderJunImage);
+  const video = disclosure("video", videos, renderJunVideo);
+  return expanded ? video + image : image + video;
+}
+
+function renderJunImage(image) {
+  if (image.id) return renderArchiveImage(image.id, "en");
+  return `<figure class="archive-media archive-photo">
+    <img src="${escapeHtml(image.url)}" alt="${escapeHtml(image.alt ?? image.caption)}" width="${image.width}" height="${image.height}" loading="lazy" decoding="async">
+    <figcaption><strong>${escapeHtml(image.caption)}</strong><a href="${escapeHtml(image.source)}" target="_blank" rel="noopener noreferrer">${escapeHtml(image.credit ?? sourceHost(image.source))} ↗</a></figcaption>
+  </figure>`;
+}
+
+function renderJunVideo(video) {
+  const title = escapeHtml(video.title);
+  const poster = video.image;
+  const preview = !video.file && poster ? `<img class="jun-video-poster" src="${escapeHtml(poster.url)}" width="${poster.width}" height="${poster.height}" alt="" loading="lazy" decoding="async">` : "";
+  const player = video.file
+    ? `<video aria-label="${title}" controls playsinline preload="none"${poster ? ` poster="${escapeHtml(poster.url)}"` : ""} src="${escapeHtml(video.file)}"></video>`
+    : `<iframe title="${title}" loading="lazy" src="${escapeHtml(video.embed)}" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`;
+  return `<figure class="archive-media archive-video">
+    <div class="archive-video-frame${video.portrait ? " jun-portrait-video" : ""}" data-jun-player></div><template>${preview}${player}</template>
+    <figcaption><strong>${title}</strong><span>${video.channel ? `${escapeHtml(video.channel)} · ` : ""}<a href="${escapeHtml(video.source)}" target="_blank" rel="noopener noreferrer">Open video source ↗</a></span></figcaption>
+  </figure>`;
 }
 
 function renderArchiveVideo(id, language, caption = "") {
