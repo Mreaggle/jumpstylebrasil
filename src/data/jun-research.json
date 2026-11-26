@@ -1,0 +1,1509 @@
+{
+  "reviewedThrough": "2026-11-26",
+  "countryStatus": {
+    "AF": "research-needed",
+    "AX": "research-needed",
+    "AL": "research-needed",
+    "DZ": "research-needed",
+    "AS": "research-needed",
+    "AD": "research-needed",
+    "AO": "research-needed",
+    "AI": "research-needed",
+    "AQ": "research-needed",
+    "AG": "research-needed",
+    "AR": "research-in-progress",
+    "AM": "research-needed",
+    "AW": "research-needed",
+    "AU": "research-needed",
+    "AT": "research-needed",
+    "AZ": "research-needed",
+    "BS": "research-needed",
+    "BH": "research-needed",
+    "BD": "research-needed",
+    "BB": "research-needed",
+    "BY": "research-needed",
+    "BE": "research-in-progress",
+    "BZ": "research-needed",
+    "BJ": "research-needed",
+    "BM": "research-needed",
+    "BT": "research-needed",
+    "BO": "research-needed",
+    "BQ": "research-needed",
+    "BA": "research-needed",
+    "BW": "research-needed",
+    "BV": "research-needed",
+    "BR": "research-in-progress",
+    "IO": "research-needed",
+    "BN": "research-needed",
+    "BG": "research-in-progress",
+    "BF": "research-needed",
+    "BI": "research-needed",
+    "CV": "research-needed",
+    "KH": "research-needed",
+    "CM": "research-needed",
+    "CA": "research-needed",
+    "KY": "research-needed",
+    "CF": "research-needed",
+    "TD": "research-needed",
+    "CL": "research-in-progress",
+    "CN": "research-needed",
+    "CX": "research-needed",
+    "CC": "research-needed",
+    "CO": "research-in-progress",
+    "KM": "research-needed",
+    "CG": "research-needed",
+    "CD": "research-needed",
+    "CK": "research-needed",
+    "CR": "research-needed",
+    "CI": "research-needed",
+    "HR": "research-needed",
+    "CU": "research-needed",
+    "CW": "research-needed",
+    "CY": "research-needed",
+    "CZ": "research-in-progress",
+    "DK": "research-needed",
+    "DJ": "research-needed",
+    "DM": "research-needed",
+    "DO": "research-needed",
+    "EC": "research-needed",
+    "EG": "research-needed",
+    "SV": "research-needed",
+    "GQ": "research-needed",
+    "ER": "research-needed",
+    "EE": "research-needed",
+    "SZ": "research-needed",
+    "ET": "research-needed",
+    "FK": "research-needed",
+    "FO": "research-needed",
+    "FJ": "research-needed",
+    "FI": "research-needed",
+    "FR": "research-in-progress",
+    "GF": "research-needed",
+    "PF": "research-needed",
+    "TF": "research-needed",
+    "GA": "research-needed",
+    "GM": "research-needed",
+    "GE": "research-needed",
+    "DE": "research-in-progress",
+    "GH": "research-needed",
+    "GI": "research-needed",
+    "GR": "research-needed",
+    "GL": "research-needed",
+    "GD": "research-needed",
+    "GP": "research-needed",
+    "GU": "research-needed",
+    "GT": "research-needed",
+    "GG": "research-needed",
+    "GN": "research-needed",
+    "GW": "research-needed",
+    "GY": "research-needed",
+    "HT": "research-needed",
+    "HM": "research-needed",
+    "VA": "research-needed",
+    "HN": "research-needed",
+    "HK": "research-needed",
+    "HU": "research-in-progress",
+    "IS": "research-needed",
+    "IN": "research-in-progress",
+    "ID": "research-in-progress",
+    "IR": "research-needed",
+    "IQ": "research-needed",
+    "IE": "research-needed",
+    "IM": "research-needed",
+    "IL": "research-needed",
+    "IT": "research-in-progress",
+    "JM": "research-needed",
+    "JP": "research-in-progress",
+    "JE": "research-needed",
+    "JO": "research-needed",
+    "KZ": "research-needed",
+    "KE": "research-needed",
+    "KI": "research-needed",
+    "KP": "research-needed",
+    "KR": "research-needed",
+    "XK": "research-needed",
+    "KW": "research-needed",
+    "KG": "research-needed",
+    "LA": "research-needed",
+    "LV": "research-needed",
+    "LB": "research-needed",
+    "LS": "research-needed",
+    "LR": "research-needed",
+    "LY": "research-needed",
+    "LI": "research-needed",
+    "LT": "research-in-progress",
+    "LU": "research-needed",
+    "MO": "research-needed",
+    "MG": "research-needed",
+    "MW": "research-needed",
+    "MY": "research-in-progress",
+    "MV": "research-needed",
+    "ML": "research-needed",
+    "MT": "research-needed",
+    "MH": "research-needed",
+    "MQ": "research-needed",
+    "MR": "research-needed",
+    "MU": "research-needed",
+    "YT": "research-needed",
+    "MX": "research-in-progress",
+    "FM": "research-needed",
+    "MD": "research-needed",
+    "MC": "research-needed",
+    "MN": "research-needed",
+    "ME": "research-needed",
+    "MS": "research-needed",
+    "MA": "research-needed",
+    "MZ": "research-needed",
+    "MM": "research-needed",
+    "NA": "research-needed",
+    "NR": "research-needed",
+    "NP": "research-needed",
+    "NL": "research-in-progress",
+    "NC": "research-needed",
+    "NZ": "research-needed",
+    "NI": "research-needed",
+    "NE": "research-needed",
+    "NG": "research-needed",
+    "NU": "research-needed",
+    "NF": "research-needed",
+    "MK": "research-needed",
+    "MP": "research-needed",
+    "NO": "research-needed",
+    "OM": "research-needed",
+    "PK": "research-needed",
+    "PW": "research-needed",
+    "PS": "research-needed",
+    "PA": "research-needed",
+    "PG": "research-needed",
+    "PY": "research-needed",
+    "PE": "research-needed",
+    "PH": "research-needed",
+    "PN": "research-needed",
+    "PL": "research-in-progress",
+    "PT": "research-needed",
+    "PR": "research-needed",
+    "QA": "research-needed",
+    "RE": "research-needed",
+    "RO": "research-needed",
+    "RU": "research-in-progress",
+    "RW": "research-needed",
+    "BL": "research-needed",
+    "SH": "research-needed",
+    "KN": "research-needed",
+    "LC": "research-needed",
+    "MF": "research-needed",
+    "PM": "research-needed",
+    "VC": "research-needed",
+    "WS": "research-needed",
+    "SM": "research-needed",
+    "ST": "research-needed",
+    "SA": "research-needed",
+    "SN": "research-needed",
+    "RS": "research-needed",
+    "SC": "research-needed",
+    "SL": "research-needed",
+    "SG": "research-needed",
+    "SX": "research-needed",
+    "SK": "research-needed",
+    "SI": "research-needed",
+    "SB": "research-needed",
+    "SO": "research-needed",
+    "ZA": "research-needed",
+    "GS": "research-needed",
+    "SS": "research-needed",
+    "ES": "research-in-progress",
+    "LK": "research-needed",
+    "SD": "research-needed",
+    "SR": "research-needed",
+    "SJ": "research-needed",
+    "SE": "research-needed",
+    "CH": "research-in-progress",
+    "SY": "research-needed",
+    "TW": "research-needed",
+    "TJ": "research-needed",
+    "TZ": "research-needed",
+    "TH": "research-needed",
+    "TL": "research-needed",
+    "TG": "research-needed",
+    "TK": "research-needed",
+    "TO": "research-needed",
+    "TT": "research-needed",
+    "TN": "research-needed",
+    "TR": "research-needed",
+    "TM": "research-needed",
+    "TC": "research-needed",
+    "TV": "research-needed",
+    "UG": "research-needed",
+    "UA": "research-in-progress",
+    "AE": "research-needed",
+    "GB": "research-in-progress",
+    "US": "research-in-progress",
+    "UM": "research-needed",
+    "UY": "research-needed",
+    "UZ": "research-needed",
+    "VU": "research-needed",
+    "VE": "research-needed",
+    "VN": "research-needed",
+    "VG": "research-needed",
+    "VI": "research-needed",
+    "WF": "research-needed",
+    "EH": "research-needed",
+    "YE": "research-needed",
+    "ZM": "research-needed",
+    "ZW": "research-needed"
+  },
+  "recordCountries": {
+    "100": [
+      "DE",
+      "PL",
+      "RU"
+    ],
+    "101": [
+      "AT"
+    ],
+    "102": [
+      "RU"
+    ],
+    "103": [],
+    "104": [
+      "DE",
+      "NL"
+    ],
+    "105": [
+      "PL"
+    ],
+    "106": [
+      "HU"
+    ],
+    "107": [],
+    "108": [
+      "RU"
+    ],
+    "109": [],
+    "110": [],
+    "111": [
+      "FR",
+      "BE",
+      "NL"
+    ],
+    "112": [
+      "CH"
+    ],
+    "113": [
+      "BE",
+      "FR"
+    ],
+    "114": [
+      "PL"
+    ],
+    "115": [
+      "RU"
+    ],
+    "116": [
+      "NL",
+      "PL",
+      "RU"
+    ],
+    "117": [
+      "PL"
+    ],
+    "118": [
+      "PL"
+    ],
+    "119": [
+      "RU"
+    ],
+    "120": [
+      "RU"
+    ],
+    "121": [
+      "NL"
+    ],
+    "122": [
+      "PL"
+    ],
+    "123": [
+      "PL"
+    ],
+    "124": [
+      "GB"
+    ],
+    "125": [],
+    "126": [
+      "PL"
+    ],
+    "127": [
+      "DE"
+    ],
+    "128": [
+      "DE"
+    ],
+    "129": [
+      "BR"
+    ],
+    "130": [
+      "LT"
+    ],
+    "131": [
+      "DE"
+    ],
+    "132": [
+      "LT"
+    ],
+    "133": [
+      "LT"
+    ],
+    "134": [
+      "PL"
+    ],
+    "135": [
+      "PL"
+    ],
+    "136": [
+      "RU",
+      "PL"
+    ],
+    "137": [
+      "RU"
+    ],
+    "138": [
+      "RU"
+    ],
+    "139": [
+      "NL"
+    ],
+    "140": [
+      "PL",
+      "RU"
+    ],
+    "141": [
+      "DE"
+    ],
+    "142": [
+      "DE"
+    ],
+    "143": [
+      "RU"
+    ],
+    "144": [
+      "PL"
+    ],
+    "145": [
+      "ES"
+    ],
+    "146": [
+      "FR",
+      "NL",
+      "DE",
+      "ES",
+      "RU",
+      "UA"
+    ],
+    "147": [
+      "PL"
+    ],
+    "148": [
+      "RU",
+      "PL"
+    ],
+    "149": [
+      "UA"
+    ],
+    "150": [
+      "DE"
+    ],
+    "151": [
+      "DE"
+    ],
+    "152": [
+      "RU"
+    ],
+    "153": [
+      "BR"
+    ],
+    "154": [
+      "US"
+    ],
+    "155": [
+      "RU",
+      "PL"
+    ],
+    "156": [
+      "CZ"
+    ],
+    "157": [
+      "FR"
+    ],
+    "158": [
+      "FR"
+    ],
+    "159": [
+      "US"
+    ],
+    "160": [
+      "RU"
+    ],
+    "161": [
+      "UA"
+    ],
+    "162": [
+      "US"
+    ],
+    "163": [
+      "CO"
+    ],
+    "164": [
+      "IT"
+    ],
+    "165": [
+      "PL",
+      "RU",
+      "UA",
+      "FR"
+    ],
+    "166": [],
+    "167": [],
+    "168": [
+      "PL",
+      "NL"
+    ],
+    "169": [
+      "ES",
+      "BR",
+      "FR"
+    ],
+    "170": [
+      "RU"
+    ],
+    "171": [
+      "BR"
+    ],
+    "172": [
+      "FR"
+    ],
+    "173": [
+      "RU"
+    ],
+    "174": [
+      "US"
+    ],
+    "175": [
+      "UA"
+    ],
+    "176": [
+      "ES"
+    ],
+    "177": [
+      "IT",
+      "CZ",
+      "RU",
+      "UA",
+      "NL",
+      "PL"
+    ],
+    "178": [
+      "RU",
+      "PL"
+    ],
+    "179": [
+      "PL",
+      "NL"
+    ],
+    "180": [
+      "BR"
+    ],
+    "181": [
+      "IT"
+    ],
+    "182": [
+      "PL"
+    ],
+    "183": [
+      "IT",
+      "MX",
+      "CL",
+      "ID"
+    ],
+    "184": [
+      "PL",
+      "IT",
+      "MX",
+      "CL",
+      "ID",
+      "FR",
+      "UA",
+      "RU"
+    ],
+    "185": [
+      "PL",
+      "NL"
+    ],
+    "186": [
+      "LT"
+    ],
+    "187": [
+      "RU"
+    ],
+    "188": [
+      "MX"
+    ],
+    "189": [
+      "BR"
+    ],
+    "190": [
+      "CL"
+    ],
+    "191": [
+      "UA",
+      "RU"
+    ],
+    "192": [],
+    "193": [
+      "BE"
+    ],
+    "194": [
+      "MX"
+    ],
+    "195": [
+      "CZ"
+    ],
+    "196": [
+      "ID"
+    ],
+    "197": [
+      "US"
+    ],
+    "198": [
+      "MY"
+    ],
+    "199": [
+      "FR",
+      "PL"
+    ],
+    "200": [
+      "BR"
+    ],
+    "201": [
+      "ID"
+    ],
+    "202": [
+      "RU"
+    ],
+    "203": [
+      "IT"
+    ],
+    "204": [
+      "BR"
+    ],
+    "205": [
+      "ID"
+    ],
+    "206": [
+      "AR"
+    ],
+    "207": [
+      "ID"
+    ],
+    "208": [
+      "AR"
+    ],
+    "209": [
+      "RU"
+    ],
+    "210": [
+      "IT"
+    ],
+    "211": [
+      "BR"
+    ],
+    "212": [
+      "MX"
+    ],
+    "213": [
+      "PL"
+    ],
+    "214": [
+      "NL",
+      "UA"
+    ],
+    "215": [
+      "BR"
+    ],
+    "216": [
+      "BR"
+    ],
+    "217": [
+      "AR"
+    ],
+    "218": [
+      "UA"
+    ],
+    "219": [
+      "BE",
+      "FR"
+    ],
+    "220": [],
+    "221": [
+      "FR"
+    ],
+    "222": [
+      "NL",
+      "FR"
+    ],
+    "223": [
+      "BE"
+    ],
+    "224": [
+      "JP"
+    ],
+    "225": [
+      "BR"
+    ],
+    "226": [
+      "BR"
+    ],
+    "227": [
+      "MX"
+    ],
+    "228": [
+      "BE"
+    ],
+    "229": [
+      "IT"
+    ],
+    "230": [
+      "US",
+      "BR"
+    ],
+    "231": [
+      "LT"
+    ],
+    "232": [
+      "US"
+    ],
+    "233": [
+      "JP"
+    ],
+    "234": [
+      "LT"
+    ],
+    "235": [
+      "BR"
+    ],
+    "236": [
+      "BG"
+    ],
+    "237": [
+      "BE"
+    ],
+    "238": [
+      "BE"
+    ],
+    "239": [],
+    "240": [
+      "BR"
+    ],
+    "241": [
+      "BR",
+      "CL"
+    ],
+    "242": [
+      "US"
+    ],
+    "243": [
+      "BE"
+    ],
+    "244": [
+      "PL",
+      "FR"
+    ],
+    "245": [
+      "BR"
+    ],
+    "246": [],
+    "247": [
+      "BR"
+    ],
+    "248": [
+      "FR",
+      "PL",
+      "CL",
+      "AR"
+    ],
+    "249": [
+      "BR"
+    ],
+    "250": [
+      "BR"
+    ],
+    "251": [
+      "BR",
+      "IT"
+    ],
+    "252": [
+      "BR",
+      "IT"
+    ],
+    "253": [
+      "PL"
+    ],
+    "254": [],
+    "255": [],
+    "256": [
+      "NL"
+    ],
+    "257": [
+      "NL"
+    ],
+    "258": [
+      "BR",
+      "PL"
+    ],
+    "259": [
+      "FR",
+      "IN"
+    ],
+    "260": [
+      "PL"
+    ],
+    "261": [
+      "US",
+      "PL",
+      "FR"
+    ],
+    "262": [
+      "PE"
+    ],
+    "263": [
+      "LT"
+    ],
+    "264": [
+      "PL"
+    ],
+    "265": [
+      "PL"
+    ],
+    "266": [
+      "BE"
+    ],
+    "267": [
+      "BR"
+    ],
+    "268": [
+      "BE"
+    ],
+    "269": [
+      "BE"
+    ],
+    "270": [
+      "DE"
+    ],
+    "271": [
+      "RU"
+    ],
+    "272": [
+      "PL"
+    ],
+    "273": [
+      "RU"
+    ],
+    "274": [
+      "BE"
+    ],
+    "275": [
+      "BE"
+    ],
+    "276": [
+      "BE"
+    ],
+    "277": [
+      "NL"
+    ],
+    "278": [
+      "NL"
+    ],
+    "279": [
+      "DE"
+    ],
+    "280": [
+      "BR"
+    ],
+    "281": [
+      "BR"
+    ],
+    "282": [
+      "MX",
+      "DE"
+    ],
+    "283": [
+      "PL"
+    ],
+    "284": [
+      "PL"
+    ],
+    "285": [
+      "FR"
+    ],
+    "286": [
+      "PL",
+      "UA"
+    ],
+    "287": [
+      "NL",
+      "PL"
+    ],
+    "288": [
+      "NL",
+      "PL"
+    ],
+    "289": [
+      "RU"
+    ],
+    "290": [
+      "NL",
+      "US"
+    ],
+    "291": [
+      "NL"
+    ],
+    "292": [
+      "MX",
+      "PL",
+      "ES",
+      "ID"
+    ],
+    "293": [
+      "CH"
+    ],
+    "001": [
+      "JM"
+    ],
+    "002": [
+      "US"
+    ],
+    "003": [
+      "US"
+    ],
+    "004": [
+      "US"
+    ],
+    "005": [
+      "US"
+    ],
+    "006": [
+      "AU"
+    ],
+    "007": [
+      "NL"
+    ],
+    "008": [
+      "NL"
+    ],
+    "009": [
+      "BE"
+    ],
+    "010": [
+      "NL"
+    ],
+    "011": [
+      "NL"
+    ],
+    "012": [
+      "BE"
+    ],
+    "013": [
+      "NL"
+    ],
+    "014": [
+      "BE"
+    ],
+    "015": [
+      "BE"
+    ],
+    "016": [
+      "BE"
+    ],
+    "017": [
+      "BE"
+    ],
+    "018": [
+      "BE"
+    ],
+    "019": [
+      "NL"
+    ],
+    "020": [
+      "BE"
+    ],
+    "021": [
+      "GB"
+    ],
+    "022": [
+      "BE"
+    ],
+    "023": [
+      "BE"
+    ],
+    "024": [
+      "BE"
+    ],
+    "025": [
+      "BE"
+    ],
+    "026": [
+      "BE"
+    ],
+    "027": [
+      "BE"
+    ],
+    "028": [
+      "BE"
+    ],
+    "029": [
+      "BE"
+    ],
+    "030": [
+      "FR",
+      "BE",
+      "NL"
+    ],
+    "031": [
+      "BE",
+      "NL",
+      "FR"
+    ],
+    "032": [
+      "NL"
+    ],
+    "033": [
+      "BE"
+    ],
+    "034": [
+      "BE",
+      "FR",
+      "NL"
+    ],
+    "035": [
+      "NL",
+      "BE",
+      "FR"
+    ],
+    "036": [
+      "FR",
+      "BE",
+      "NL"
+    ],
+    "037": [
+      "FR",
+      "BE"
+    ],
+    "038": [
+      "NL"
+    ],
+    "039": [
+      "BE",
+      "FR",
+      "NL"
+    ],
+    "040": [
+      "BE"
+    ],
+    "041": [
+      "NL"
+    ],
+    "042": [
+      "BE"
+    ],
+    "043": [
+      "BE"
+    ],
+    "044": [
+      "FR"
+    ],
+    "045": [
+      "NL"
+    ],
+    "046": [
+      "BE",
+      "FR",
+      "NL"
+    ],
+    "047": [],
+    "048": [
+      "BE"
+    ],
+    "049": [
+      "NL"
+    ],
+    "050": [
+      "BE",
+      "NL"
+    ],
+    "051": [
+      "NL"
+    ],
+    "052": [
+      "BE"
+    ],
+    "053": [
+      "NL"
+    ],
+    "054": [
+      "BE",
+      "NL"
+    ],
+    "055": [
+      "NL"
+    ],
+    "056": [
+      "BE",
+      "NL"
+    ],
+    "057": [
+      "BE"
+    ],
+    "058": [
+      "NL"
+    ],
+    "059": [
+      "BE"
+    ],
+    "060": [
+      "NL"
+    ],
+    "061": [
+      "NL"
+    ],
+    "062": [
+      "NL"
+    ],
+    "063": [
+      "NL"
+    ],
+    "064": [
+      "BE"
+    ],
+    "065": [
+      "NL"
+    ],
+    "066": [
+      "BE"
+    ],
+    "067": [
+      "US"
+    ],
+    "068": [
+      "BE"
+    ],
+    "069": [
+      "NL",
+      "BE",
+      "DE"
+    ],
+    "070": [
+      "NL"
+    ],
+    "071": [
+      "DE"
+    ],
+    "072": [
+      "NL"
+    ],
+    "073": [
+      "PL"
+    ],
+    "074": [],
+    "075": [
+      "BR"
+    ],
+    "076": [
+      "BE"
+    ],
+    "077": [
+      "BE",
+      "NL"
+    ],
+    "078": [
+      "NL"
+    ],
+    "079": [
+      "BR"
+    ],
+    "080": [
+      "NL"
+    ],
+    "081": [
+      "NL"
+    ],
+    "082": [
+      "NL"
+    ],
+    "083": [
+      "NL"
+    ],
+    "084": [
+      "LT"
+    ],
+    "085": [
+      "BE"
+    ],
+    "086": [
+      "DE",
+      "GB"
+    ],
+    "087": [
+      "BE",
+      "FR",
+      "NL"
+    ],
+    "088": [
+      "NL"
+    ],
+    "089": [
+      "BE",
+      "NL"
+    ],
+    "090": [
+      "NL",
+      "PL"
+    ],
+    "091": [
+      "BR"
+    ],
+    "092": [
+      "RU"
+    ],
+    "093": [
+      "DE"
+    ],
+    "094": [
+      "PL"
+    ],
+    "095": [
+      "PL"
+    ],
+    "096": [
+      "RU"
+    ],
+    "097": [
+      "PL"
+    ],
+    "098": [
+      "PL"
+    ],
+    "099": [
+      "DE",
+      "GB"
+    ]
+  },
+  "videos": {
+    "-6S1BUMJYps": {
+      "title": "INDONESIAN JUMPMEETING @ Gelora Bung Karno 27 Dec 2014 !",
+      "channel": "-OWNSTYLERZ .ID-"
+    },
+    "-CIQ0xcCljw": {
+      "title": "Jumpstyle/Shuffle Meet | Argentina | 2015",
+      "channel": "IvaN Jumper"
+    },
+    "-E5KIjjq1dM": {
+      "title": "Ukrainian Hard Dance Meet Up \"IX\", 2017",
+      "channel": "Roma Bender"
+    },
+    "1MNDsM9RzQM": {
+      "title": "YABUJIN - JodzioXD ？ Sp1r1t0x @ Hardjump ？ Shuffle ？ Visaginas",
+      "channel": "karma archives"
+    },
+    "1MWGNirsNRg": {
+      "title": "AHDG | Meet Up Nacional | 2017 | Argentina | Día 1",
+      "channel": "Sr Gillespie"
+    },
+    "1_Z3f4ZFfxQ": {
+      "title": "Superstars | Lauth - Frannkz - Kada JUMPSTYLE",
+      "channel": "LΛUTH JUMPER."
+    },
+    "1uTKW-AYsr4": {
+      "title": "French League | Spiady VS Snak'e | 1/4 Final | WWW.JUMPSTYLE-LEAGUE.FR",
+      "channel": "Spiady HSA"
+    },
+    "2ATYQUM--js": {
+      "title": "IV Ukrainian Jumpstyle Meeting |Aftermovie",
+      "channel": "UnforgettableZz"
+    },
+    "2bO2br4i7m8": {
+      "title": "♪♫ BEST JUMPMEETING IN BILBAO ~ Official Aftermovie ♪♫",
+      "channel": "Javi (Xundiloco)"
+    },
+    "3MT35IfrKGs": {
+      "title": "First Summer Meet Up | Chile 2013",
+      "channel": "Jofr3xh"
+    },
+    "3SUriHS1L5Y": {
+      "title": "IV Ogólnopolski Zlot Jumpstyle w Krakowie || 28.03.2009r || www.jumpstylepolska.pl",
+      "channel": "furioussquad"
+    },
+    "48b5BNfX94o": {
+      "title": "The Republic Of Jumpstyle 4: Together In Prague",
+      "channel": "Retro Sedrick"
+    },
+    "4OLRJ27VU4g": {
+      "title": "XXIV Lokalny Zlot Jumpstyle w Poznaniu 20.10.2012",
+      "channel": "ImZyto"
+    },
+    "5EAadhCfrLs": {
+      "title": "Jump Meeting In Kraków 20.03.2008 cz1",
+      "channel": "Silas_"
+    },
+    "7z_wJQj0cZg": {
+      "title": "Back In Time Meeting [ Part 1! ]",
+      "channel": "jumpchicky"
+    },
+    "8c_NRKdf3Kk": {
+      "title": "dion jump im mediamarkt",
+      "channel": "MrBirmilyon"
+    },
+    "AxL1BJcTx00": {
+      "title": "D-Stroyer - Jumpstyle Never Dies (Official Videoclip)",
+      "channel": "D-Stroyer"
+    },
+    "BKZxUQXs8WQ": {
+      "title": "Indonesia Jumpmeeting | 26 Juni 2013 | Gelora Bung Karno - Jakarta",
+      "channel": "Aga28997"
+    },
+    "C1wkZEwV18E": {
+      "title": "my own jumpstyle",
+      "channel": "Marijn Vercauteren"
+    },
+    "CSQ9-UjSQG4": {
+      "title": "Kiev jumpers in  Donetsk (23.10.2010)",
+      "channel": "JTPstars"
+    },
+    "Cl-pZtaY3Q0": {
+      "title": "The Highstreet Allstars - To France Videoclip",
+      "channel": "nataschaheddendorp"
+    },
+    "Dn2LdHUlDaw": {
+      "title": "Mroziu Short Solo Jump Movie (My Start)",
+      "channel": "Mike Mikel"
+    },
+    "F_jQO7fKimA": {
+      "title": "JUMPFORCE UK Jumpstyle || Hard Dance Meeting Cardiff!",
+      "channel": "PureHardJump"
+    },
+    "FjW2o8VJDoU": {
+      "title": "Jumpstyle Meeting (Lepax Boyzz Jumpen)  Malaysian",
+      "channel": "Freezar LBJ"
+    },
+    "H3WgXC22_cc": {
+      "title": "jumpstyle bogota/ angels of jump vs the people ad jump",
+      "channel": "Miguel Romero"
+    },
+    "HDCxKakMW0Y": {
+      "title": "Loader... @ Christmas Dance",
+      "channel": "Sp1R1t0X"
+    },
+    "IUbh_FCo8QU": {
+      "title": "Duo Jumpstyle - Belgian-Jumpstyle.com",
+      "channel": "Pierre-Yves Orban"
+    },
+    "J3vQS_kBNeQ": {
+      "title": "Hard Jump Is Lifestyle",
+      "channel": "JumpLycan"
+    },
+    "JjTxxsAWJ54": {
+      "title": "JTP-cup 2011 / The open jumpstyle championship of Ukraine in Kiev/",
+      "channel": "JTPstars"
+    },
+    "JqAZJrFlzhM": {
+      "title": "Yabujin - 。✰302？ionwan2go✰。(Visual)",
+      "channel": "Needle"
+    },
+    "MFl3yviAn3s": {
+      "title": "Lithuania JumpStyle meet up in Kaunas !!! Official video !!",
+      "channel": "Rackel"
+    },
+    "MMFTRx0Zyxo": {
+      "title": "Jumpstyle meeting: \"Moscow style battles\" - Official Aftermovie (two)",
+      "channel": "crewmIr"
+    },
+    "OEldnGwP0VU": {
+      "title": "Los Angeles Hard Jumperz |LAHJ| by BLACK MASK Productions",
+      "channel": "Streetiz"
+    },
+    "OJJ_zOeYV5s": {
+      "title": "Third Italian Jumpstyle Meeting in Brescia || 19/02/12",
+      "channel": "JSIFofficial"
+    },
+    "PCSEEK6IpyU": {
+      "title": "Jumpstyle by Chris (AKA Twisty)",
+      "channel": "DJ Twisty"
+    },
+    "QNNUDS_hgUk": {
+      "title": "Patrick Jumpen: Jumpstyle How-To Tutorial in English (Part 1)",
+      "channel": "Lower East Side Records"
+    },
+    "RVzg5YvG6k0": {
+      "title": "Dany || Solo movie || THE BEST IS YET TO COME",
+      "channel": "Dany Jumptek"
+    },
+    "Sk_xD1_OlSg": {
+      "title": "complex dj coone",
+      "channel": "hardboys2"
+    },
+    "SsikuMUUsw0": {
+      "title": "6. Jumpstyle Meeting in Berlin",
+      "channel": "2ndfloor91"
+    },
+    "StgqZdyAu9Q": {
+      "title": "TOPJUMPERZ is coming back! 2026",
+      "channel": "TOPJUMPERZ"
+    },
+    "TNXwiscLY98": {
+      "title": "Jumpstyle reunion desde el teatro metropolitano de  Tampico",
+      "channel": "Turru Jumpen Hard"
+    },
+    "TVBpISwCHlw": {
+      "title": "Loader... @ Shuffle",
+      "channel": "Sp1R1t0X"
+    },
+    "U7S8venJ6B0": {
+      "title": "1. Jumpstyle Meeting in Berlin",
+      "channel": "2ndfloor91"
+    },
+    "WDaI-8tSG60": {
+      "title": "Official Jumpsession vol. 6 Aftermovie",
+      "channel": "Sonny Jumpen"
+    },
+    "XGlJS-m60m4": {
+      "title": "BLaCK Presents. Freestyle Feelings *Jumpstyle*",
+      "channel": "Streetiz"
+    },
+    "Xp8Z-A-LQXs": {
+      "title": "BASE Jumping is Not a Crime",
+      "channel": "VideoPunk"
+    },
+    "Xx5RLkz2mK0": {
+      "title": "2nd JumpMeeting Ownstylerz.ID | Indonesian Jumpstylers | 03/08/2015",
+      "channel": "-OWNSTYLERZ .ID-"
+    },
+    "YLgdoXLyab8": {
+      "title": "Binda Jump Style Promo",
+      "channel": "Streetiz"
+    },
+    "YctK0i45tDA": {
+      "title": "POLSKA JUMPSTYLE VIP",
+      "channel": "Mr. Polska - Topic"
+    },
+    "YhvNyxMt9Ng": {
+      "title": "Argentina Jumpstyle Meeting | 2015 | Part 1/2",
+      "channel": "Sr Gillespie"
+    },
+    "YwKwPgXWYRo": {
+      "title": "Pierwszy Ogolnopolski zlot Jumpstyle Poznan!",
+      "channel": "Silas_"
+    },
+    "_XpyLydSFzs": {
+      "title": "First NHD Meeting || Official Movie",
+      "channel": "NHDnewHardDimension"
+    },
+    "bEzrZSwCEnM": {
+      "title": "1/4 FIRST RUSSIAN JUMPSTYLE LEAGUE | PREVIEW | WWW.JUMPSTYLERS.RU",
+      "channel": "jumpstylerussia"
+    },
+    "cVOy9rEKXYU": {
+      "title": "2020/2 Jumpstyle Sudden Meetup @Japan - Eiren",
+      "channel": "Eiren"
+    },
+    "dR5fJsl9dXw": {
+      "title": "(WINNER) INDONESIAN vs RUSSIAN | JUMPSTYLE BATTLE 2K17",
+      "channel": "Cosmic"
+    },
+    "eODPx5RgK6w": {
+      "title": "INDONESIAN JUMPSTYLE MEETING @UNEX PLACE \\\\ April, 19th 2014",
+      "channel": "- JumperVin -"
+    },
+    "eShvP6R8d4g": {
+      "title": "Jumpstyle Meeting in Milan | 13/10/2019",
+      "channel": "JSIFofficial"
+    },
+    "hOq3T0qz5lU": {
+      "title": "We Jump The World - 2021 Varna Bulgaria",
+      "channel": "Freerun And Parkour Varna"
+    },
+    "hrx4WNu1Rzg": {
+      "title": "TASSHI presents jumpstyle meet in osaka #ジャンプスタイル #jumpstyle",
+      "channel": "My Name Is TASSHI"
+    },
+    "iWRolPgp9JY": {
+      "title": "JumpStyle HardJump Shuffle @ Berlin HardStyle Germany",
+      "channel": "Streetiz"
+    },
+    "iYMwHPlDeWg": {
+      "title": "I. Jumpstyle Találkozó 2008.07.27. Budapest",
+      "channel": "j4esunfighter"
+    },
+    "jVWWvNR21f0": {
+      "title": "JUMPSTYLE GUADALAJARA 2",
+      "channel": "Alan Jumper"
+    },
+    "kMkB08ZXo1k": {
+      "title": "VEED'S - 6TH MEETING CDMX & 6TH YEAR IN JUMPSTYLE",
+      "channel": "VeeD's"
+    },
+    "m_IUdeG5OgI": {
+      "title": "www.JumpingBitches :: JumpTutorial Made By JumpingJob",
+      "channel": "Jobske"
+    },
+    "nDV1pn-ti-o": {
+      "title": "Meet up 3 Tampico 2013 \"torneo de jumpstyle\" completo episodio 1!",
+      "channel": "Turru Jumpen Hard"
+    },
+    "om-6c0aOShY": {
+      "title": "Jumpstyle: Belgian (?) kids dance to DJ Coone -- The Return",
+      "channel": "ex0pos"
+    },
+    "qqDLTk6Hu9k": {
+      "title": "Big Orgus",
+      "channel": "DJ Furax - Topic"
+    },
+    "s9leiul63ic": {
+      "title": "TO DA BONE / Collectif (LA)HORDE",
+      "channel": "LA HORDE"
+    },
+    "sAY4KVtsTUE": {
+      "title": "POLSKA JUMPSTYLE",
+      "channel": "Mr. Polska - Topic"
+    },
+    "sgtaBNigIM8": {
+      "title": "Toss-Up 1/8 finals of TOPJUMPERZ league 2026",
+      "channel": "TOPJUMPERZ"
+    },
+    "smzlm1_koIQ": {
+      "title": "Ukrainian JUMPSTYLE LEAGUE || FreeStyle || 1/2 final || JumpingSport vs Kykysia",
+      "channel": "JumpingSporT"
+    },
+    "tXq1O-RtMqs": {
+      "title": "Olympikus - Jump Style Brasil",
+      "channel": "Guilherme Vieira"
+    },
+    "ulQG3gfEmQ4": {
+      "title": "Hardjump - The Legend",
+      "channel": "Mike Mikel"
+    },
+    "wGpCu410u2A": {
+      "title": "Binda - Illusion!",
+      "channel": "Streetiz"
+    },
+    "xQIGg9rXsb0": {
+      "title": "RUSSIAN JUMPSTYLE (HARDJUMP)",
+      "channel": "Russian Village Boys"
+    },
+    "y3PsWBdDMCs": {
+      "title": "2° Jumpmeeting - Mexico Toluca",
+      "channel": "DJT JUMPREUNIONES"
+    },
+    "yiLAYlTyR4g": {
+      "title": "WINNER of IJL.UK VI - WALLE vs B3NY",
+      "channel": "WalleJumper"
+    }
+  }
+}

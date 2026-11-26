@@ -1,39 +1,52 @@
 import fs from "node:fs";
 import path from "node:path";
 import crypto from "node:crypto";
+import { markdownLinks, parseGlobalTimeline, timelineText } from "../src/generated/jun-timeline.mjs";
+import { countrySearchNames, sourceKey, youtubeId } from "../src/generated/jun-search.mjs";
 
 const root = process.cwd();
 const dist = path.join(root, "dist");
 const siteData = readJson("src/data/site-data.json");
 const junData = readJson("src/data/jun-data.json");
+const junResearch = readJson("src/data/jun-research.json");
+const archiveMedia = readJson("src/data/archive-media.json");
+const historyData = readJson("src/data/history.json");
 const translationData = readJson("src/data/translation-languages.json");
 const globalTimelineMarkdown = fs.readFileSync(path.join(root, "src/data/global-timeline.md"), "utf8");
 const globalTimeline = parseGlobalTimeline(globalTimelineMarkdown);
+const videoAsset = "assets/archive-media.css";
+const junModule = fs.readFileSync(path.join(root, "src/scripts/jun-search.js"), "utf8");
+const junSearchCore = fs.readFileSync(path.join(root, "src/generated/jun-search.mjs"), "utf8");
 const originalContent = readJson("src/data/original-content.json");
 const assetVersion = crypto.createHash("sha256")
   .update(fs.readFileSync(path.join(root, "src/styles/site.css")))
   .update(fs.readFileSync(path.join(root, "src/styles/jsb.css")))
+  .update(fs.readFileSync(path.join(root, "src/styles/jun.css")))
+  .update(fs.readFileSync(path.join(root, "src/styles/archive-media.css")))
   .update(fs.readFileSync(path.join(root, "src/styles/credit.css")))
   .update(fs.readFileSync(path.join(root, "src/scripts/main.js")))
+  .update(junModule)
+  .update(junSearchCore)
   .digest("hex")
   .slice(0, 12);
 const originalByPage = new Map(originalContent.pages.map((page) => [page.page, page]));
-const countryByName = new Map(junData.countries.map((country) => [country.name.toLocaleLowerCase("en"), country.code]));
+const junCountries = new Map(junData.countries.map((country) => [country.code, country]));
 const countryCodes = new Set(junData.countries.map((country) => country.code));
-const countryNamePattern = new RegExp(
-  `(^|[^\\p{L}])(${junData.countries.map((country) => escapeRegExp(country.name)).sort((a, b) => b.length - a.length).join("|")})(?=$|[^\\p{L}])`,
-  "giu"
-);
 
 fs.rmSync(dist, { recursive: true, force: true });
 fs.mkdirSync(dist, { recursive: true });
 copyFile("src/styles/site.css", "assets/site.css");
 copyFile("src/styles/jsb.css", "assets/jsb.css");
+copyFile("src/styles/jun.css", "assets/jun.css");
+copyFile("src/styles/archive-media.css", videoAsset);
 copyFile("src/styles/credit.css", "assets/credit.css");
 copyFile("src/scripts/main.js", "assets/main.js");
+writeText(`assets/jun-search-${assetVersion}.js`, junModule.replace("./jun-search-core.mjs", `./jun-search-core-${assetVersion}.mjs`));
+writeText(`assets/jun-search-core-${assetVersion}.mjs`, junSearchCore);
 copyFile("width_200.png", "assets/jumper-logo.png");
 copyFile("fbs.png", "assets/fireborn-squad.png");
 copyFile("JUN LOGO.png", "assets/jun-logo.png");
+copyDir("src/assets/archive", "assets/archive");
 copyFile("src/assets/fonts/PixelOperator.woff", "assets/fonts/PixelOperator.woff");
 copyFile("src/assets/fonts/PixelOperator-Bold.woff", "assets/fonts/PixelOperator-Bold.woff");
 copyFile("width_200.png", "favicon.png");
@@ -86,15 +99,16 @@ function writeText(file, text) {
 function renderPage(page) {
   const isFbs = page.route === "/fireborn-squad/";
   const isJun = page.route === "/JUN/";
+  const isHistory = page.route === "/historia/";
   const body = isFbs
     ? [renderFbsHero(page), renderFbs()].join("\n")
     : isJun
       ? [renderJunHero(), renderJun()].join("\n")
-      : [renderHero(page), renderRouteContent(page)].join("\n");
+      : isHistory ? renderHistory() : [renderHero(page), renderRouteContent(page)].join("\n");
 
   return renderShell({
-    title: isJun ? "JUN | The World's Largest Jumpstyle Museum" : page.route === "/" ? siteData.site.title : `${page.title} | Jumpstyle Brasil`,
-    description: page.lead,
+    title: isJun ? "JUN | The World's Largest Jumpstyle Museum" : page.route === "/" ? siteData.site.title : `${isHistory ? historyData.title : page.title} | Jumpstyle Brasil`,
+    description: isHistory ? historyData.description : page.lead,
     route: page.route,
     body
   });
@@ -104,6 +118,7 @@ function renderShell({ title, description, route, body }) {
   if (route === "/JUN/") return renderJunShell({ title, description, route, body });
   const canonical = new URL(route === "/" ? "" : route.slice(1), siteData.site.url).href;
   const isFbs = route === "/fireborn-squad/";
+  const isHistory = route === "/historia/";
   const socialImage = isFbs ? "assets/fireborn-squad.png" : "assets/jumper-logo.png";
   const signal = isFbs
     ? ["FIREBORN SQUAD", "ORDEM DE IGNIÇÃO", "BRASIL", "DESDE 2017", "RENASCIDOS DO FOGO", "FIREBORN SQUAD", "ORDEM DE IGNIÇÃO", "BRASIL"]
@@ -132,10 +147,11 @@ function renderShell({ title, description, route, body }) {
   <link href="https://fonts.googleapis.com/css2?family=Handjet:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="${sitePath("assets/site.css")}${isFbs ? "" : `?v=${assetVersion}`}">
   ${isFbs ? "" : `<link rel="stylesheet" href="${sitePath("assets/jsb.css")}?v=${assetVersion}">`}
+  ${isHistory ? `<link rel="stylesheet" href="${sitePath(videoAsset)}?v=${assetVersion}">` : ""}
   <link rel="stylesheet" href="${sitePath("assets/credit.css")}?v=${assetVersion}">
-  <script type="application/ld+json">${JSON.stringify(jsonLd())}</script>
+  <script type="application/ld+json">${JSON.stringify(jsonLd(route))}</script>
 </head>
-<body class="${isFbs ? "fbs-page" : ""}">
+<body class="${isFbs ? "fbs-page" : isHistory ? "history-page" : route === "/" ? "home-page" : ""}">
   <div class="scroll-meter" data-scroll-meter aria-hidden="true"></div>
   <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
   <div class="signal-bar" aria-hidden="true"><div class="signal-track"><div class="signal-sequence">${signalSequence}</div><div class="signal-sequence">${signalSequence}</div></div></div>
@@ -177,8 +193,7 @@ function renderShell({ title, description, route, body }) {
 function renderJunShell({ title, description, route, body }) {
   const canonical = new URL(route.slice(1), siteData.site.url).href;
   const socialImage = new URL("assets/jun-logo.png", siteData.site.url).href;
-  const signal = ["JUMPSTYLE UNITED NATIONS", "GLOBAL TIMELINE", "DANCE ARCHIVE", "MEETINGS", "LEAGUES", "MUSIC", "KEY FIGURES", "OPEN KNOWLEDGE"];
-  const signalSequence = signal.map((item) => `<span>${item}</span>`).join("");
+  const sections = [["Timeline", "timeline", "timeline"], ["Countries", "nations", "globe"], ["Key figures", "figures", "users"], ["Sources", "sources", "archive"]];
   return `<!doctype html>
 <html lang="en">
 <head>
@@ -189,7 +204,7 @@ function renderJunShell({ title, description, route, body }) {
   <meta name="description" content="${escapeHtml(description)}">
   <meta name="keywords" content="Jumpstyle history, Jumpstyle timeline, Jumpstyle museum, Jumpstyle dancers, Jumpstyle meetings, Hardjump, Ownstyle, Sidejump, Tekstyle, Patrick Jumpen">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
-  <meta name="theme-color" content="#092da8">
+  <meta name="theme-color" content="#08101f">
   <link rel="canonical" href="${canonical}">
   <link rel="alternate" hreflang="en" href="${canonical}">
   <link rel="alternate" hreflang="x-default" href="${canonical}">
@@ -211,42 +226,39 @@ function renderJunShell({ title, description, route, body }) {
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="${sitePath("assets/site.css")}">
+  <link rel="stylesheet" href="${sitePath("assets/site.css")}?v=${assetVersion}">
+  <link rel="stylesheet" href="${sitePath("assets/jun.css")}?v=${assetVersion}">
+  <link rel="stylesheet" href="${sitePath(videoAsset)}?v=${assetVersion}">
   <link rel="stylesheet" href="${sitePath("assets/credit.css")}?v=${assetVersion}">
   <script type="application/ld+json">${JSON.stringify(jsonLd(route))}</script>
 </head>
 <body class="jun-page">
   <div class="scroll-meter" data-scroll-meter aria-hidden="true"></div>
   <a class="skip-link" href="#content">Skip to content</a>
-  <div class="signal-bar jun-signal" aria-hidden="true"><div class="signal-track"><div class="signal-sequence">${signalSequence}</div><div class="signal-sequence">${signalSequence}</div></div></div>
   <header class="site-header jun-header">
     <div class="header-inner">
-      <a class="brand jun-brand" href="${sitePath("/JUN/")}" aria-label="Jumpstyle United Nations home"><span class="brand-mark"><img src="${sitePath("assets/jun-logo.png")}" alt="" width="1080" height="1080"></span><span class="brand-copy"><b>JUN</b><small>Jumpstyle United Nations</small></span></a>
+      <a class="brand jun-brand" href="${sitePath("/JUN/")}" aria-label="Jumpstyle United Nations home"><span class="brand-mark"><img src="${sitePath("assets/archive/jun-emblem.webp")}" alt="" width="560" height="560"></span><span class="brand-copy"><b>JUN</b><small>Jumpstyle United Nations</small></span></a>
       <button class="menu-button" type="button" aria-expanded="false" aria-controls="site-nav" data-menu-button>
         <span class="menu-icon" aria-hidden="true"></span><span class="sr-only">Open menu</span>
       </button>
       <nav id="site-nav" class="site-nav jun-nav" aria-label="JUN sections" data-site-nav>
-        <a href="#timeline">Timeline</a><a href="#nations">Nations</a><a href="#figures">Key figures</a><a href="#sources">Sources</a><a class="jun-back-link" href="${sitePath()}">Jumpstyle Brasil</a>
+        ${sections.map(([label, anchor]) => `<a href="#${anchor}">${label}</a>`).join("")}<a class="jun-back-link" href="${sitePath()}">Jumpstyle Brasil</a>
         ${renderJunTranslation()}
       </nav>
     </div>
   </header>
   <main id="content">${body}</main>
-  <nav class="social-rail jun-social-rail" aria-label="JUN links">
-    <a href="${junData.repositoryUrl}" target="_blank" rel="noopener noreferrer" aria-label="Open the JUN repository"><span aria-hidden="true">GH</span></a>
-    <a href="${junData.instagramUrl}" target="_blank" rel="noopener noreferrer" aria-label="Open JUN on Instagram"><span aria-hidden="true">IG</span></a>
-    <a href="${junData.timelineUrl}" target="_blank" rel="noopener noreferrer" aria-label="Open the full global timeline"><span aria-hidden="true">TL</span></a>
-  </nav>
-  <nav class="mobile-dock jun-mobile-dock" aria-label="JUN shortcuts"><a href="#timeline"><span aria-hidden="true"></span>Timeline</a><a href="#nations"><span aria-hidden="true"></span>Nations</a><a href="#figures"><span aria-hidden="true"></span>Figures</a><a href="#sources"><span aria-hidden="true"></span>Sources</a><button type="button" data-dock-menu aria-label="Open full menu"><span aria-hidden="true"></span>More</button></nav>
+  <nav class="mobile-dock jun-mobile-dock" aria-label="JUN shortcuts">${sections.map(([label, anchor, symbol]) => `<a href="#${anchor}">${icon(symbol)}${label}</a>`).join("")}</nav>
   <footer class="site-footer jun-footer">
     <div class="footer-inner">
       <div class="footer-brand"><img src="${sitePath("assets/jun-logo.png")}" alt="" width="1080" height="1080"><strong>Jumpstyle United Nations</strong></div>
       <p>An open global archive built to preserve the culture, credit its people and give future generations a reliable place to begin.</p>
-      <div class="link-grid"><a class="button secondary external" href="${junData.repositoryUrl}" target="_blank" rel="noopener noreferrer">Open repository</a><a class="button secondary external" href="${junData.timelineUrl}" target="_blank" rel="noopener noreferrer">Full timeline</a><a class="button secondary external" href="${junData.figuresUrl}" target="_blank" rel="noopener noreferrer">Key figures data</a><a class="button secondary" href="${sitePath()}">Jumpstyle Brasil</a></div>
+      <div class="link-grid"><a class="button secondary external" href="${junData.repositoryUrl}" target="_blank" rel="noopener noreferrer">Open repository</a><a class="button secondary external" href="${junData.instagramUrl}" target="_blank" rel="noopener noreferrer">Instagram</a><a class="button secondary external" href="${junData.timelineUrl}" target="_blank" rel="noopener noreferrer">Timeline source</a><a class="button secondary" href="${sitePath()}">Jumpstyle Brasil</a></div>
     </div>
   </footer>
   ${renderCredit("en")}
-  <script src="${sitePath("assets/main.js")}" defer></script>
+  <script src="${sitePath("assets/main.js")}?v=${assetVersion}" defer></script>
+  <script type="module" src="${sitePath(`assets/jun-search-${assetVersion}.js`)}"></script>
 </body>
 </html>`;
 }
@@ -271,7 +283,8 @@ function renderCredit(language) {
 
 function renderHero(page) {
   const primary = page.primaryCta ? `<a class="button" href="${sitePath(page.primaryCta.route)}">${icon("arrow-right")}${escapeHtml(page.primaryCta.label)}<span aria-hidden="true">→</span></a>` : "";
-  const secondary = page.secondaryCta ? `<a class="button secondary" href="${sitePath(page.secondaryCta.route)}">${icon(navIcon(page.secondaryCta.route))}${escapeHtml(page.secondaryCta.label)}</a>` : "";
+  const secondaryCta = page.secondaryCta;
+  const secondary = secondaryCta ? `<a class="button secondary" href="${secondaryCta.route.startsWith("#") ? secondaryCta.route : sitePath(secondaryCta.route)}">${icon(secondaryCta.icon || navIcon(secondaryCta.route))}${escapeHtml(secondaryCta.label)}</a>` : "";
   return `<section class="hero">
   <div class="section-inner hero-grid">
     <div class="hero-copy">
@@ -304,8 +317,6 @@ function renderRouteContent(page) {
       return renderHome();
     case "/all-star/":
       return renderAllStar();
-    case "/historia/":
-      return renderHistory();
     case "/como-dancar/":
       return renderHowTo();
     case "/roadmap/":
@@ -328,38 +339,47 @@ function renderRouteContent(page) {
 }
 
 function renderHome() {
-  const quick = [
-    ["Como dançar", "/como-dancar/", "Fundamentos, movimentos avançados e playlists para começar.", "shoe"],
-    ["All-Star", "/all-star/", "Área Jumper, votação e resultados da competição.", "trophy"],
-    ["História", "/historia/", "Da origem do Jumpstyle à comunidade global de hoje.", "timeline"],
-    ["Músicas", "/musicas/", "BPMs, faixas marcantes e playlists para treinar.", "music"],
-    ["Manifesto", "/manifesto/", "Valores, princípios e missão da comunidade.", "bolt"],
-    ["Creators", "/criadores/", "Quem cria conteúdo e movimenta o Jumpstyle brasileiro.", "video"],
-    ["Fireborn Squad", "/fireborn-squad/", "A ordem, os graus e o registro do time nacional brasileiro.", "flame"],
-    ["JUN", "/JUN/", "O museu global de história, encontros e figuras do Jumpstyle.", "globe"]
+  const routes = [
+    ["História do Jumpstyle", "/historia/", "Dos clubes belgas à cena brasileira.", "timeline"],
+    ["Músicas para dançar", "/musicas/", "Faixas marcantes e playlists de treino.", "music"],
+    ["Roadmap de treino", "/roadmap/", "Acompanhe a evolução dos seus passos.", "flag"],
+    ["All-Star", "/all-star/", "Conheça a competição e seus resultados.", "trophy"],
+    ["Fireborn Squad", "/fireborn-squad/", "Conheça o time nacional brasileiro.", "flame"],
+    ["Criadores", "/criadores/", "Encontre quem produz conteúdo no Brasil.", "video"],
+    ["Manifesto", "/manifesto/", "Leia os princípios da comunidade.", "bolt"]
   ];
-  return `<section class="section">
+  return `<section class="section home-community" id="comunidade">
   <div class="section-inner">
-    <div class="section-head"><h2>Entre no passo</h2><p>Escolha seu caminho e mergulhe na cultura Jumpstyle brasileira.</p></div>
-    <div class="quick-grid">${quick.map(([title, href, text, iconName], index) => `<article class="route-card" data-reveal><div class="route-meta"><span class="route-number">0${index + 1}</span><span class="route-icon" aria-hidden="true">${icon(iconName)}</span></div><div><strong>${escapeHtml(title)}</strong><p>${escapeHtml(text)}</p></div><a href="${sitePath(href)}" aria-label="Abrir ${escapeHtml(title)}"><span>Abrir área</span><b aria-hidden="true">↗</b></a></article>`).join("")}</div>
-  </div>
-</section>
-<section class="section">
-  <div class="section-inner">
-    <div class="section-head"><h2>Comunidade</h2><p>Encontre outros jumpers, acompanhe novidades e participe do movimento.</p></div>
+    <div class="section-head"><h2>Comunidade</h2><p>Encontre outros jumpers, acompanhe os encontros e compartilhe seus treinos.</p></div>
     <div class="link-grid">
       ${externalLink("whatsapp", "Grupo WhatsApp")}
       ${externalLink("discord", "Servidor Discord")}
       ${externalLink("instagram", "Instagram oficial")}
-      ${externalLink("tiktokHub", "Conteúdo Jumpstyle no TikTok")}
+      ${externalLink("tiktokHub", "Jumpstyle no TikTok")}
     </div>
   </div>
 </section>
-<section class="section">
-  <div class="section-inner card-grid">
-    ${card("JUN", "Explore a memória da comunidade global de Jumpstyle.", `<a class="button" href="${sitePath("/JUN/")}">Abrir museu global</a>`)}
-    ${card("Timeline global", "Viaje pelos momentos que transformaram o Jumpstyle ao redor do mundo.", externalLink("junTimeline", "Ver timeline"))}
-    ${card("Figuras históricas", "Conheça nomes que deixaram sua marca em diferentes gerações.", externalLink("junFigures", "Ver figuras"))}
+<section class="section home-explore">
+  <div class="section-inner">
+    <div class="section-head"><h2>Entre no passo</h2></div>
+    <div class="home-routes">
+      <a class="home-start" href="${sitePath("/como-dancar/")}">${icon("shoe")}<strong>Como dançar</strong><span>Aprenda as bases e avance com movimentos, treinos guiados e tutoriais.</span><span class="home-start-action">Acessar os tutoriais ${icon("arrow-right")}</span></a>
+      <ul>${routes.map(([label, route, text, symbol]) => `<li><a href="${sitePath(route)}">${icon(symbol)}<span><strong>${escapeHtml(label)}</strong><small>${escapeHtml(text)}</small></span>${icon("arrow-right")}</a></li>`).join("")}</ul>
+    </div>
+  </div>
+</section>
+<section class="section home-museum">
+  <div class="section-inner home-museum-inner">
+    <img src="${sitePath("assets/archive/jun-emblem.webp")}" alt="" width="560" height="560" loading="lazy">
+    <div>
+      <h2>Jumpstyle United Nations</h2>
+      <p>Explore os registros, encontros e pessoas que construíram a história mundial do Jumpstyle.</p>
+      <div class="home-museum-links">
+        <a class="button" href="${sitePath("/JUN/")}">Abrir museu global</a>
+        <a href="${sitePath("/JUN/#timeline")}">Timeline global</a>
+        <a href="${sitePath("/JUN/#figures")}">Figuras históricas</a>
+      </div>
+    </div>
   </div>
 </section>`;
 }
@@ -376,15 +396,59 @@ function renderAllStar() {
 }
 
 function renderHistory() {
-  return `<section class="section"><div class="section-inner">
-    <div class="section-head"><h2>Linha do tempo</h2><p>Descubra como o Jumpstyle nasceu, atravessou fronteiras e ganhou novas gerações.</p></div>
-    <ol class="timeline">${siteData.timeline.map((item) => `<li>${escapeHtml(item)}</li>`).join("")}</ol>
-  </div></section>
-  <section class="section"><div class="section-inner card-grid">
-    ${card("Museu global JUN", "Explore histórias, equipes e movimentos da cena mundial.", `<a class="button" href="${siteData.externalLinks.jun.url}">${icon("globe")}Abrir museu</a>`)}
-    ${card("Timeline global", "Veja a evolução do Jumpstyle em diferentes países.", externalLink("junTimeline", "Abrir timeline"))}
-    ${card("Uma dança global", "Jumpstyle é uma dança digital, expressiva e competitiva que conecta jumpers do mundo inteiro.", "")}
-  </div></section>`;
+  const { title, summary, infobox, sections, references, wikipedia } = historyData;
+  const referenceNumbers = new Map();
+  const renderParts = (parts = []) => parts.map((part) => {
+    if (part.media?.image) return renderArchiveImage(part.media.image, "pt-BR");
+    if (part.media?.video) return renderArchiveVideo(part.media.video, "pt-BR", part.media.caption);
+    const citations = (part.refs || []).map((reference) => {
+      if (!Object.hasOwn(references, reference)) throw new Error(`Unknown history reference ${reference}`);
+      const firstMention = !referenceNumbers.has(reference);
+      if (firstMention) referenceNumbers.set(reference, referenceNumbers.size + 1);
+      const number = referenceNumbers.get(reference);
+      const id = firstMention ? ` id="citacao-${number}"` : "";
+      return `<sup><a${id} href="#referencia-${number}" aria-label="Referência ${number}">[${number}]</a></sup>`;
+    }).join("");
+    return `<p>${escapeHtml(part.text).replace(/\*([^*]+)\*/g, "<em>$1</em>")}${citations}</p>`;
+  }).join("");
+
+  const introduction = renderParts(summary);
+  const articleSections = sections.map((section) => `<section id="${section.id}">
+    <h2>${escapeHtml(section.title)}</h2>
+    ${renderParts(section.parts)}
+    ${(section.subsections ?? []).map((subsection) => `<section id="${subsection.id}"><h3>${escapeHtml(subsection.title)}</h3>${renderParts(subsection.parts)}</section>`).join("")}
+  </section>`).join("");
+  const citations = [...referenceNumbers].map(([key, number]) => {
+    const [label, url] = references[key];
+    const local = url.startsWith("/");
+    return `<li id="referencia-${number}"><a class="history-return" href="#citacao-${number}" aria-label="Voltar à primeira citação da referência ${number}">↑</a> <a href="${escapeHtml(local ? sitePath(url) : url)}"${local ? "" : ' target="_blank" rel="noopener noreferrer"'}>${escapeHtml(label)}</a></li>`;
+  }).join("");
+
+  return `<article class="section-inner history-article" aria-labelledby="history-title">
+    <header class="history-title"><h1 id="history-title">${escapeHtml(title)}</h1><p>Atualizado em <time datetime="${historyData.updated}">${new Intl.DateTimeFormat("pt-BR", { dateStyle: "long", timeZone: "UTC" }).format(new Date(historyData.updated))}</time></p></header>
+    <div class="history-layout">
+    <nav class="history-toc" aria-label="Sumário do artigo"><details open data-history-toc><summary>Sumário</summary><ol>
+      ${sections.map(({ id, title: heading, subsections }) => `<li><a href="#${id}">${escapeHtml(heading)}</a>${subsections ? `<ol>${subsections.map((item) => `<li><a href="#${item.id}">${escapeHtml(item.title)}</a></li>`).join("")}</ol>` : ""}</li>`).join("")}
+      <li><a href="#referencias">Referências</a></li>
+    </ol></details></nav>
+    <div class="history-body">
+      <div class="history-intro">
+        <div>${introduction}</div>
+        <aside class="history-infobox" aria-label="Jumpstyle em resumo">
+          <h2>Jumpstyle</h2>
+          ${renderArchiveImage(infobox.image, "pt-BR")}
+          <dl>${infobox.facts.map(([label, value]) => `<div><dt>${escapeHtml(label)}</dt><dd>${escapeHtml(value)}</dd></div>`).join("")}</dl>
+        </aside>
+      </div>
+      ${articleSections}
+      <section id="referencias">
+        <h2>Referências</h2>
+        <ol class="history-references">${citations}</ol>
+        <p class="history-attribution">O artigo incorpora pesquisa da <a href="${sitePath("/JUN/")}">Jumpstyle United Nations</a> e informações da revisão de <a href="${escapeHtml(wikipedia)}">Jumpstyle na Wikipédia em português</a>, disponível sob <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. As imagens têm créditos e licenças nas legendas.</p>
+      </section>
+      <nav class="history-related" aria-label="Leia também"><a href="${sitePath("/JUN/#complete-archive")}">Consultar a timeline na JUN</a><a href="${sitePath("/como-dancar/")}">Aprender os passos</a></nav>
+    </div>
+  </div></article>`;
 }
 
 function renderHowTo() {
@@ -443,215 +507,280 @@ function renderCreators() {
 }
 
 function renderJunHero() {
-  const startYear = junData.timeline[0].year;
-  const endYear = junData.timeline.at(-1).year;
+  const startYear = junData.eras[0].years.split("-")[0];
+  const endYear = Math.max(...globalTimeline.events.map(({ end }) => Number(end)));
   return `<section class="jun-hero">
-  <div class="jun-world-lines" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
   <div class="section-inner jun-hero-grid">
     <div class="jun-hero-copy">
-      <p class="jun-kicker"><span>JUN // EST. 2024</span> Open global archive</p>
-      <h1><span>Jumpstyle</span> United Nations</h1>
-      <p class="jun-museum-title">${escapeHtml(junData.tagline)}</p>
-      <p class="lead">${escapeHtml(junData.lead)}</p>
-      <div class="jun-actions"><a class="jun-button" href="#timeline">Enter the timeline <span aria-hidden="true">↓</span></a><a class="jun-button jun-button-ghost" href="#complete-archive" data-jun-open-complete>Read the complete record <span aria-hidden="true">↓</span></a></div>
+      <div class="jun-hero-emblem"><img src="${sitePath("assets/archive/jun-emblem.webp")}" alt="The JUN emblem shows a jumper on a blue and green globe." width="560" height="560" fetchpriority="high"></div>
+      <div class="jun-hero-text">
+        <h1><span>Jumpstyle</span> United Nations</h1>
+        <p class="jun-museum-title">${escapeHtml(junData.tagline)}</p>
+        <p class="jun-hero-lead">${escapeHtml(junData.lead)}</p>
+        <div class="jun-actions">
+          <a class="jun-button" href="#timeline">Explore the timeline <span aria-hidden="true">↓</span></a>
+          <a class="jun-text-link" href="#complete-archive">Browse the complete record <span aria-hidden="true">↓</span></a>
+        </div>
+      </div>
     </div>
-    <div class="jun-emblem" aria-label="Jumpstyle United Nations emblem">
-      <span class="jun-emblem-axis" aria-hidden="true"></span>
-      <img src="${sitePath("assets/jun-logo.png")}" alt="Pixel-art Jumpstyle United Nations emblem: a jumper over a blue and green globe framed by laurel branches" width="1080" height="1080">
-      <p><span>Archive coordinates</span> 50.8503 N / 4.3517 E</p>
-    </div>
+    <ul class="jun-overview" aria-label="Archive at a glance">
+      <li><strong>${startYear}–${endYear}</strong><span>Jumpstyle chronology</span></li>
+      <li><a href="#complete-archive"><strong>${globalTimeline.events.length}</strong><span>Timeline records</span></a></li>
+      <li><a href="#nations"><strong>${junData.countries.length}</strong><span>Countries and territories</span></a></li>
+      <li><a href="#figures"><strong>${junData.figures.length}</strong><span>Key figures</span></a></li>
+    </ul>
   </div>
-  <div class="jun-hero-stats" aria-label="Archive overview"><div><strong>${startYear}-${endYear}</strong><span>documented range</span></div><div><strong>${junData.timeline.length}/${globalTimeline.events.length}</strong><span>featured / full records</span></div><div><strong>${junData.countries.length}</strong><span>national archives</span></div><div><strong>${junData.figures.length}</strong><span>key figures</span></div></div>
 </section>`;
 }
 
+function junEraForYear(year) {
+  if (year < 1991) return "context";
+  return junData.eras.find(({ years }) => {
+    const [from, to] = years.split("-");
+    return year >= Number(from) && (to === "now" || year <= Number(to));
+  })?.id ?? "context";
+}
+
 function renderJun() {
-  const countryOptions = junData.countries.map((country) => `<option value="${country.code}">${flagEmoji(country.code)} ${escapeHtml(country.name)}</option>`).join("");
-  const documentedCountries = junData.countries.filter((country) => country.status === "research-in-progress").length;
+  const countryOptions = junData.countries.map(({ code, name }) => `<option value="${code}">${flagEmoji(code)} ${escapeHtml(name)}</option>`).join("");
+  const documented = junData.countries.filter(({ code }) => junResearch.countryStatus[code] === "research-in-progress");
+  const pending = junData.countries.filter(({ code }) => junResearch.countryStatus[code] !== "research-in-progress");
+  const reviewed = new Intl.DateTimeFormat("en", { month: "long", year: "numeric", timeZone: "UTC" }).format(new Date(junResearch.reviewedThrough));
   return `<section class="jun-section jun-timeline-section" id="timeline">
   <div class="section-inner">
-    <p class="jun-section-code">01 // THE GLOBAL TIMELINE</p>
-    <div class="jun-section-heading"><h2>From club floors to a world network</h2><p>Every milestone links back to a record, publication, video or preserved community page. The full research timeline remains open for national perspectives and new evidence.</p></div>
+    <header class="jun-section-heading">
+      <div><p class="jun-section-code">Global timeline</p><h2>From club floors to a world network</h2></div>
+      <p>Explore the exhibition by era or search the complete archive. Research reviewed through <time datetime="${junResearch.reviewedThrough}">${reviewed}</time>.</p>
+    </header>
+    <form class="jun-search" role="search" aria-label="Search the Global Timeline" data-jun-search-form>
+      <div class="jun-search-query"><label for="jun-query">Search the timeline</label><input id="jun-query" type="search" name="q" data-jun-search autocomplete="off" placeholder="Try Poznan, Hardjump or Brazil 2009"></div>
+      <details class="jun-search-filters"><summary>Filters <span data-jun-filter-count></span></summary>
+        <div class="jun-search-fields">
+          <div><label for="jun-era">Era</label><select id="jun-era" name="era" data-jun-era><option value="all">All eras</option><option value="context">Related footwork, before 1991</option>${junData.eras.map(({ id, label, years }) => `<option value="${id}">${escapeHtml(label)} · ${escapeHtml(years)}</option>`).join("")}</select></div>
+          <div><label for="jun-country">Country or territory</label><select id="jun-country" name="country" data-jun-country><option value="all">All countries</option><option value="GLOBAL">Global context</option>${countryOptions}</select></div>
+          <div class="jun-search-options">
+            <label><input type="checkbox" name="sources" data-jun-source-filter> With source links</label>
+            <label><input type="checkbox" name="media" data-jun-media-filter> With media</label>
+            <button type="reset">Clear filters</button>
+          </div>
+        </div>
+      </details>
+    </form>
     <div class="jun-view-tabs" role="tablist" aria-label="Global Timeline views">
-      <button type="button" role="tab" aria-selected="true" aria-controls="jun-curated-timeline" data-jun-view="curated"><span>Curated highlights</span><small>${junData.timeline.length} milestones</small></button>
-      <button type="button" role="tab" aria-selected="false" aria-controls="complete-archive" data-jun-view="complete"><span>Complete record</span><small>${globalTimeline.events.length} detailed entries</small></button>
+      <button type="button" role="tab" id="jun-curated-tab" aria-selected="true" aria-controls="jun-curated-timeline" data-jun-view="curated">Exhibition <small>${junData.timeline.length} highlights</small></button>
+      <button type="button" role="tab" id="jun-complete-tab" aria-selected="false" aria-controls="complete-archive" data-jun-view="complete" tabindex="-1">Complete record <small>${globalTimeline.events.length} records</small></button>
     </div>
-    <div id="jun-curated-timeline" role="tabpanel" data-jun-view-panel="curated">
-      <div class="jun-timeline-tools">
-      <div class="jun-era-filter" role="group" aria-label="Filter timeline by era"><button type="button" data-jun-era="all" aria-pressed="true">All eras</button>${junData.eras.map((era) => `<button type="button" data-jun-era="${era.id}" aria-pressed="false"><span>${escapeHtml(era.label)}</span><small>${era.years}</small></button>`).join("")}</div>
-      <div class="jun-search-row"><label><span>Search the archive</span><input type="search" data-jun-search placeholder="Name, event, country or year"></label><label><span>National view</span><select data-jun-country><option value="all">All countries</option>${countryOptions}</select></label></div>
-      </div>
-      <div class="jun-timeline-meta"><p data-jun-count>${junData.timeline.length} milestones on view</p><button type="button" data-jun-switch-complete>Open all ${globalTimeline.events.length} detailed records <span aria-hidden="true">→</span></button></div>
-      <div class="jun-timeline" data-jun-timeline>${junData.timeline.map(renderJunEvent).join("")}</div>
-      <p class="jun-empty" data-jun-empty hidden>No milestones match this view.</p>
+    <p class="jun-search-status" role="status" data-jun-count>${junData.timeline.length} highlights in the exhibition</p>
+    <div class="jun-best-matches" data-jun-best hidden><h3>Best matches</h3><ul></ul></div>
+    <p class="jun-empty" data-jun-empty hidden>No records match these filters. <button type="button" data-jun-other-view hidden></button></p>
+    <div id="jun-curated-timeline" role="tabpanel" aria-labelledby="jun-curated-tab" data-jun-view-panel="curated">
+      ${junData.eras.map(renderJunChapter).join("")}
     </div>
-    <div id="complete-archive" class="jun-full-archive" role="tabpanel" data-jun-view-panel="complete" hidden>
+    <div id="complete-archive" class="jun-full-archive" role="tabpanel" aria-labelledby="jun-complete-tab" data-jun-view-panel="complete">
       ${renderJunFullTimeline()}
     </div>
   </div>
 </section>
 <section class="jun-section jun-nations-section" id="nations">
   <div class="section-inner">
-    <p class="jun-section-code">02 // NATIONAL MEMORY</p>
-    <div class="jun-section-heading"><h2>One history, many points of view</h2><p>The global record is built from national histories. The catalog now provides a research structure for every ISO 3166-1 country and territory, plus ${flagEmoji("XK")} Kosovo under XK, while clearly separating sourced archives from open research queues.</p></div>
-    <div class="jun-nation-tools">
-      <label><span>Find a national archive</span><input type="search" data-jun-nation-search placeholder="Country, territory or code"></label>
-      <div class="jun-nation-filter" role="group" aria-label="Filter national archives"><button type="button" data-jun-nation-filter="all" aria-pressed="true">All <span>${junData.countries.length}</span></button><button type="button" data-jun-nation-filter="documented" aria-pressed="false">Documented <span>${documentedCountries}</span></button><button type="button" data-jun-nation-filter="pending" aria-pressed="false">Research queue <span>${junData.countries.length - documentedCountries}</span></button></div>
-      <p data-jun-nation-count>${junData.countries.length} national and territorial archives on view</p>
-    </div>
-    <div class="jun-country-grid">${junData.countries.map(renderJunCountry).join("")}</div>
-    <p class="jun-empty" data-jun-nation-empty hidden>No national archives match this view.</p>
+    <header class="jun-section-heading"><div><p class="jun-section-code">Countries and territories</p><h2>Explore the national archives</h2></div><p>Follow the scene through local videos, meetings and leagues. The research queue includes places where the archive is still gathering evidence.</p></header>
+    <div class="jun-index-search"><label for="jun-nation-query">Find a country or territory</label><input id="jun-nation-query" type="search" data-jun-nation-search placeholder="Name or country code" autocomplete="off"><p role="status" data-jun-nation-count>${documented.length} documented · ${pending.length} in the research queue</p></div>
+    <div class="jun-country-grid">${documented.map(renderJunCountry).join("")}</div>
+    <details class="jun-research-queue" data-jun-research-queue>
+      <summary><span>Research queue</span><small data-jun-queue-count>${pending.length} countries and territories</small></summary>
+      <ul>${pending.map((country) => `<li data-jun-nation="${country.code}" data-jun-nation-status="pending" data-jun-nation-searchable="${escapeHtml(countrySearchNames(country.code, country.name))}"><a href="${escapeHtml(country.archive)}" target="_blank" rel="noopener noreferrer">${flagEmoji(country.code)} ${escapeHtml(country.name)} <small>${country.code}</small></a></li>`).join("")}</ul>
+    </details>
+    <p class="jun-empty" data-jun-nation-empty hidden>No countries or territories match this search.</p>
   </div>
 </section>
 <section class="jun-section jun-figures-section" id="figures">
   <div class="section-inner">
-    <p class="jun-section-code">03 // KEY FIGURES WORLDWIDE</p>
-    <div class="jun-section-heading"><h2>The jumpers who moved the language forward</h2><p>A community-curated hall of influence across eras and countries. It is an evolving historical index, not a final ranking.</p></div>
+    <header class="jun-section-heading"><div><p class="jun-section-code">Key figures worldwide</p><h2>The people who shaped Jumpstyle</h2></div><p>A community-curated index of dancers, artists and organizers across countries and generations.</p></header>
+    <div class="jun-index-search"><label for="jun-figure-query">Find a person or project</label><input id="jun-figure-query" type="search" data-jun-figure-search placeholder="Name, alias, country or era" autocomplete="off"><p role="status" data-jun-figure-count>${junData.figures.length} figures</p></div>
     <div class="jun-figure-grid">${junData.figures.map(renderJunFigure).join("")}</div>
-    <a class="jun-inline-link" href="${junData.figuresUrl}" target="_blank" rel="noopener noreferrer">Explore the complete Key Figures Worldwide dataset <span aria-hidden="true">↗</span></a>
+    <p class="jun-empty" data-jun-figure-empty hidden>No figures match this search.</p>
+    <a class="jun-text-link jun-section-link" href="${junData.figuresUrl}" target="_blank" rel="noopener noreferrer">Open the Key Figures dataset <span aria-hidden="true">↗</span></a>
   </div>
 </section>
 <section class="jun-section jun-sources-section" id="sources">
   <div class="section-inner">
-    <p class="jun-section-code">04 // EVIDENCE NETWORK</p>
-    <div class="jun-section-heading"><h2>History with a source trail</h2><p>Official labels and charts establish public milestones. Contemporary press gives cultural context. Video titles, descriptions and upload dates locate meetings. Wayback snapshots recover forums, calendars and leagues that disappeared from the live web.</p></div>
-    <div class="jun-source-list">${junData.sourceTypes.map((source, index) => `<a href="${source.url}" target="_blank" rel="noopener noreferrer"><span>${String(index + 1).padStart(2, "0")}</span><div><small>${escapeHtml(source.type)} // ${renderLocale(source.locale)}</small><strong>${renderCountryText(source.label)}</strong></div><b aria-hidden="true">↗</b></a>`).join("")}</div>
+    <header class="jun-section-heading"><div><p class="jun-section-code">Sources</p><h2>Follow the evidence</h2></div><p>Charts, press, videos and archived forums help date events and trace how the dance developed.</p></header>
+    <ul class="jun-source-list">${junData.sourceTypes.map((source) => `<li><a href="${source.url}" target="_blank" rel="noopener noreferrer"><strong>${escapeHtml(source.label)}</strong><small>${escapeHtml(source.type)} · ${renderLocale(source.locale)}</small><span aria-hidden="true">↗</span></a></li>`).join("")}</ul>
     <div class="jun-method">
-      <div><span>01</span><strong>Event date</strong><p>Use the date stated in a title or description.</p></div><div><span>02</span><strong>Upload fallback</strong><p>If no event date survives, retain the upload date as an explicit approximation.</p></div><div><span>03</span><strong>Archive proof</strong><p>Preserve the original URL and the closest useful Wayback snapshot.</p></div><div><span>04</span><strong>Open review</strong><p>National contributors can add context and challenge uncertain claims.</p></div>
+      <div><strong>Event date</strong><p>Use the date stated in the source for the event itself.</p></div>
+      <div><strong>Upload date</strong><p>Label the publication date when the event date is missing.</p></div>
+      <div><strong>Archived pages</strong><p>A capture establishes when the page was available.</p></div>
     </div>
+    <a class="jun-text-link jun-section-link" href="${junData.repositoryUrl}/blob/main/docs/EDITORIAL_POLICY.md" target="_blank" rel="noopener noreferrer">Read the evidence policy <span aria-hidden="true">↗</span></a>
   </div>
 </section>
-<section class="jun-final"><div class="section-inner"><img src="${sitePath("assets/jun-logo.png")}" alt="" width="1080" height="1080"><p>Jumpstyle United Nations</p><strong>Every country holds a piece.<br>The archive keeps them together.</strong><div><a class="jun-button" href="${junData.repositoryUrl}" target="_blank" rel="noopener noreferrer">Contribute on GitHub <span aria-hidden="true">↗</span></a><a class="jun-button jun-button-dark" href="#timeline">Return to timeline <span aria-hidden="true">↑</span></a></div></div></section>`;
+<section class="jun-final"><div class="section-inner"><h2>Help document your scene</h2><p>Share public sources, local knowledge and corrections with the archive.</p><a class="jun-button" href="${junData.repositoryUrl}/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener noreferrer">Contribute on GitHub <span aria-hidden="true">↗</span></a></div></section>`;
 }
 
-function renderJunFullTimeline() {
-  const years = [...new Set(globalTimeline.eras.flatMap((era) => era.years.map((year) => year.year)))];
-  const anchoredYears = new Set();
-  return `<div class="jun-full-head">
-    <div><p>Canonical source transcription</p><h3>Every Global Timeline record</h3><p>${escapeHtml(globalTimeline.preamble)} The complete view below preserves all ${globalTimeline.events.length} detailed entries, the foundational context and empty year markers from the source Markdown.</p></div>
-    <a href="${sitePath("JUN/global-timeline.md")}" target="_blank" rel="noopener noreferrer">Open raw Markdown <span aria-hidden="true">↗</span></a>
-  </div>
-  <div class="jun-full-tools">
-    <label><span>Search all details</span><input type="search" data-jun-full-search placeholder="Person, meeting, country, track, year or source"></label>
-    <p data-jun-full-count>${globalTimeline.events.length} detailed records on view</p>
-  </div>
-  <nav class="jun-year-nav" aria-label="Complete timeline years">${years.map((year) => `<a href="#jun-full-${year}">${year}</a>`).join("")}</nav>
-  <div class="jun-full-eras">${globalTimeline.eras.map((era, index) => renderJunFullEra(era, index, anchoredYears)).join("")}</div>
-  <p class="jun-empty" data-jun-full-empty hidden>No complete records match this search.</p>`;
-}
-
-function renderJunFullEra(era, eraIndex, anchoredYears) {
-  return `<section class="jun-full-era" data-jun-full-era>
-    <header><span>${String(eraIndex + 1).padStart(2, "0")}</span><h3>${escapeHtml(era.title)}</h3></header>
-    <div>${era.years.map((year, yearIndex) => renderJunFullYear(year, yearIndex, anchoredYears)).join("")}</div>
+function renderJunChapter(era) {
+  const chapter = archiveMedia.chapters[era.id];
+  const recordId = chapter.record ?? globalTimeline.events.find((event) => [...markdownLinks(event.markdown)].some(({ url }) => sourceKey(url) === sourceKey(chapter.recordSource)))?.id;
+  if (!recordId || !Object.hasOwn(junResearch.recordCountries, recordId)) throw new Error(`Unknown exhibit record for ${era.id}`);
+  const artifact = chapter.image ? renderArchiveImage(chapter.image, "en") : renderArchiveVideo(chapter.video, "en");
+  return `<section class="jun-chapter" data-jun-chapter>
+    <div class="jun-chapter-intro">
+      <div><p class="jun-section-code">${escapeHtml(era.label)} · ${escapeHtml(era.years)}</p><h3>${escapeHtml(chapter.title)}</h3><p>${escapeHtml(chapter.text)}</p><a class="jun-text-link" href="#jun-record-${recordId}">Explore the record <span aria-hidden="true">→</span></a></div>
+      ${artifact}
+    </div>
+    <div class="jun-timeline">${junData.timeline.filter((event) => event.era === era.id).map(renderJunEvent).join("")}</div>
   </section>`;
 }
 
-function renderJunFullYear(year, yearIndex, anchoredYears) {
+function renderJunFullTimeline() {
+  const anchoredYears = new Set();
+  const eras = globalTimeline.eras.map((era) => `<section class="jun-full-era" data-jun-full-era>
+    <h3>${escapeHtml(era.title)}</h3>
+    ${era.years.map((year) => renderJunFullYear(year, anchoredYears)).join("")}
+  </section>`).join("");
+  return `<div class="jun-full-head">
+    <p>Complete transcription of the community timeline, including historical context and entries still awaiting public evidence.</p>
+    <a class="jun-text-link" href="${sitePath("JUN/global-timeline.md")}">Read the Markdown source <span aria-hidden="true">↗</span></a>
+  </div>
+  <details class="jun-year-menu"><summary>Jump to a year</summary><nav aria-label="Complete timeline years">${[...anchoredYears].map((year) => `<a href="#jun-full-${year}">${year}</a>`).join("")}</nav></details>
+  <div class="jun-full-eras">${eras}</div>`;
+}
+
+function renderJunFullYear(year, anchoredYears) {
   const shouldAnchor = !anchoredYears.has(year.year);
   if (shouldAnchor) anchoredYears.add(year.year);
   const id = shouldAnchor ? ` id="jun-full-${year.year}"` : "";
-  const context = year.context.map((text) => `<blockquote data-jun-full-context>${renderTimelineInline(text)}</blockquote>`).join("");
-  const yearMeta = `${year.year} ${year.context.join(" ")}`.toLowerCase();
-  const records = year.events.length
-    ? `<ol>${year.events.map((event) => `<li data-jun-full-event data-jun-full-searchable="${escapeHtml(`${year.year} ${event.month} ${event.markdown}`.toLowerCase())}"><span>${escapeHtml(event.month)}</span><div>${renderTimelineInline(event.markdown)}</div></li>`).join("")}</ol>`
-    : `<p class="jun-full-pending">No detailed record has been added for this year yet.</p>`;
-  return `<details class="jun-full-year" data-jun-full-year data-jun-full-meta="${escapeHtml(yearMeta)}"${id}${yearIndex === 0 ? " open" : ""}><summary><strong>${year.year}</strong><span>${year.events.length} ${year.events.length === 1 ? "record" : "records"}</span></summary><div class="jun-full-year-body">${context}${records}</div></details>`;
+  const label = year.year === year.end ? year.year : `${year.year}–${year.end}`;
+  const context = year.context.map((text) => `<p class="jun-full-context">${renderTimelineText(text)}</p>`).join("");
+  return `<details class="jun-full-year" data-jun-full-year${id}><summary><strong>${label}</strong><span data-jun-year-count>${year.events.length} ${year.events.length === 1 ? "record" : "records"}</span></summary>
+    <div class="jun-full-year-body">
+      ${context}
+      ${year.events.length ? `<ol>${year.events.map(renderJunFullRecord).join("")}</ol>` : `<p class="jun-full-context">No detailed record has been added for this year yet.</p>`}
+    </div>
+  </details>`;
 }
 
-function renderTimelineInline(markdown) {
-  let result = "";
+function renderJunFullRecord(event) {
+  const links = [...markdownLinks(event.markdown)];
+  const text = timelineText(event.markdown);
+  const countries = junResearch.recordCountries[event.id];
+  if (!countries) throw new Error(`Missing country assignments for record ${event.id}`);
+  const codes = countries.length ? countries : ["GLOBAL"];
+  const videos = recordVideos(links.map(({ url }) => url));
+  const images = archiveMedia.recordImages[event.id] ?? [];
+  const linked = links.some(({ url }) => /^https?:\/\//.test(url));
+  const title = text.split(/(?<=[.!?])\s/)[0];
+  return `<li class="jun-full-record" id="jun-record-${event.id}" ${junSearchAttributes("complete", { title, text, date: event.month, year: event.year, end: event.end, era: junEraForYear(Number(event.year)), codes, links, linked, hasMedia: videos.length + images.length > 0 })}>
+    <div class="jun-record-meta"><span>${escapeHtml(event.month)}</span>${countries.length ? `<span>${renderJunCountryNames(countries)}</span>` : ""}</div>
+    <p class="jun-record-text">${renderTimelineText(event.markdown)}</p>
+    <div class="jun-record-links">${links.map((link) => {
+      const href = timelineHref(link.url);
+      const label = link.text.length <= 60 ? link.text.replace(/[.。]$/, "") : sourceHost(href);
+      return `<a href="${escapeHtml(href)}" target="_blank" rel="noopener noreferrer">${escapeHtml(label)} <span aria-hidden="true">↗</span></a>`;
+    }).join("")}<a class="jun-permalink" href="#jun-record-${event.id}" aria-label="Permanent link to record ${event.id}">#${event.id}</a></div>
+    ${renderRecordMedia(videos, images)}
+  </li>`;
+}
+
+function renderTimelineText(markdown) {
   let cursor = 0;
-  const links = /\[([^\]]+)\]\(([^)]+)\)/g;
-  for (const match of markdown.matchAll(links)) {
-    result += renderTimelineText(markdown.slice(cursor, match.index));
-    const href = /^https?:\/\//.test(match[2])
-      ? match[2]
-      : `${junData.repositoryUrl}/blob/main/JumpstyleTimeline/Global/${match[2]}`;
-    result += `<a href="${escapeHtml(href)}" target="_blank" rel="noopener noreferrer">${renderTimelineText(match[1])}<span aria-hidden="true">↗</span></a>`;
-    cursor = match.index + match[0].length;
+  let text = "";
+  for (const { index, length, text: label } of markdownLinks(markdown)) {
+    text += markdown.slice(cursor, index) + label;
+    cursor = index + length;
   }
-  return result + renderTimelineText(markdown.slice(cursor));
-}
-
-function renderTimelineText(text) {
-  return renderCountryText(text).replace(/`([^`]+)`/g, "<code>$1</code>");
-}
-
-function timelinePlainText(markdown) {
-  return String(markdown)
-    .replace(/\[([^\]]+)\]\([^)]+\)/g, "$1")
-    .replaceAll("`", "");
+  return escapeHtml(text + markdown.slice(cursor)).replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>").replace(/`([^`]+)`/g, "<code>$1</code>");
 }
 
 function timelineCitation(markdown) {
-  return String(markdown).match(/\[[^\]]+\]\((https?:\/\/[^)]+)\)/)?.[1];
+  return [...markdownLinks(markdown)].find(({ url }) => /^https?:\/\//.test(url))?.url;
 }
 
-function parseGlobalTimeline(markdown) {
-  const eras = [];
-  const events = [];
-  const preamble = [];
-  let era = null;
-  let year = null;
-  let month = "Context";
-  let beforeGlobal = true;
+function timelineHref(url) {
+  return /^https?:\/\//.test(url) ? url : `${junData.repositoryUrl}/blob/main/JumpstyleTimeline/Global/${url}`;
+}
 
-  for (const line of markdown.split(/\r?\n/)) {
-    if (/^## Global/.test(line)) {
-      beforeGlobal = false;
-      continue;
-    }
-    if (beforeGlobal && line && !line.startsWith("#")) preamble.push(line);
-    const eraMatch = line.match(/^#{2,3} (?!Global)(.+)$/);
-    if (eraMatch) {
-      era = { title: eraMatch[1].trim(), years: [] };
-      eras.push(era);
-      year = null;
-      continue;
-    }
-    const yearMatch = line.match(/^#### (\d{4})/);
-    if (yearMatch) {
-      if (!era) {
-        era = { title: "Global context", years: [] };
-        eras.push(era);
-      }
-      year = { year: yearMatch[1], context: [], events: [] };
-      era.years.push(year);
-      month = "Context";
-      continue;
-    }
-    const monthMatch = line.match(/^\s*-\s+\*\*([^*]+)\*\*:\s*$/);
-    if (monthMatch) {
-      month = monthMatch[1].trim();
-      continue;
-    }
-    if (year && /^>/.test(line)) {
-      year.context.push(line.replace(/^>\s?/, ""));
-      continue;
-    }
-    if (year && /^[ ]{2}-[ ]+/.test(line)) {
-      const event = { year: year.year, month, markdown: line.replace(/^[ ]{2}-[ ]+/, "") };
-      year.events.push(event);
-      events.push(event);
-    }
-  }
+function sourceHost(url) {
+  return new URL(url).hostname.replace(/^www\./, "");
+}
 
-  return { preamble: preamble.join(" ").trim(), eras, events };
+function renderJunCountryNames(codes) {
+  return codes.map((code) => `${flagEmoji(code)} ${escapeHtml(junCountries.get(code)?.name ?? "Global")}`).join(" · ");
+}
+
+function junSearchAttributes(view, { title, text, date, year, end = year, era, codes, links, linked, hasMedia }) {
+  const sourceText = links.map(({ url, text: label }) => `${label} ${url}`).join(" ");
+  const countries = codes.map((code) => countrySearchNames(code, junCountries.get(code)?.name)).join(" ");
+  const fields = [title, text, `${year} ${end} ${date}`, countries, sourceText];
+  return `data-jun-record="${view}" data-jun-search-fields="${escapeHtml(JSON.stringify(fields))}" data-record-era="${era}" data-record-countries="${codes.join(" ")}" data-record-source="${linked}" data-record-media="${hasMedia}"`;
 }
 
 function renderJunEvent(event) {
-  return `<article class="jun-event" data-jun-event data-jun-era="${event.era}" data-jun-country="${event.code}">
-    <time>${escapeHtml(event.year)}</time>
-    <div class="jun-event-copy"><p class="jun-event-meta"><span>${flagsForCodes(event.code)} ${escapeHtml(event.country)}</span>${escapeHtml(event.date)}</p><h3>${renderCountryText(event.title)}</h3><p class="jun-event-description">${renderCountryText(event.text)}</p><p class="jun-event-impact"><strong>Why it matters</strong>${renderCountryText(event.impact)}</p></div>
-    <a href="${event.url}" target="_blank" rel="noopener noreferrer"><span>${escapeHtml(event.source)}</span><b aria-hidden="true">↗</b></a>
+  const id = `${event.year}-${slug(event.title)}`;
+  const videos = recordVideos([event.url], archiveMedia.highlights[id]);
+  const codes = event.code.split(" ");
+  const fields = junSearchAttributes("curated", {
+    title: event.title, text: `${event.text} ${event.impact}`, date: event.date, year: event.year, era: event.era,
+    codes, links: [{ url: event.url, text: event.source }], linked: true, hasMedia: videos.length > 0
+  });
+  return `<article class="jun-event" id="jun-highlight-${id}" ${fields}>
+    <time class="jun-event-year" datetime="${event.year}">${event.year}</time>
+    <div class="jun-event-copy">
+      <div class="jun-record-meta"><span>${flagsForCodes(event.code)} ${escapeHtml(event.country)}</span><span>${escapeHtml(event.date)}</span></div>
+      <h4>${escapeHtml(event.title)}</h4><p class="jun-event-description">${escapeHtml(event.text)}</p>
+      <p class="jun-event-impact"><strong>Why it matters</strong> ${escapeHtml(event.impact)}</p>
+      <div class="jun-record-links"><a href="${escapeHtml(event.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(event.source)} <span aria-hidden="true">↗</span></a><a class="jun-permalink" href="#jun-highlight-${id}" aria-label="Permanent link to this highlight">#</a></div>
+      ${renderRecordMedia(videos)}
+    </div>
   </article>`;
 }
 
+function recordVideos(urls, extraIds = []) {
+  return [...new Set([...extraIds, ...urls.map(youtubeId)])].filter((id) => Object.hasOwn(junResearch.videos, id));
+}
+
+function renderRecordMedia(videos, images = []) {
+  if (!videos.length && !images.length) return "";
+  const label = images.length && videos.length ? "View media" : images.length ? "View image" : videos.length === 1 ? "Watch video" : `Watch ${videos.length} videos`;
+  return `<details class="jun-record-media"><summary>${icon(videos.length ? "play" : "archive")}${label}</summary><div>${images.map((id) => renderArchiveImage(id, "en")).join("")}${videos.map((id) => renderArchiveVideo(id, "en")).join("")}</div></details>`;
+}
+
+function renderArchiveVideo(id, language, caption = "") {
+  if (!/^[A-Za-z0-9_-]{11}$/.test(id)) throw new Error(`Invalid archive video ID ${id}`);
+  const video = junResearch.videos[id];
+  const portuguese = language === "pt-BR";
+  const url = `https://www.youtube.com/watch?v=${id}`;
+  const openOnYouTube = portuguese ? "Abrir no YouTube" : "Open on YouTube";
+  if (!video) return `<p class="archive-video-source"><a href="${url}" target="_blank" rel="noopener noreferrer">${escapeHtml(caption || openOnYouTube)}</a></p>`;
+  const title = escapeHtml(video.title);
+  const play = portuguese ? "Reproduzir vídeo" : "Play video";
+  return `<figure class="archive-media archive-video">
+    <div class="archive-video-frame"><a class="archive-video-play" href="${url}" data-archive-video="${id}" data-video-title="${title}" aria-label="${play} — ${title}">
+      <img src="https://i.ytimg.com/vi/${id}/hqdefault.jpg" alt="" width="480" height="360" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+      <span aria-hidden="true">▶</span>
+    </a></div>
+    <figcaption><strong>${escapeHtml(caption || video.title)}</strong><span>${escapeHtml(video.channel)} · <a href="${url}" target="_blank" rel="noopener noreferrer">${openOnYouTube}</a></span></figcaption>
+  </figure>`;
+}
+
+function renderArchiveImage(id, language) {
+  const image = archiveMedia.images[id];
+  if (!image || !fs.existsSync(path.join(root, "src/assets/archive", image.file))) throw new Error(`Missing archive image ${id}`);
+  const { alt, caption } = image[language];
+  const modifications = language === "pt-BR" ? "versão em WebP" : "WebP version";
+  return `<figure class="archive-media archive-photo">
+    <img src="${sitePath(`assets/archive/${image.file}`)}" alt="${escapeHtml(alt)}" width="${image.width}" height="${image.height}" loading="lazy" decoding="async">
+    <figcaption><strong>${escapeHtml(caption)}</strong><span><a href="${image.source}" target="_blank" rel="noopener noreferrer">${escapeHtml(image.credit)}</a> · <a href="${image.licenseUrl}" target="_blank" rel="noopener noreferrer">${image.license}</a> · ${modifications}</span></figcaption>
+  </figure>`;
+}
+
 function renderJunCountry(country) {
-  const documented = country.status === "research-in-progress";
   const flag = flagEmoji(country.code);
-  return `<article class="jun-country" data-jun-nation data-jun-nation-status="${documented ? "documented" : "pending"}" data-jun-nation-searchable="${escapeHtml(`${country.code} ${country.name}`.toLowerCase())}"><div><span>${flag} ${country.code}</span><small>${documented ? "Sourced records" : "Research needed"}</small></div><h3>${flag} ${escapeHtml(country.name)}</h3><p>${renderCountryText(country.focus)}</p><dl><dt>${escapeHtml(country.figuresLabel || "Key figures")}</dt><dd>${renderCountryText(country.figures)}</dd></dl><a href="${country.archive}" target="_blank" rel="noopener noreferrer">Open ${flag} ${escapeHtml(country.name)} archive <span aria-hidden="true">↗</span></a></article>`;
+  return `<article class="jun-country" data-jun-nation="${country.code}" data-jun-nation-status="documented" data-jun-nation-searchable="${escapeHtml(countrySearchNames(country.code, country.name))}">
+    <h3><span aria-hidden="true">${flag}</span> ${escapeHtml(country.name)}</h3>
+    <p>${escapeHtml(country.focus)}</p>
+    ${country.figures !== "Research pending." ? `<dl><dt>${escapeHtml(country.figuresLabel || "Key figures")}</dt><dd>${escapeHtml(country.figures)}</dd></dl>` : ""}
+    <a class="jun-text-link" href="${escapeHtml(country.archive)}" target="_blank" rel="noopener noreferrer">Open ${escapeHtml(country.name)} archive <span aria-hidden="true">↗</span></a>
+  </article>`;
 }
 
 function renderJunTranslation() {
@@ -659,7 +788,7 @@ function renderJunTranslation() {
     .map((language) => `<option value="${escapeHtml(language.code)}">${escapeHtml(language.name)}</option>`)
     .join("");
   return `<div class="jun-translate" data-jun-translate>
-    <button type="button" class="jun-translate-button" aria-expanded="false" aria-controls="jun-translate-panel" data-jun-translate-toggle><span aria-hidden="true">A/文</span>Translate</button>
+    <button type="button" class="jun-translate-button" aria-expanded="false" aria-controls="jun-translate-panel" data-jun-translate-toggle><span aria-hidden="true">A/文</span> Translate</button>
     <div id="jun-translate-panel" class="jun-translate-panel" data-jun-translate-panel hidden>
       <label for="jun-translate-language">Automatic translation</label>
       <select id="jun-translate-language" data-jun-translate-language><option value="">Select a language</option>${options}</select>
@@ -668,9 +797,13 @@ function renderJunTranslation() {
   </div>`;
 }
 
-function renderJunFigure(figure, index) {
-  const flags = flagsForCodes(figure.code);
-  return `<article class="jun-figure"><span class="jun-figure-order">${String(index + 1).padStart(2, "0")}</span><div class="jun-figure-meta"><span>${flags} ${figure.code}</span><small>${flags} ${escapeHtml(figure.country)} // ${escapeHtml(figure.era)}</small></div><h3>${escapeHtml(figure.name)}</h3><p>${renderCountryText(figure.note)}</p><a href="${figure.url}" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">▶</span> Watch archive</a></article>`;
+function renderJunFigure(figure) {
+  const fields = [figure.name, countrySearchNames(figure.code, figure.country), figure.era, figure.note];
+  return `<article class="jun-figure" data-jun-figure-searchable="${escapeHtml(JSON.stringify(fields))}">
+    <p class="jun-record-meta"><span>${flagsForCodes(figure.code)} ${escapeHtml(figure.country)}</span><span>${escapeHtml(figure.era)}</span></p>
+    <h3>${escapeHtml(figure.name)}</h3><p>${escapeHtml(figure.note)}</p>
+    <a class="jun-text-link" href="${escapeHtml(figure.url)}" target="_blank" rel="noopener noreferrer">Open source <span aria-hidden="true">↗</span></a>
+  </article>`;
 }
 
 function flagEmoji(code) {
@@ -683,21 +816,9 @@ function flagsForCodes(codes) {
   return String(codes).split(/[^A-Z]+/).filter(Boolean).map(flagEmoji).filter(Boolean).join(" ");
 }
 
-function renderCountryText(value) {
-  const decorated = String(value).replace(countryNamePattern, (match, prefix, name) => {
-    const code = countryByName.get(name.toLocaleLowerCase("en"));
-    return `${prefix}${flagEmoji(code)} ${name}`;
-  });
-  return escapeHtml(decorated);
-}
-
 function renderLocale(locale) {
   const decorated = String(locale).replace(/\b[A-Z]{2}\b/g, (code) => countryCodes.has(code) ? `${flagEmoji(code)} ${code}` : code);
   return escapeHtml(decorated);
-}
-
-function escapeRegExp(value) {
-  return String(value).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 }
 
 function renderFbsHero(page) {
@@ -983,8 +1104,8 @@ function jsonLd(route) {
               position: index + 1,
               item: {
                 "@type": "CreativeWork",
-                name: `${event.year} ${event.month}: ${timelinePlainText(event.markdown)}`,
-                description: timelinePlainText(event.markdown),
+                name: `${event.year} ${event.month}: ${timelineText(event.markdown)}`,
+                description: timelineText(event.markdown),
                 temporalCoverage: event.year,
                 ...(citation ? { citation } : {})
               }
@@ -992,6 +1113,18 @@ function jsonLd(route) {
           })
         }
       ]
+    };
+  }
+  if (route === "/historia/") {
+    return {
+      "@context": "https://schema.org",
+      "@type": "Article",
+      headline: historyData.title,
+      description: historyData.description,
+      dateModified: historyData.updated,
+      inLanguage: "pt-BR",
+      mainEntityOfPage: new URL("historia/", siteData.site.url).href,
+      publisher: { "@type": "Organization", name: "Jumpstyle Brasil", url: siteData.site.url },
     };
   }
   return {

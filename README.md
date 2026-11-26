@@ -33,6 +33,9 @@ O build final fica em `dist/`.
 - `src/data/site-data.json`: navegacao, links, FAQ, roadmap e conteudo estruturado.
 - `src/data/jun-data.json`: timeline global, paises, figuras e fontes da pagina internacional `/JUN/`.
 - `src/data/global-timeline.md`: copia gerada da timeline canonica; nao deve ser editada manualmente.
+- `src/data/jun-research.json` e `src/generated/`: países por registro, índice de vídeo, busca e parser sincronizados a partir da JUN.
+- `src/data/archive-media.json`: mídia selecionada para as eras da JUN, galerias, créditos e licenças.
+- `src/data/history.json`: artigo enciclopédico em português, com seções e referências numeradas.
 - `src/styles/site.css`: tokens visuais e UI responsiva.
 - `src/scripts/main.js`: interacoes locais.
 - `scripts/`: build, smoke tests e auditorias.

@@ -2,6 +2,8 @@ const body = document.body;
 const menuButton = document.querySelector("[data-menu-button]");
 const dockMenuButton = document.querySelector("[data-dock-menu]");
 const siteNav = document.querySelector("[data-site-nav]");
+const historyToc = document.querySelector("[data-history-toc]");
+if (historyToc && matchMedia("(max-width: 899px)").matches) historyToc.open = false;
 
 function setMenu(open) {
   if (!menuButton || !siteNav) return;
@@ -20,7 +22,23 @@ menuButton?.addEventListener("click", () => {
 dockMenuButton?.addEventListener("click", () => setMenu(true));
 
 siteNav?.addEventListener("click", (event) => {
-  if (event.target instanceof HTMLAnchorElement) setMenu(false);
+  if (event.target.closest("a")) setMenu(false);
+});
+
+document.addEventListener("click", (event) => {
+  const link = event.target.closest("[data-archive-video]");
+  if (!link || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  const id = link.dataset.archiveVideo;
+  if (!/^[A-Za-z0-9_-]{11}$/.test(id)) return;
+  event.preventDefault();
+  const player = document.createElement("iframe");
+  player.src = `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0`;
+  player.title = link.dataset.videoTitle;
+  player.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
+  player.allowFullscreen = true;
+  player.referrerPolicy = "strict-origin-when-cross-origin";
+  link.replaceWith(player);
+  player.focus();
 });
 
 const junTranslate = document.querySelector("[data-jun-translate]");
@@ -126,147 +144,6 @@ fbsCards.forEach((card) => {
     });
   });
 });
-
-const junEvents = [...document.querySelectorAll("[data-jun-event]")];
-const junSearch = document.querySelector("[data-jun-search]");
-const junCountry = document.querySelector("[data-jun-country]");
-let junEra = "all";
-
-function updateJunTimeline() {
-  const query = junSearch?.value.trim().toLocaleLowerCase("en") || "";
-  const country = junCountry?.value || "all";
-  let visible = 0;
-
-  junEvents.forEach((event) => {
-    const countries = (event.dataset.junCountry || "").split(" ");
-    const matchesEra = junEra === "all" || event.dataset.junEra === junEra;
-    const matchesCountry = country === "all" || countries.includes(country);
-    const matchesQuery = !query || event.textContent.toLocaleLowerCase("en").includes(query);
-    const matches = matchesEra && matchesCountry && matchesQuery;
-    event.hidden = !matches;
-    if (matches) visible += 1;
-  });
-
-  const count = document.querySelector("[data-jun-count]");
-  if (count) count.textContent = `${visible} ${visible === 1 ? "milestone" : "milestones"} on view`;
-  const empty = document.querySelector("[data-jun-empty]");
-  if (empty) empty.hidden = visible !== 0;
-}
-
-document.querySelectorAll("[data-jun-era]").forEach((button) => {
-  button.addEventListener("click", () => {
-    junEra = button.dataset.junEra || "all";
-    document.querySelectorAll("[data-jun-era]").forEach((item) => {
-      item.setAttribute("aria-pressed", String(item === button));
-    });
-    updateJunTimeline();
-  });
-});
-
-junSearch?.addEventListener("input", updateJunTimeline);
-junCountry?.addEventListener("change", updateJunTimeline);
-
-const junViewButtons = [...document.querySelectorAll("[data-jun-view]")];
-const junViewPanels = [...document.querySelectorAll("[data-jun-view-panel]")];
-
-function setJunView(view, { focus = false, scroll = false } = {}) {
-  const activeButton = junViewButtons.find((button) => button.dataset.junView === view);
-  if (!activeButton) return;
-  junViewButtons.forEach((button) => {
-    const active = button === activeButton;
-    button.setAttribute("aria-selected", String(active));
-    button.tabIndex = active ? 0 : -1;
-  });
-  junViewPanels.forEach((panel) => {
-    panel.hidden = panel.dataset.junViewPanel !== view;
-  });
-  if (focus) activeButton.focus();
-  if (scroll) document.querySelector("#timeline")?.scrollIntoView({ behavior: "smooth", block: "start" });
-}
-
-junViewButtons.forEach((button, index) => {
-  button.addEventListener("click", () => setJunView(button.dataset.junView || "curated"));
-  button.addEventListener("keydown", (event) => {
-    if (!["ArrowLeft", "ArrowRight"].includes(event.key)) return;
-    event.preventDefault();
-    const direction = event.key === "ArrowRight" ? 1 : -1;
-    const next = junViewButtons[(index + direction + junViewButtons.length) % junViewButtons.length];
-    setJunView(next.dataset.junView || "curated", { focus: true });
-  });
-});
-
-document.querySelectorAll("[data-jun-open-complete], [data-jun-switch-complete]").forEach((control) => {
-  control.addEventListener("click", (event) => {
-    event.preventDefault();
-    setJunView("complete", { scroll: true });
-    history.replaceState(null, "", "#complete-archive");
-  });
-});
-
-const junFullSearch = document.querySelector("[data-jun-full-search]");
-const junFullEvents = [...document.querySelectorAll("[data-jun-full-event]")];
-const junFullYears = [...document.querySelectorAll("[data-jun-full-year]")];
-const junFullEras = [...document.querySelectorAll("[data-jun-full-era]")];
-
-function updateJunFullTimeline() {
-  const query = junFullSearch?.value.trim().toLocaleLowerCase("en") || "";
-  let visible = 0;
-
-  junFullYears.forEach((year) => {
-    const metaMatches = Boolean(query && (year.dataset.junFullMeta || "").includes(query));
-    let yearVisible = 0;
-    year.querySelectorAll("[data-jun-full-event]").forEach((event) => {
-      const matches = !query || metaMatches || (event.dataset.junFullSearchable || "").includes(query);
-      event.hidden = !matches;
-      if (matches) yearVisible += 1;
-    });
-    year.hidden = Boolean(query && !metaMatches && yearVisible === 0);
-    if (query && !year.hidden) year.open = true;
-    visible += yearVisible;
-  });
-
-  junFullEras.forEach((era) => {
-    era.hidden = [...era.querySelectorAll("[data-jun-full-year]")].every((year) => year.hidden);
-  });
-  const count = document.querySelector("[data-jun-full-count]");
-  if (count) count.textContent = `${visible} detailed ${visible === 1 ? "record" : "records"} on view`;
-  const empty = document.querySelector("[data-jun-full-empty]");
-  if (empty) empty.hidden = visible !== 0;
-}
-
-junFullSearch?.addEventListener("input", updateJunFullTimeline);
-if (location.hash === "#complete-archive") setJunView("complete");
-
-const junNations = [...document.querySelectorAll("[data-jun-nation]")];
-const junNationSearch = document.querySelector("[data-jun-nation-search]");
-let junNationFilter = "all";
-
-function updateJunNations() {
-  const query = junNationSearch?.value.trim().toLocaleLowerCase("en") || "";
-  let visible = 0;
-  junNations.forEach((nation) => {
-    const matchesStatus = junNationFilter === "all" || nation.dataset.junNationStatus === junNationFilter;
-    const matchesQuery = !query || (nation.dataset.junNationSearchable || "").includes(query);
-    nation.hidden = !(matchesStatus && matchesQuery);
-    if (!nation.hidden) visible += 1;
-  });
-  const count = document.querySelector("[data-jun-nation-count]");
-  if (count) count.textContent = `${visible} national and territorial ${visible === 1 ? "archive" : "archives"} on view`;
-  const empty = document.querySelector("[data-jun-nation-empty]");
-  if (empty) empty.hidden = visible !== 0;
-}
-
-document.querySelectorAll("[data-jun-nation-filter]").forEach((button) => {
-  button.addEventListener("click", () => {
-    junNationFilter = button.dataset.junNationFilter || "all";
-    document.querySelectorAll("[data-jun-nation-filter]").forEach((item) => {
-      item.setAttribute("aria-pressed", String(item === button));
-    });
-    updateJunNations();
-  });
-});
-
-junNationSearch?.addEventListener("input", updateJunNations);
 
 document.querySelectorAll("[data-faq-filter]").forEach((input) => {
   input.addEventListener("input", () => {

@@ -239,7 +239,7 @@
       "eyebrow": "Hard dance brasileira, digital e em movimento",
       "lead": "Seu ponto de encontro para aprender, conhecer a história, encontrar músicas e fazer parte da comunidade brasileira de Jumpstyle.",
       "primaryCta": { "label": "Começar a dançar", "route": "/como-dancar/" },
-      "secondaryCta": { "label": "Ver roadmap", "route": "/roadmap/" }
+      "secondaryCta": { "label": "Encontrar a comunidade", "route": "#comunidade", "icon": "users" }
     },
     {
       "route": "/all-star/",

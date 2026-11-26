@@ -1,0 +1,21 @@
+.archive-media {
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid var(--archive-line, #c5ced8);
+  border-radius: 8px;
+  background: var(--archive-background, #f2f5f8);
+}
+.archive-media > img { width: 100%; }
+.archive-media figcaption { display: grid; gap: .1rem; padding: .65rem .75rem; color: var(--archive-caption, #45556b); font-size: .84rem; line-height: 1.4; }
+.archive-media figcaption strong { color: inherit; font-size: .93rem; }
+.archive-media figcaption a { color: var(--archive-accent, #174584); text-underline-offset: .16em; }
+.archive-video-frame { position: relative; aspect-ratio: 16 / 9; background: #08101f; }
+.archive-video-play,
+.archive-video-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.archive-video-play { display: grid; place-items: center; color: white; text-decoration: none; }
+.archive-video-play:focus-visible { z-index: 1; outline-offset: -4px; }
+.archive-video-play img { position: absolute; width: 100%; height: 100%; object-fit: cover; }
+.archive-video-play span { position: relative; display: grid; place-items: center; width: 54px; height: 54px; padding-left: .15rem; border: 1px solid #fff8; border-radius: 50%; background: #08101fe8; color: white; font-size: 1.3rem; }
+.archive-video-play:hover span { background: var(--archive-accent, #174584); color: var(--archive-play-hover, #08101f); }
+.history-page .archive-video-play:hover span { --archive-play-hover: white; }

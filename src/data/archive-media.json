@@ -1,0 +1,89 @@
+{
+  "images": {
+    "koefnoen": {
+      "file": "koefnoen-2007.webp",
+      "width": 1200,
+      "height": 800,
+      "source": "https://commons.wikimedia.org/wiki/File:Koefnoen_jumpstyle.jpg",
+      "credit": "Pixel Addict / Wikimedia Commons",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "en": {
+        "alt": "Three Koefnoen performers in dark suits dance together outdoors in The Hague.",
+        "caption": "Dutch TV satire Koefnoen stages Jumpstyle in The Hague, April 2007."
+      },
+      "pt-BR": {
+        "alt": "Três atores de terno do programa Koefnoen dançam juntos ao ar livre, em Haia.",
+        "caption": "O programa de sátira neerlandês Koefnoen encenou o Jumpstyle em Haia, em abril de 2007."
+      }
+    },
+    "outdoor-dance": {
+      "file": "jumpstyle-2006.webp",
+      "width": 960,
+      "height": 540,
+      "source": "https://commons.wikimedia.org/wiki/File:JumpStyle_HardJump_Shuffle_oblivion_doprigalsa_vizhit_siemka.webm",
+      "credit": "Zelio007 / Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "en": {
+        "alt": "Dancers practice footwork on an outdoor basketball court.",
+        "caption": "Frame from a community video catalogued as Jumpstyle, Hardjump and Shuffle."
+      },
+      "pt-BR": {
+        "alt": "Dançarinos praticam passos numa quadra de basquete ao ar livre.",
+        "caption": "Frame de um vídeo comunitário catalogado como Jumpstyle, Hardjump e Shuffle."
+      }
+    }
+  },
+  "recordImages": {
+    "278": [
+      "koefnoen"
+    ]
+  },
+  "highlights": {
+    "2006-tutorials-turn-viewers-into-jumpers": [
+      "QNNUDS_hgUk"
+    ],
+    "2007-berlin-meetings-make-the-multijump-monumental": [
+      "U7S8venJ6B0"
+    ],
+    "2017-to-da-bone-carries-internet-jumpstyle-onto-the-contemporary-stage": [
+      "s9leiul63ic"
+    ],
+    "2026-topjumperz-returns-as-a-worldwide-distributed-league": [
+      "StgqZdyAu9Q"
+    ]
+  },
+  "chapters": {
+    "roots": {
+      "title": "From the club floor",
+      "text": "Belgian labels and Dutch club records give Jump an audience. Hear DJ Furax’s Big Orgus in a later official release and trace the 2003 club hit in the archive.",
+      "video": "qqDLTk6Hu9k",
+      "record": "276"
+    },
+    "web": {
+      "title": "From tutorial to television",
+      "text": "Tutorials and clips travel through Google Video and YouTube. By 2007, Dutch television can count on its audience recognizing the steps.",
+      "image": "koefnoen",
+      "record": "278"
+    },
+    "league": {
+      "title": "A league built from uploads",
+      "text": "Dancers meet in cities and compete across borders. The Russian league preview shows how video submissions and brackets became part of the culture.",
+      "video": "bEzrZSwCEnM",
+      "recordSource": "https://www.youtube.com/watch?v=bEzrZSwCEnM"
+    },
+    "network": {
+      "title": "Jumpers take the stage",
+      "text": "Regional meetings and online circles keep the dance moving. (LA)HORDE recruits jumpers over the internet and takes their practice into contemporary theatre.",
+      "video": "s9leiul63ic",
+      "record": "285"
+    },
+    "revival": {
+      "title": "The culture meets a new generation",
+      "text": "Short videos bring new dancers into the scene. In São Paulo, Jumpstyle Brasil and Fireborn Squad take part in the footage for D-Stroyer’s Jumpstyle Never Dies.",
+      "video": "AxL1BJcTx00",
+      "record": "249"
+    }
+  }
+}

@@ -28,7 +28,7 @@
 
 .jun-page .site-credit {
   border-color: var(--jun-line);
-  background: var(--jun-black);
+  background: var(--jun-bg);
   color: var(--jun-muted);
 }
 

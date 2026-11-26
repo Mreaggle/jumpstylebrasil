@@ -35,7 +35,7 @@
   "timeline": [
     {
       "year": "1991",
-      "date": "December 1991",
+      "date": "1991",
       "era": "roots",
       "country": "Belgium / Netherlands",
       "code": "BE NL",
@@ -59,12 +59,12 @@
     },
     {
       "year": "1993",
-      "date": "1993",
+      "date": "1993–1994",
       "era": "roots",
       "country": "Belgium",
       "code": "BE",
       "title": "Belgian labels and clubs build a home",
-      "text": "Bonzai Jumps separates the emerging sound from hardcore while venues such as Complexe Cap'tain anchor the scene in Belgium and northern France.",
+      "text": "Complexe Cap'tain opens in 1993, connecting Belgian and northern French clubbers. By 1994 Bonzai Jumps is distributing the emerging sound as a dedicated sublabel.",
       "source": "Bonzai Jumps archive",
       "url": "https://www.discogs.com/label/1369-Bonzai-Jumps",
       "impact": "A stable ecosystem of venues and record labels gave the sound the infrastructure needed to survive, circulate and evolve."
@@ -95,14 +95,14 @@
     },
     {
       "year": "1997",
-      "date": "1997",
+      "date": "Late 1990s",
       "era": "roots",
       "country": "Belgium",
       "code": "BE",
-      "title": "Skïen gives Jump music its own dance",
-      "text": "The ski-like dragging and jumping base associated with Cherry Moon becomes the common ancestor from which Oldschool, Hardjump and Tekstyle distinctions later emerge.",
-      "source": "Skïen video history",
-      "url": "https://www.youtube.com/watch?v=N9RD2dlP5KQ",
+      "title": "The archive traces an early dance vocabulary to Skïen",
+      "text": "Community accounts associate a ski-like motion with Cherry Moon in Lokeren and the steps that preceded later Jump styles. The exact date of the first steps remains open.",
+      "source": "JUN community chronology",
+      "url": "https://github.com/Mreaggle/JumpstyleUnitedNations/blob/main/JumpstyleTimeline/Global/global-timeline.md",
       "impact": "This club-born dance separated Jumpstyle's movement language from adjacent rave practices and made participation central to the culture."
     },
     {
@@ -340,9 +340,9 @@
       "country": "Brazil",
       "code": "BR",
       "title": "A footwear campaign backs a national meeting",
-      "text": "Olympikus works with the Orkut-era Jumpstyle Brasil community on a major national meeting, showing an early bridge between an online dance community and a Brazilian brand.",
-      "source": "JUN Global Timeline",
-      "url": "https://www.youtube.com/watch?v=B4FP-ACzWks",
+      "text": "The Brazilian community chronology records a 2009 national meeting involving Olympikus and the Orkut-era Jumpstyle Brasil community. A surviving commercial dates the related advertising campaign to 2008.",
+      "source": "JUN community chronology",
+      "url": "https://github.com/Mreaggle/JumpstyleUnitedNations/blob/main/JumpstyleTimeline/Global/global-timeline.md",
       "impact": "Commercial sponsorship documented Jumpstyle's visibility outside its own channels and enabled a community gathering at national scale."
     },
     {
@@ -623,15 +623,15 @@
     },
     {
       "year": "2026",
-      "date": "1 May 2026-ongoing",
+      "date": "May–November 2026",
       "era": "revival",
       "country": "Russia / Global",
       "code": "RU GLOBAL",
       "title": "TOPJUMPERZ returns as a worldwide distributed league",
-      "text": "Badsz, a Russian jumper and founder of Russian Village Boys, reconnects his historic TOPJUMPERZ project with a global competition based on country representation, participant uploads under a shared title pattern, structured judging and a €2,000 prize pool.",
-      "source": "TOPJUMPERZ League",
-      "url": "https://www.youtube.com/watch?v=StgqZdyAu9Q",
-      "impact": "Its common title format lets entrants publish from their own channels while country representation, judging and prizes reconnect decentralized creators to a shared global event; its long-term impact is still emerging."
+      "text": "Badsz revives TOPJUMPERZ as an international video league. The official bracket lists 89 entrants and names Marshall of Mexico as champion after a 6–3 final against Klucha of Poland.",
+      "source": "TOPJUMPERZ official bracket",
+      "url": "https://topjumperz.com/league/?id=lg-d1",
+      "impact": "The tournament combined uploads from individual dancers with a shared competition format, judging and country representation."
     }
   ],
   "figures": [
@@ -1120,11 +1120,11 @@
     {
       "code": "AR",
       "name": "Argentina",
-      "focus": "A JUN national archive with cross-border meeting leads that still require stable public records.",
+      "focus": "Combined Shuffle and Jumpstyle meetings in 2015 and the Argentina Hard Dance Generation gathering at Puerto Madero in 2017.",
       "figuresLabel": "Research status",
       "figures": "Open evidence queue",
       "archive": "https://github.com/Mreaggle/JumpstyleUnitedNations/blob/main/JumpstyleTimeline/Argentina/ar-timeline.md",
-      "status": "research-needed"
+      "status": "research-in-progress"
     },
     {
       "code": "AM",
@@ -1313,10 +1313,10 @@
     {
       "code": "BG",
       "name": "Bulgaria",
-      "focus": "National archive structure ready for sourced community research.",
+      "focus": "The Varna recording for We Jump the World 2021 documents a local contribution to a global event.",
       "figures": "Research pending.",
       "archive": "https://github.com/Mreaggle/JumpstyleUnitedNations/blob/main/JumpstyleTimeline/Bulgaria/bg-timeline.md",
-      "status": "research-needed"
+      "status": "research-in-progress"
     },
     {
       "code": "BF",
@@ -1513,11 +1513,11 @@
     {
       "code": "CZ",
       "name": "Czech Republic",
-      "focus": "An open national history awaiting verified crews, meetings, leagues and original uploads.",
+      "focus": "The Republic of Jumpstyle community film documents the Prague scene in 2013.",
       "figuresLabel": "Research status",
       "figures": "Open evidence queue",
       "archive": "https://github.com/Mreaggle/JumpstyleUnitedNations/blob/main/JumpstyleTimeline/Czech%20Republic/cz-timeline.md",
-      "status": "research-needed"
+      "status": "research-in-progress"
     },
     {
       "code": "DK",
@@ -1866,10 +1866,10 @@
     {
       "code": "IN",
       "name": "India",
-      "focus": "National archive structure ready for sourced community research.",
+      "focus": "(LA)HORDE and Ballet National de Marseille brought To Da Bone to the Kiran Nadar Museum of Art in New Delhi in 2024.",
       "figures": "Research pending.",
       "archive": "https://github.com/Mreaggle/JumpstyleUnitedNations/blob/main/JumpstyleTimeline/India/in-timeline.md",
-      "status": "research-needed"
+      "status": "research-in-progress"
     },
     {
       "code": "ID",
@@ -1938,11 +1938,11 @@
     {
       "code": "JP",
       "name": "Japan",
-      "focus": "An open JUN research route for local dancers, hard-dance exchange and meeting records.",
+      "focus": "Tasshi’s Osaka meeting film and a 2020 meet-up preserve records of the Japanese scene.",
       "figuresLabel": "Research status",
       "figures": "Open evidence queue",
       "archive": "https://github.com/Mreaggle/JumpstyleUnitedNations/blob/main/JumpstyleTimeline/Japan/jp-timeline.md",
-      "status": "research-needed"
+      "status": "research-in-progress"
     },
     {
       "code": "JE",
@@ -2124,11 +2124,11 @@
     {
       "code": "MY",
       "name": "Malaysia",
-      "focus": "An open national archive for regional crews, gatherings and links with Southeast Asian communities.",
+      "focus": "The Lepax Boyzz Jumpen meeting film documents Malaysian Jumpstyle activity in 2013.",
       "figuresLabel": "Research status",
       "figures": "Open evidence queue",
       "archive": "https://github.com/Mreaggle/JumpstyleUnitedNations/blob/main/JumpstyleTimeline/Malaysia/my-timeline.md",
-      "status": "research-needed"
+      "status": "research-in-progress"
     },
     {
       "code": "MV",
@@ -2774,10 +2774,10 @@
     {
       "code": "CH",
       "name": "Switzerland",
-      "focus": "National archive structure ready for sourced community research.",
+      "focus": "The Jumpstyle Switzerland calendar records meetings in Zürich, Aarau and Bern in 2008–2009.",
       "figures": "Research pending.",
       "archive": "https://github.com/Mreaggle/JumpstyleUnitedNations/blob/main/JumpstyleTimeline/Switzerland/ch-timeline.md",
-      "status": "research-needed"
+      "status": "research-in-progress"
     },
     {
       "code": "SY",

@@ -10,6 +10,7 @@ const candidates = [
   sourceArg,
   process.env.JUN_TIMELINE_SOURCE,
   "jun-archive/JumpstyleTimeline/Global/global-timeline.md",
+  "jumpstyleunitednations/JumpstyleTimeline/Global/global-timeline.md",
   "../JumpstyleUnitedNations/JumpstyleTimeline/Global/global-timeline.md"
 ].filter(Boolean);
 const source = candidates.map((candidate) => path.resolve(root, candidate)).find(fs.existsSync);
@@ -30,10 +31,30 @@ const keyFiguresMarkdown = fs.readFileSync(keyFiguresSourcePath, "utf8");
 const junData = JSON.parse(fs.readFileSync(junDataPath, "utf8"));
 const expectedFigures = parseKeyFigures(keyFiguresMarkdown, junData);
 const eventCount = (canonical.match(/^[ ]{2}-[ ]+/gm) || []).length;
+const countryRegistry = JSON.parse(fs.readFileSync(path.join(archiveRoot, "data/country-research.json"), "utf8"));
+const sourceRegistry = JSON.parse(fs.readFileSync(path.join(archiveRoot, "data/source-registry.json"), "utf8"));
+const mapping = JSON.parse(fs.readFileSync(path.join(archiveRoot, "data/global-event-countries.json"), "utf8"));
+const videoIndex = JSON.parse(fs.readFileSync(path.join(archiveRoot, "data/video-index.json"), "utf8"));
+const archiveIndex = {
+  reviewedThrough: sourceRegistry.lastReviewed,
+  countryStatus: Object.fromEntries(countryRegistry.countries.map(({ code, status }) => [code, status])),
+  recordCountries: mapping.events,
+  videos: videoIndex.videos,
+};
+const generated = [
+  ["src/data/jun-research.json", `${JSON.stringify(archiveIndex, null, 2)}\n`],
+  ...["search", "timeline"].map((name) => [
+    `src/generated/jun-${name}.mjs`,
+    fs.readFileSync(path.join(archiveRoot, `scripts/lib/${name}.mjs`), "utf8"),
+  ]),
+];
 
 if (eventCount === 0) {
   console.error(`sync:jun: canonical source has no detailed events: ${source}`);
   process.exit(1);
+}
+if (eventCount !== mapping.expectedEventCount || crypto.createHash("sha256").update(canonical).digest("hex") !== mapping.sourceSha256) {
+  throw new Error("Canonical JUN country assignments do not match the timeline snapshot.");
 }
 
 const manifest = JSON.parse(fs.readFileSync(manifestPath, "utf8"));
@@ -55,11 +76,12 @@ const contentMatches = current === canonical;
 const manifestMatches = globalSource.observed_blob_sha === canonicalBlobSha;
 const figuresMatch = JSON.stringify(junData.figures) === JSON.stringify(expectedFigures);
 const figuresManifestMatches = keyFiguresSource.observed_blob_sha === keyFiguresBlobSha;
+const generatedMismatches = generated.filter(([file, content]) => !fs.existsSync(file) || fs.readFileSync(file, "utf8") !== content);
 
 if (checkOnly) {
-  if (!contentMatches || !manifestMatches || !figuresMatch || !figuresManifestMatches) {
+  if (!contentMatches || !manifestMatches || !figuresMatch || !figuresManifestMatches || generatedMismatches.length) {
     console.error(
-      `sync:jun: site copy is stale (canonical=${eventCount} events, content=${contentMatches ? "ok" : "different"}, timeline-manifest=${manifestMatches ? "ok" : "different"}, figures=${figuresMatch ? "ok" : "different"}, figures-manifest=${figuresManifestMatches ? "ok" : "different"})`
+      `sync:jun: site copy is stale (canonical=${eventCount} events, content=${contentMatches ? "ok" : "different"}, timeline-manifest=${manifestMatches ? "ok" : "different"}, figures=${figuresMatch ? "ok" : "different"}, figures-manifest=${figuresManifestMatches ? "ok" : "different"}, generated=${generatedMismatches.map(([file]) => file).join(", ") || "ok"})`
     );
     process.exit(1);
   }
@@ -68,6 +90,10 @@ if (checkOnly) {
 }
 
 if (!contentMatches) fs.writeFileSync(target, canonical);
+for (const [file, content] of generatedMismatches) {
+  fs.mkdirSync(path.dirname(file), { recursive: true });
+  fs.writeFileSync(file, content);
+}
 if (!figuresMatch) {
   junData.figures = expectedFigures;
   fs.writeFileSync(junDataPath, `${JSON.stringify(junData, null, 2)}\n`);

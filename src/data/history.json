@@ -1,0 +1,217 @@
+{
+  "title": "História do Jumpstyle",
+  "description": "História do Jumpstyle como dança e gênero musical, dos clubes belgas à circulação pela internet, às ligas e à cena brasileira.",
+  "updated": "2026-11-26",
+  "summary": [
+    {
+      "text": "Jumpstyle é o nome de uma dança e de uma vertente da música eletrônica associada às pistas belgas do fim dos anos 1990. A dança combina saltos, chutes e trocas de apoio em relação à batida. Nos Países Baixos, *jump* também designa a música, e *jumpen*, o ato de dançar.",
+      "refs": ["campenhout", "jumper"]
+    },
+    {
+      "text": "A partir de meados dos anos 2000, vídeos amadores e tutoriais levaram os passos para fora das casas noturnas. Nas décadas seguintes, encontros, ligas por vídeo e grupos locais criaram repertórios próprios. No Brasil, o YouTube, o Orkut e os encontros presenciais estiveram entre os principais espaços dessa circulação.",
+      "refs": ["jun", "folha"]
+    }
+  ],
+  "infobox": {
+    "image": "koefnoen",
+    "facts": [
+      ["Contexto de origem", "Clubes e selos de hard dance da Bélgica"],
+      ["Consolidação musical", "Fim da década de 1990"],
+      ["Difusão internacional", "Tutoriais, vídeos coletivos, encontros e ligas"],
+      ["Movimentos", "Saltos, chutes, giros e batidas dos pés"]
+    ]
+  },
+  "sections": [
+    {
+      "id": "origens",
+      "title": "Origens e consolidação",
+      "parts": [
+        {
+          "text": "No começo dos anos 1990, discos belgas e neerlandeses já circulavam entre cenas de techno, trance e hardcore. A JUN inclui *Pull Over* (1991), de Speedy J, e *Poing* (1992), do Rotterdam Termination Source, como antecedentes sonoros. São referências para entender a pista da época. A documentação de uma indústria musical que chamava o gênero de *jump* fica mais clara no fim da década.",
+          "refs": ["jun", "speedy", "poing"]
+        },
+        {
+          "text": "Em 1997, o selo belga Jumper Records começou a publicar discos como *Attention*, de Da Rick. A faixa apareceu na parada flamenga em 1998, chegando à 12ª posição. *Bill & Monica* alcançou o nono lugar no mesmo ano, e *Halloween*, de Da Boy Tommy, liderou a parada por três semanas em 1999. Os registros de catálogo e as paradas permitem datar essa expansão comercial com mais segurança que a invenção de um passo de dança.",
+          "refs": ["jumper", "attention", "bill", "halloween"]
+        },
+        {
+          "text": "O acervo comunitário relaciona formas iniciais de dançar Jump à boate Cherry Moon, em Lokeren, e à expressão *skiën*, associada a movimentos que lembram o esqui. Os depoimentos ajudam a localizar a tradição no circuito de clubes. A data precisa e a autoria dos primeiros passos continuam em aberto. No início dos anos 2000, sucessos de pista como *Big Orgus*, de DJ Furax, documentam a continuidade desse circuito.",
+          "refs": ["jun", "campenhout", "furax"]
+        }
+      ]
+    },
+    {
+      "id": "popularizacao",
+      "title": "Popularização e circulação digital",
+      "parts": [
+        {
+          "text": "Dançarinos neerlandeses já ensinavam passos pela internet em 2006. Em 2007, o projeto Patrick Jumpen, com Patrick Pereira e Dion Teurlings, ajudou a popularizar a dança em tutoriais, apresentações e discos. Na parada neerlandesa, *Freefall*, de Jeckyll & Hyde, chegou ao primeiro lugar e *Holiday*, de Patrick Jumpen, ao quinto. Naquele mesmo ano, o Jump já aparecia na televisão e em eventos para públicos de milhares de pessoas.",
+          "refs": ["campenhout", "top40", "holiday", "eenvandaag", "herfstpop"]
+        },
+        {
+          "media": { "video": "QNNUDS_hgUk", "caption": "Tutorial em inglês de Patrick e Dion, republicado em 2013 pela Lower East Side Records." }
+        },
+        {
+          "text": "A circulação foi desigual. Clubes franco-belgas programavam Jump e outras vertentes de hard dance, enquanto grupos filmavam em quartos, praças e estações. O vídeo de um encontro em Berlim, datado de 8 de dezembro de 2007 na descrição, mostra como as gravações coletivas ajudaram a transmitir o formato do *meeting*. No Reino Unido, o álbum *Jumping All Over the World*, do Scooter, liderou a parada em 2008.",
+          "refs": ["lemonde", "berlin", "scooter"]
+        }
+      ]
+    },
+    {
+      "id": "musica",
+      "title": "Características musicais",
+      "parts": [
+        {
+          "text": "O jump belga combinou bumbos marcados, padrões repetitivos e timbres associados ao repertório eletrônico anterior. O impulso do bumbo dá ao dançarino uma referência para marcar apoios e chutes. Os repertórios da dança também incorporaram faixas de hardstyle e French Tek. O nome da música usada em uma apresentação e o nome do estilo de dança podem, portanto, ser diferentes.",
+          "refs": ["campenhout", "jumper", "ballet"]
+        }
+      ]
+    },
+    {
+      "id": "danca",
+      "title": "Dança e estilos",
+      "parts": [
+        {
+          "text": "Uma *base* é uma sequência de apoio, salto e chute que pode ser repetida ao longo da música. Um *trick* é uma manobra individual, e um *combo*, uma ligação entre movimentos. *Onbeat* descreve a relação dos passos com o pulso. A apresentação pode ser solo, em dupla ou em grupo. Um *multijump* costuma reunir participantes em sequências sincronizadas.",
+          "refs": ["faq", "campenhout", "taf"]
+        },
+        {
+          "text": "Oldschool é um nome usado para bases tradicionais de chutes e trocas de apoio. Hardjump tende a acentuar a marcação dos pés. Sidejump aparece como categoria das ligas russas e é associado a mudanças de direção e a giros. Na Polônia, Ownstyle se tornou um termo para a construção de repertório pessoal. Tekstyle, associado ao eixo Bélgica–norte da França, combina apoios, giros, deslizamentos e diferentes usos do tronco. Os nomes e as fronteiras variam entre comunidades e épocas.",
+          "refs": ["campenhout", "jun", "russian", "faq"]
+        },
+        {
+          "media": { "image": "outdoor-dance" }
+        }
+      ]
+    },
+    {
+      "id": "encontros",
+      "title": "Encontros, competições e palco",
+      "parts": [
+        {
+          "text": "Em 2008, a TAF registrou um campeonato alemão com provas individuais, em dupla e em grupo. No mesmo ano circulava uma prévia da primeira liga russa, e uma captura de 2009 do JumpstylePolska.pl preserva áreas dedicadas a encontros e campeonatos. Em ligas por vídeo, cada participante enviava uma gravação para a rodada. Técnica, variedade, execução no ritmo e energia aparecem como critérios, com pesos e regras definidos por cada organização.",
+          "refs": ["taf2008", "russian-video", "poland-forum", "taf", "faq"]
+        },
+        {
+          "media": { "video": "bEzrZSwCEnM", "caption": "Prévia da primeira liga russa de Jumpstyle, publicada em dezembro de 2008." }
+        },
+        {
+          "text": "A expansão para além dos primeiros centros aparece em registros como a reportagem sobre os Jump Lords de Guadalajara, em 2011, e os vídeos de encontros da Indonésia. Na Polônia, centros culturais municipais sediaram encontros e torneios já na década de 2010. No teatro, (LA)HORDE apresentou uma versão curta de *To Da Bone* em 2016 e desenvolveu a peça completa para 2017–2018, com dançarinos recrutados a partir da comunidade de vídeo.",
+          "refs": ["guadalajara", "indonesia", "wojkowice", "ballet", "institut"]
+        },
+        {
+          "media": { "video": "s9leiul63ic", "caption": "Teaser de To Da Bone, publicado pelo coletivo (LA)HORDE." }
+        }
+      ]
+    },
+    {
+      "id": "brasil",
+      "title": "Jumpstyle no Brasil",
+      "subsections": [
+        {
+          "id": "primeiros-registros",
+          "title": "Primeiros registros e comunidades",
+          "parts": [
+            {
+              "text": "A cronologia da JUN reúne registros brasileiros a partir de 2007, incluindo o grupo 2fast2Jump e equipes que surgiram nos anos seguintes. Em abril de 2009, a *Folha de Londrina* registrou RafaJumpen à frente dos High Jumpers, então com 18 integrantes pelo país. A reportagem descreveu o *feat*, em que cada dançarino filmava sua parte e o grupo reunia as gravações em um único vídeo. YouTube, Orkut e MSN permitiam coordenar esse trabalho a distância.",
+              "refs": ["jun", "folha"]
+            },
+            {
+              "text": "Em novembro de 2008, uma cópia de um comercial da Olympikus com Jumpstyle já estava no YouTube. O acervo comunitário registra também uma colaboração da marca com a Jumpstyle Brasil num encontro nacional em 2009. O vídeo documenta a campanha publicitária. O encontro tem sua própria documentação comunitária.",
+              "refs": ["olympikus", "jun"]
+            },
+            {
+              "media": { "video": "tXq1O-RtMqs", "caption": "Cópia do comercial da Olympikus publicada em 2 de novembro de 2008." }
+            }
+          ]
+        },
+        {
+          "id": "ligas-brasil",
+          "title": "Ibirapuera, ligas e equipes",
+          "parts": [
+            {
+              "text": "O Parque Ibirapuera, em São Paulo, tornou-se um ponto de encontro. A JUN registra filmagens ligadas a RafaJumpen em 2011 e atribui a All-Ass a organização de um encontro em 2012. A Liga Jumpstyle Brasil já se desenvolvia em 2010 e o arquivo registra Dang3r e Cursebird numa final de 2013. Em 2014, o fechamento do Orkut retirou de circulação a plataforma onde parte dessas comunidades se organizava.",
+              "refs": ["jun", "jun-br", "orkut"]
+            },
+            {
+              "text": "Segundo o histórico da Jumpstyle Brasil, integrantes de diferentes gerações voltaram a organizar atividades em 2016. Em 2017 surgiu a Fireborn Squad, reunindo dançarinos de diferentes regiões para treinos, gravações e ligas internacionais. A JUN registra a retomada de intercâmbios em 2023, com uma visita a Santiago do Chile e outro encontro no Ibirapuera em novembro.",
+              "refs": ["fbs", "jun"]
+            }
+          ]
+        },
+        {
+          "id": "tv-e-clipe",
+          "title": "Televisão, música e preservação",
+          "parts": [
+            {
+              "text": "Em fevereiro de 2024, um encontro no Ibirapuera serviu de locação para o clipe *Jumpstyle Never Dies*, de D-Stroyer, com participação da comunidade e da Fireborn Squad. Em 5 de março, dançarinos se apresentaram no *Mais Você*, da TV Globo. O single saiu em 27 de março pela Hardfall Records, acompanhado do clipe oficial.",
+              "refs": ["fbs", "globo", "dstroyer"]
+            },
+            {
+              "media": { "video": "AxL1BJcTx00", "caption": "Jumpstyle Never Dies, videoclipe oficial publicado por D-Stroyer em março de 2024." }
+            },
+            {
+              "text": "A comunidade brasileira também participou da criação da Jumpstyle United Nations em agosto de 2024. O projeto reúne cronologias, fontes e histórias nacionais num arquivo aberto. Em 2025, a programação do Codex Cybercore, em São Paulo, voltou a registrar Jumpstyle em diálogo com outras cenas de música eletrônica.",
+              "refs": ["jun", "codex"]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "anos-2020",
+      "title": "Anos 2020 e continuidade",
+      "parts": [
+        {
+          "text": "Nos anos 2020, circularam vídeos curtos com passos, montagens e faixas que retomavam o jump. A imprensa musical documentou o papel de Yabujin e do projeto DJ GYROTTA ZAO nessa circulação. Nas pistas, a reativação da Jumper Records em 2026 e lançamentos como o EP *Jumpstyle Revolution*, de Natte Visstick, registram uma renovação musical paralela à descoberta da dança na internet.",
+          "refs": ["pitchfork", "jumper", "natte"]
+        },
+        {
+          "text": "A competição por vídeo continuou a conectar cenas distantes. Em novembro de 2026, a chave oficial da TOPJUMPERZ League registrou Marshall, do México, como campeão após uma final por 6 a 3 contra Klucha, da Polônia. Sel, da Espanha, ficou em terceiro, e Clay, da Indonésia, em quarto.",
+          "refs": ["topjumperz"]
+        }
+      ]
+    }
+  ],
+  "references": {
+    "campenhout": ["Van Campenhout, Nadia. De jumpcultuur: Een kwalitatieve verkenning van een muziek- en dansrage. Katholieke Universiteit Leuven, 2008.", "https://vi.be/files/research/2008_BA_Nadia_Van_Campenhout.pdf"],
+    "jumper": ["Jumper Records. The history of Jumper Records e catálogo de lançamentos.", "https://www.jumperrecords.com/history"],
+    "jun": ["Jumpstyle United Nations. Global Timeline, acervo comunitário.", "https://github.com/Mreaggle/JumpstyleUnitedNations/blob/main/JumpstyleTimeline/Global/global-timeline.md"],
+    "folha": ["Godoy, Omar. Balançou, gravou, postou. Folha de Londrina, 20 de abril de 2009.", "https://www.folhadelondrina.com.br/cadernos-especiais/balancou-gravou-postou-680084.html"],
+    "speedy": ["Speedy J. Pull Over, catálogo do artista.", "https://speedyj.bandcamp.com/album/pull-over"],
+    "poing": ["Dutch Top 40. Rotterdam Termination Source: histórico de paradas.", "https://www.top40.nl/top40-artiesten/rotterdam-termination-source"],
+    "attention": ["Ultratop. DJ Da Rick – Attention, histórico da parada flamenga.", "https://www.ultratop.be/nl/song/5cc78/DJ-Da-Rick-Attention"],
+    "bill": ["Ultratop. Da Rick – Bill & Monica, histórico da parada flamenga.", "https://www.ultratop.be/nl/song/5740c/Da-Rick-Bill-%26-Monica"],
+    "halloween": ["Ultratop. Da Boy Tommy – Halloween, discografia e histórico de paradas.", "https://www.ultratop.be/nl/song/57404/Da-Boy-Tommy-Halloween"],
+    "furax": ["Boulettes Magazine. On est partis sur les traces de DJ Furax, entrevista com o produtor.", "https://www.boulettesmagazine.be/?p=10701"],
+    "top40": ["Dutch Top 40. Back to the Zeros: wat was hot?", "https://www.top40.nl/nieuws-nieuws-back-to-the-zeros-wat-was-hot"],
+    "holiday": ["Dutch Top 40. Patrick Jumpen – Holiday, histórico de paradas.", "https://www.top40.nl/patrick-jumpen/patrick-jumpen-holiday-7706"],
+    "eenvandaag": ["EenVandaag. Jump! Reportagem de 14 de março de 2007.", "https://eenvandaag.avrotros.nl/artikelen/jump-31815"],
+    "herfstpop": ["VPRO 3voor12. Verslag Herfstpop 2007.", "https://3voor12.vpro.nl/lokaal/den-haag/artikelen/overzicht/2007/september/verslag-herfstpop-2007.html"],
+    "lemonde": ["Le Monde. Les agités de la tecktonik, 8 de janeiro de 2008.", "https://www.lemonde.fr/vous/article/2008/01/08/les-agites-de-la-tecktonik_997006_3238.html"],
+    "berlin": ["2ndfloor91. 1. Jumpstyle Meeting in Berlin, vídeo publicado em 9 de dezembro de 2007.", "https://www.youtube.com/watch?v=U7S8venJ6B0"],
+    "scooter": ["Official Charts Company. Scooter – Jumping All Over the World, parada britânica.", "https://www.officialcharts.com/albums/scooter-jumping-all-over-the-world/"],
+    "ballet": ["Ballet National de Marseille. To Da Bone, ficha do espetáculo.", "https://www.ballet-de-marseille.com/en/activites/to-da-bone"],
+    "faq": ["Jumpstyle Brasil. Perguntas frequentes e terminologia da comunidade.", "/faq/"],
+    "taf": ["TAF Germany. Reglement 2022, seção E.7 (Jumpstyle).", "https://taf-germany.de/assets/index.php?ngq=w7e05020c172e0004f2b411690833cef%2FTAF+Reglement+2022+mit+Deckblatt+20220308.pdf"],
+    "russian": ["Jumpstylers.ru. Arquivo dos resultados das ligas de Jumpstyle.", "https://jumpstylers.ru/jumpstyle-league-winners.html"],
+    "taf2008": ["TAF Germany. Arquivo de resultados de 2008.", "https://taf.k5v.de/ceis/webShowCompetitionResultsListTaf.do?mandant=3&selYear=2008"],
+    "russian-video": ["Jumpstylers.ru. 1/4 First Russian Jumpstyle League, prévia em vídeo.", "https://www.youtube.com/watch?v=bEzrZSwCEnM"],
+    "poland-forum": ["JumpstylePolska.pl. Página preservada em 16 de abril de 2009 no Internet Archive.", "https://web.archive.org/web/20090416222333/http://www.jumpstylepolska.pl/"],
+    "guadalajara": ["El Informador. Jumpstyle, un salto de internet a las calles de la ciudad. Guadalajara, 26 de fevereiro de 2011.", "https://www.informador.mx/Jalisco/Jumpstyle-un-salto-de-internet-a-las-calles-de-la-ciudad-20110226-0198.html"],
+    "indonesia": ["Ownstylerz.ID. Registro em vídeo de encontro de Jumpstyle na Indonésia.", "https://youtu.be/-6S1BUMJYps"],
+    "wojkowice": ["Centro Cultural Municipal de Wojkowice. I Ogólnopolski Turniej Taneczny Jumpstyle, abril de 2019.", "https://www.mokwojkowice.pl/i-ogolnopolski-turniej-taneczny-jumpstyle/"],
+    "institut": ["Institut français. To Da Bone, de (La)Horde, 3 de julho de 2019.", "https://www.institutfrancais.com/fr/magazine/spectacle-vivant-musique/da-bone-lahorde"],
+    "olympikus": ["Guilherme Vieira. Olympikus – Jump Style Brasil, vídeo publicado em 2 de novembro de 2008.", "https://www.youtube.com/watch?v=tXq1O-RtMqs"],
+    "jun-br": ["Jumpstyle United Nations. Arquivo nacional do Brasil.", "https://github.com/Mreaggle/JumpstyleUnitedNations/blob/main/JumpstyleTimeline/Brazil/br-timeline.md"],
+    "orkut": ["Google Brasil. Adeus ao Orkut, anúncio de encerramento, 2014.", "https://blog.google/intl/pt-br/novidades/iniciativas/adeus-ao-orkut/"],
+    "fbs": ["Jumpstyle Brasil. Fireborn Squad, histórico da equipe.", "/fireborn-squad/"],
+    "globo": ["TV Globo. Dançarinos de jumpstyle se apresentam no Mais Você, 5 de março de 2024.", "https://gshow.globo.com/tv/mais-voce/episodio/2024/03/05/videos-do-episodio-de-mais-voce-de-terca-feira-5-de-marco-de-2024.ghtml"],
+    "dstroyer": ["Hardfall Records. D-Stroyer – Jumpstyle Never Dies, catálogo de lançamento.", "https://www.beatport.com/release/jumpstyle-never-dies/4500792"],
+    "codex": ["Codex Cybercore. Programação de 18 de outubro de 2025, São Paulo.", "https://shotgun.live/pt-br/events/codex-cybercore"],
+    "pitchfork": ["Pitchfork. Chasing Yabujin, the Artist Who Secretly Shaped the Underground Sound of the 2020s, 2025.", "https://pitchfork.com/thepitch/chasing-yabujin-the-artist-who-secretly-shaped-the-underground-sound-of-the-2020s/"],
+    "natte": ["4 THE PEOPLE. Natte Visstick – Jumpstyle Revolution, ficha digital do EP.", "https://music.apple.com/us/album/jumpstyle-revolution-ep/6826238800"],
+    "topjumperz": ["TOPJUMPERZ League. Chave e classificação oficial de 2026.", "https://topjumperz.com/league/?id=lg-d1"]
+  },
+  "wikipedia": "https://pt.wikipedia.org/w/index.php?oldid=73543178&title=Jumpstyle"
+}
