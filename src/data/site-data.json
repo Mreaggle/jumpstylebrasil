@@ -228,7 +228,8 @@
       { "order": 25, "name": "Davz", "grade": "neophytus", "active": true, "titles": [] },
       { "order": 26, "name": "C0mila", "grade": "revelator", "active": true, "titles": ["praetor"] },
       { "order": 27, "name": "Mirim", "grade": "neophytus", "active": true, "titles": [] },
-      { "order": 28, "name": "DL", "grade": "neophytus", "active": true, "titles": [] }
+      { "order": 28, "name": "DL", "grade": "neophytus", "active": true, "titles": [] },
+      { "order": 29, "name": "EHU", "grade": "neophytus", "active": true, "titles": [] }
     ]
   },
   "pages": [
@@ -294,7 +295,7 @@
       "route": "/fireborn-squad/",
       "title": "Fireborn Squad",
       "eyebrow": "Time nacional de Jumpstyle do Brasil",
-      "lead": "Uma seleção forjada para reunir os melhores jumpers do país entre gerações e regiões. Aqui, legado não é passado: é responsabilidade."
+      "lead": "Jumpers de diferentes gerações e regiões reunidos para representar o Brasil em ligas internacionais."
     },
     {
       "route": "/JUN/",

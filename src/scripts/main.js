@@ -104,46 +104,89 @@ document.querySelectorAll("[data-beat-stage]").forEach((stage) => {
   });
 });
 
-document.querySelectorAll("[data-fbs-ignite]").forEach((button) => {
-  button.addEventListener("click", () => {
-    const ignited = !body.classList.contains("is-ignited");
-    body.classList.toggle("is-ignited", ignited);
-    button.setAttribute("aria-pressed", String(ignited));
-    const message = document.querySelector("[data-fbs-ignite-message]");
-    if (message) message.textContent = ignited
-      ? "O brasão está aceso. A chama reconhece os que voltam a se levantar."
-      : "A chama reconhece os que voltam a se levantar.";
-  });
+const fbsIgnite = document.querySelector("[data-fbs-ignite]");
+const fbsIgniteMessage = document.querySelector("[data-fbs-ignite-message]");
+fbsIgnite?.addEventListener("click", () => {
+  const ignited = body.classList.toggle("is-ignited");
+  fbsIgnite.setAttribute("aria-pressed", String(ignited));
+  fbsIgniteMessage.textContent = ignited
+    ? "O brasão está aceso. A chama reconhece os que voltam a se levantar."
+    : "";
+  if (ignited) {
+    const dock = document.querySelector(".fbs-mobile-dock").getBoundingClientRect();
+    const visibleBottom = dock.height ? dock.top : window.innerHeight;
+    if (fbsIgniteMessage.getBoundingClientRect().bottom > visibleBottom - 8) fbsIgniteMessage.scrollIntoView({ block: "end" });
+  }
 });
 
-const fbsCards = [...document.querySelectorAll("[data-fbs-card]")];
-document.querySelectorAll("[data-fbs-filter]").forEach((button) => {
-  button.addEventListener("click", () => {
-    const filter = button.dataset.fbsFilter || "all";
-    let visible = 0;
-    document.querySelectorAll("[data-fbs-filter]").forEach((item) => {
-      item.setAttribute("aria-pressed", String(item === button));
-    });
-    fbsCards.forEach((card) => {
-      const tags = (card.dataset.fbsTags || "").split(" ");
-      const matches = filter === "all" || tags.includes(filter);
-      card.hidden = !matches;
-      if (!matches) card.open = false;
-      if (matches) visible += 1;
-    });
-    const count = document.querySelector("[data-fbs-count]");
-    if (count) count.textContent = `${visible} ${visible === 1 ? "nome revelado" : "nomes revelados"}`;
-  });
-});
+const fbsControls = document.querySelector("[data-fbs-controls]");
+if (fbsControls) {
+  const search = fbsControls.querySelector("[data-fbs-search]");
+  const filter = fbsControls.querySelector("[data-fbs-filter]");
+  const archive = document.querySelector("[data-fbs-archive]");
+  const archiveCount = document.querySelector("[data-fbs-archive-count]");
+  const count = document.querySelector("[data-fbs-count]");
+  const empty = document.querySelector("[data-fbs-empty]");
+  const cards = [...document.querySelectorAll("[data-fbs-card]")].map((card) => ({
+    card,
+    name: normalizeMemberName(card.dataset.fbsName),
+    order: card.dataset.fbsOrder,
+    roman: card.dataset.fbsRoman.toLowerCase(),
+    tags: card.dataset.fbsTags.split(" "),
+    active: card.classList.contains("is-active"),
+  }));
+  let archiveWasOpen;
 
-fbsCards.forEach((card) => {
-  card.addEventListener("toggle", () => {
-    if (!card.open) return;
-    fbsCards.forEach((other) => {
-      if (other !== card) other.open = false;
-    });
-  });
-});
+  function normalizeMemberName(name) {
+    return name.normalize("NFKD").replace(/\p{M}/gu, "").toLocaleLowerCase("pt-BR").replace(/[^\p{L}\p{N}]+/gu, "");
+  }
+
+  function updateFbsRoster() {
+    const query = normalizeMemberName(search.value);
+    const filtering = Boolean(query) || filter.value !== "all";
+    let active = 0;
+    let archived = 0;
+
+    for (const member of cards) {
+      const matchesQuery = !query || member.name.includes(query) || member.order === query || member.roman === query;
+      const matchesFilter = filter.value === "all" || member.tags.includes(filter.value);
+      member.card.hidden = !(matchesQuery && matchesFilter);
+      if (member.card.hidden) continue;
+      if (member.active) active += 1;
+      else archived += 1;
+    }
+    if (filtering) {
+      archiveWasOpen ??= archive.open;
+      archive.open = archived > 0;
+    } else if (archiveWasOpen !== undefined) {
+      archive.open = archiveWasOpen;
+      archiveWasOpen = undefined;
+    }
+
+    archive.hidden = archived === 0;
+    archiveCount.textContent = archived === 1 ? "1 nome" : `${archived} nomes`;
+    count.textContent = `${active} na formação · ${archived} no arquivo`;
+    empty.hidden = Boolean(active + archived);
+  }
+
+  function revealFbsMember() {
+    const target = document.getElementById(location.hash.slice(1));
+    if (!target?.matches("[data-fbs-card]")) return;
+    if (target.hidden) {
+      fbsControls.reset();
+      updateFbsRoster();
+    }
+    if (archive.contains(target)) archive.open = true;
+    requestAnimationFrame(() => target.scrollIntoView({ block: "start" }));
+  }
+
+  search.addEventListener("input", updateFbsRoster);
+  filter.addEventListener("change", updateFbsRoster);
+  fbsControls.addEventListener("submit", (event) => event.preventDefault());
+  window.addEventListener("hashchange", revealFbsMember);
+  updateFbsRoster();
+  revealFbsMember();
+}
 
 document.querySelectorAll("[data-faq-filter]").forEach((input) => {
   input.addEventListener("input", () => {

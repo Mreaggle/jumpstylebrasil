@@ -16,9 +16,13 @@ for (const route of ["/", "/all-star/", "/historia/", "/como-dancar/", "/roadmap
   if (!routes.has(route)) errors.push(`Rota obrigatoria ausente: ${route}`);
 }
 
-if (siteData.fbsTeam.members.length !== 28) errors.push("Registro FBS deve conter 28 membros");
-if (siteData.fbsTeam.members.filter((member) => member.active).length !== 22) errors.push("Registro FBS deve conter 22 membros ativos");
-if (siteData.fbsTeam.members.filter((member) => !member.active).length !== 6) errors.push("Registro FBS deve conter 6 desertores");
+const { grades, titles, members } = siteData.fbsTeam;
+if (new Set(members.map(({ order }) => order)).size !== members.length) errors.push("Números de registro FBS duplicados");
+for (const member of members) {
+  if (!Number.isSafeInteger(member.order) || member.order < 1 || !grades.some(({ id }) => id === member.grade) || member.titles.some((title) => !titles.some(({ id }) => id === title))) {
+    errors.push(`Registro FBS inválido: ${member.name}`);
+  }
+}
 const blackzin = siteData.fbsTeam.members.find((member) => member.name === "Blackzin");
 if (!blackzin) errors.push("Blackzin ausente do registro FBS");
 if (blackzin?.active || !blackzin?.titles.includes("desertor")) errors.push("Blackzin deve constar como desertor inativo na FBS");

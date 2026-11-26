@@ -22,6 +22,7 @@ const assetVersion = crypto.createHash("sha256")
   .update(fs.readFileSync(path.join(root, "src/styles/site.css")))
   .update(fs.readFileSync(path.join(root, "src/styles/jsb.css")))
   .update(fs.readFileSync(path.join(root, "src/styles/jun.css")))
+  .update(fs.readFileSync(path.join(root, "src/styles/fbs.css")))
   .update(fs.readFileSync(path.join(root, "src/styles/archive-media.css")))
   .update(fs.readFileSync(path.join(root, "src/styles/credit.css")))
   .update(fs.readFileSync(path.join(root, "src/scripts/main.js")))
@@ -38,6 +39,7 @@ fs.mkdirSync(dist, { recursive: true });
 copyFile("src/styles/site.css", "assets/site.css");
 copyFile("src/styles/jsb.css", "assets/jsb.css");
 copyFile("src/styles/jun.css", "assets/jun.css");
+copyFile("src/styles/fbs.css", "assets/fbs.css");
 copyFile("src/styles/archive-media.css", videoAsset);
 copyFile("src/styles/credit.css", "assets/credit.css");
 copyFile("src/scripts/main.js", "assets/main.js");
@@ -120,9 +122,7 @@ function renderShell({ title, description, route, body }) {
   const isFbs = route === "/fireborn-squad/";
   const isHistory = route === "/historia/";
   const socialImage = isFbs ? "assets/fireborn-squad.png" : "assets/jumper-logo.png";
-  const signal = isFbs
-    ? ["FIREBORN SQUAD", "ORDEM DE IGNIÇÃO", "BRASIL", "DESDE 2017", "RENASCIDOS DO FOGO", "FIREBORN SQUAD", "ORDEM DE IGNIÇÃO", "BRASIL"]
-    : ["JUMPSTYLE BRASIL", "OLD SCHOOL", "HARDJUMP", "ON BEAT", "POWER", "COMUNIDADE", "JUMPSTYLE BRASIL", "OLD SCHOOL"];
+  const signal = ["JUMPSTYLE BRASIL", "OLD SCHOOL", "HARDJUMP", "ON BEAT", "POWER", "COMUNIDADE", "JUMPSTYLE BRASIL", "OLD SCHOOL"];
   const signalSequence = signal.map((item) => `<span>${item}</span>`).join("");
   return `<!doctype html>
 <html lang="pt-BR">
@@ -132,7 +132,7 @@ function renderShell({ title, description, route, body }) {
   ${renderGoogleTag()}
   <title>${escapeHtml(title)}</title>
   <meta name="description" content="${escapeHtml(description)}">
-  ${isFbs ? "" : '<meta name="theme-color" content="#002776">'}
+  <meta name="theme-color" content="${isFbs ? "#100b08" : "#002776"}">
   <link rel="canonical" href="${canonical}">
   <link rel="icon" href="${sitePath("favicon.png")}" type="image/png">
   <meta property="og:type" content="website">
@@ -145,19 +145,19 @@ function renderShell({ title, description, route, body }) {
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Handjet:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="${sitePath("assets/site.css")}${isFbs ? "" : `?v=${assetVersion}`}">
-  ${isFbs ? "" : `<link rel="stylesheet" href="${sitePath("assets/jsb.css")}?v=${assetVersion}">`}
-  ${isHistory ? `<link rel="stylesheet" href="${sitePath(videoAsset)}?v=${assetVersion}">` : ""}
+  <link rel="stylesheet" href="${sitePath("assets/site.css")}?v=${assetVersion}">
+  <link rel="stylesheet" href="${sitePath(isFbs ? "assets/fbs.css" : "assets/jsb.css")}?v=${assetVersion}">
+  ${isHistory || isFbs ? `<link rel="stylesheet" href="${sitePath(videoAsset)}?v=${assetVersion}">` : ""}
   <link rel="stylesheet" href="${sitePath("assets/credit.css")}?v=${assetVersion}">
   <script type="application/ld+json">${JSON.stringify(jsonLd(route))}</script>
 </head>
 <body class="${isFbs ? "fbs-page" : isHistory ? "history-page" : route === "/" ? "home-page" : ""}">
   <div class="scroll-meter" data-scroll-meter aria-hidden="true"></div>
   <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
-  <div class="signal-bar" aria-hidden="true"><div class="signal-track"><div class="signal-sequence">${signalSequence}</div><div class="signal-sequence">${signalSequence}</div></div></div>
+  ${isFbs ? "" : `<div class="signal-bar" aria-hidden="true"><div class="signal-track"><div class="signal-sequence">${signalSequence}</div><div class="signal-sequence">${signalSequence}</div></div></div>`}
   <header class="site-header">
     <div class="header-inner">
-      <a class="brand" href="${isFbs ? sitePath("/fireborn-squad/") : sitePath()}" aria-label="${isFbs ? "Fireborn Squad" : "Jumpstyle Brasil - Início"}"><span class="brand-mark">${isFbs ? "" : '<span class="brand-diamond" aria-hidden="true"></span>'}<img src="${sitePath(isFbs ? "assets/fireborn-squad.png" : "assets/jumper-logo.png")}" alt="" width="199" height="181"></span><span class="brand-copy"><b>${isFbs ? "Fireborn" : "Jumpstyle"}</b><small>${isFbs ? "Squad // Brasil" : "Brasil"}</small></span></a>
+      <a class="brand" href="${isFbs ? sitePath("/fireborn-squad/") : sitePath()}" aria-label="${isFbs ? "Fireborn Squad" : "Jumpstyle Brasil - Início"}"><span class="brand-mark">${isFbs ? "" : '<span class="brand-diamond" aria-hidden="true"></span>'}<img src="${sitePath(isFbs ? "assets/fireborn-squad.png" : "assets/jumper-logo.png")}" alt="" width="${isFbs ? 630 : 199}" height="${isFbs ? 1080 : 181}"></span><span class="brand-copy"><b>${isFbs ? "Fireborn" : "Jumpstyle"}</b><small>${isFbs ? "Squad · Brasil" : "Brasil"}</small></span></a>
       <button class="menu-button" type="button" aria-expanded="false" aria-controls="site-nav" data-menu-button>
         <span class="menu-icon" aria-hidden="true"></span>
         <span class="sr-only">Abrir menu</span>
@@ -185,7 +185,7 @@ function renderShell({ title, description, route, body }) {
     </div>
   </footer>
   ${renderCredit("pt-BR")}
-  <script src="${sitePath("assets/main.js")}${isFbs ? "" : `?v=${assetVersion}` }" defer></script>
+  <script src="${sitePath("assets/main.js")}?v=${assetVersion}" defer></script>
 </body>
 </html>`;
 }
@@ -825,101 +825,103 @@ function renderFbsHero(page) {
   const team = siteData.fbsTeam;
   const active = team.members.filter((member) => member.active).length;
   const praetors = team.members.filter((member) => member.titles.includes("praetor")).length;
-  return `<section class="fbs-hero" data-fbs-sanctum>
-  <div class="fbs-embers" aria-hidden="true">${Array.from({ length: 18 }, (_, index) => `<i style="--ember:${index}"></i>`).join("")}</div>
-  <div class="section-inner fbs-hero-grid">
-    <div class="fbs-hero-copy">
-      <p class="fbs-kicker"><span>FBS // ${team.founded}</span>${escapeHtml(page.eyebrow)}</p>
-      <h1><span>Fireborn</span> Squad</h1>
-      <p class="fbs-oath">${escapeHtml(team.motto)}</p>
-      <p class="lead">${escapeHtml(page.lead)}</p>
-      <div class="fbs-actions">
-        <a class="fbs-button" href="#ordem">Conhecer a ordem <span aria-hidden="true">↓</span></a>
-        <button class="fbs-button fbs-button-ghost" type="button" data-fbs-ignite aria-pressed="false"><span class="fbs-button-flame" aria-hidden="true">◆</span> Acender o brasão</button>
+  return `<section class="fbs-hero">
+  <div class="section-inner">
+    <div class="fbs-hero-grid">
+      <div class="fbs-hero-copy">
+        <p class="fbs-kicker">${escapeHtml(page.eyebrow)} <span>· Desde ${team.founded}</span></p>
+        <h1><span>Fireborn</span> Squad</h1>
+        <p class="fbs-oath">${escapeHtml(team.motto)}</p>
+        <p class="lead">${escapeHtml(page.lead)}</p>
+        <div class="fbs-actions">
+          <a class="fbs-button" href="#registro">Ver a formação <span aria-hidden="true">↓</span></a>
+          <a class="fbs-text-link" href="#ordem">Conhecer a ordem <span aria-hidden="true">↓</span></a>
+        </div>
       </div>
+      <figure class="fbs-emblem">
+        <div class="fbs-emblem-art"><img src="${sitePath("assets/fireborn-squad.png")}" alt="Brasão pixel-art da Fireborn Squad, com uma chama laranja" width="630" height="1080" fetchpriority="high"></div>
+        <figcaption>
+          <button class="fbs-button fbs-ignite" type="button" data-fbs-ignite aria-pressed="false" aria-controls="fbs-ignite-message">Acender o brasão</button>
+          <p id="fbs-ignite-message" data-fbs-ignite-message role="status"></p>
+        </figcaption>
+      </figure>
     </div>
-    <div class="fbs-emblem-wrap">
-      <div class="fbs-emblem-halo" aria-hidden="true"></div>
-      <img src="${sitePath("assets/fireborn-squad.png")}" alt="Brasão pixel-art da Fireborn Squad, com uma grande chama laranja" width="620" height="1041">
-      <p data-fbs-ignite-message aria-live="polite">A chama reconhece os que voltam a se levantar.</p>
-    </div>
-  </div>
-  <div class="fbs-stats" aria-label="Resumo da ordem">
-    <div><strong>${String(team.members.length).padStart(2, "0")}</strong><span>nomes no registro</span></div>
-    <div><strong>${String(active).padStart(2, "0")}</strong><span>membros ativos</span></div>
-    <div><strong>${String(praetors).padStart(2, "0")}</strong><span>Praetors</span></div>
-    <div><strong>BR</strong><span>uma só bandeira</span></div>
+    <ul class="fbs-stats" aria-label="Fireborn Squad em números">
+      <li><strong>${active}</strong><span>Na formação</span></li>
+      <li><strong>${team.members.length}</strong><span>No registro</span></li>
+      <li><strong>${praetors}</strong><span>Praetors</span></li>
+    </ul>
   </div>
 </section>`;
 }
 
 function renderFbs() {
   const team = siteData.fbsTeam;
-  return `<section class="fbs-section fbs-intro" id="ordem">
+  const active = team.members.filter((member) => member.active);
+  const archived = team.members.filter((member) => !member.active);
+  const formOptions = (entries) => entries.map(({ id, name }) => `<option value="${id}">${escapeHtml(name)}</option>`).join("");
+  return `<section class="fbs-section fbs-registry-section" id="registro">
   <div class="section-inner">
-    <p class="fbs-section-code">I // ORDEM DE IGNIÇÃO</p>
-    <div class="fbs-section-heading"><h2>${escapeHtml(team.name)}</h2><p>Não é uma lista aberta. É o registro de quem recebeu a responsabilidade de manter acesa a chama brasileira e representar o país dentro e fora das ligas.</p></div>
-    <div class="fbs-grade-grid">${team.grades.map((grade) => `<article class="fbs-grade" data-reveal>
-      <span class="fbs-grade-number">${grade.number}</span>
-      <span class="fbs-grade-symbol" aria-hidden="true">${grade.symbol}</span>
-      <h3>${escapeHtml(grade.name)}</h3>
+    <header class="fbs-section-heading"><h2>Formação</h2><p>Conheça os jumpers da Fireborn Squad e os graus e títulos que fazem parte da história da ordem.</p></header>
+    <form class="fbs-filter" role="search" aria-label="Buscar no registro da Fireborn Squad" data-fbs-controls>
+      <label for="fbs-search">Buscar jumper <input id="fbs-search" type="search" data-fbs-search placeholder="Nome ou número, como XXIX" autocomplete="off"></label>
+      <label for="fbs-filter">Grau ou título <select id="fbs-filter" data-fbs-filter><option value="all">Todos</option><optgroup label="Graus">${formOptions(team.grades)}</optgroup><optgroup label="Títulos">${formOptions(team.titles)}</optgroup></select></label>
+    </form>
+    <p class="fbs-result-count" data-fbs-count role="status">${active.length} na formação · ${archived.length} no arquivo</p>
+    <ul class="fbs-roster" aria-label="Jumpers na formação">${active.map(renderFbsMember).join("")}</ul>
+    <details class="fbs-roster-archive" data-fbs-archive>
+      <summary><span>Arquivo da formação</span><small data-fbs-archive-count>${archived.length} nomes</small></summary>
+      <ul class="fbs-roster" aria-label="Jumpers no arquivo">${archived.map(renderFbsMember).join("")}</ul>
+    </details>
+    <p class="fbs-empty" data-fbs-empty hidden>Nenhum jumper corresponde à busca.</p>
+  </div>
+</section>
+<section class="fbs-section fbs-intro" id="ordem">
+  <div class="section-inner">
+    <header class="fbs-section-heading"><h2>${escapeHtml(team.name)}</h2><p>Os graus registram o tempo na comunidade. Os títulos registram a fundação, a contribuição e a trajetória de cada jumper.</p></header>
+    <h3 class="fbs-subheading">Graus</h3>
+    <ul class="fbs-grade-grid">${team.grades.map((grade) => `<li class="fbs-grade">
+      <span class="fbs-grade-number">Grau ${grade.number}</span>
+      <h4><span aria-hidden="true">${grade.symbol}</span> ${escapeHtml(grade.name)}</h4>
       <p>${escapeHtml(grade.rule)}</p>
-    </article>`).join("")}</div>
-  </div>
-</section>
-<section class="fbs-section fbs-titles-section">
-  <div class="section-inner">
-    <p class="fbs-section-code">II // TÍTULOS FILOSÓFICOS</p>
-    <div class="fbs-title-list">${team.titles.map((title) => `<article class="fbs-title-row">
-      <span aria-hidden="true">${title.symbol}</span><h3>${escapeHtml(title.name)}</h3><p>${escapeHtml(title.rule)}</p>
-    </article>`).join("")}</div>
-  </div>
-</section>
-<section class="fbs-section fbs-registry-section" id="registro">
-  <div class="section-inner">
-    <p class="fbs-section-code">III // REGISTRO DOS RENASCIDOS</p>
-    <div class="fbs-section-heading"><h2>Os nomes na chama</h2><p>Verde indica presença ativa na formação. Vermelho preserva no arquivo quem hoje carrega o título de Desertor.</p></div>
-    <div class="fbs-filter" role="group" aria-label="Filtrar membros da Fireborn Squad">
-      <button type="button" data-fbs-filter="all" aria-pressed="true">Todos</button>
-      <button type="button" data-fbs-filter="active" aria-pressed="false">Ativos</button>
-      <button type="button" data-fbs-filter="dominus" aria-pressed="false">🥇 Dominus</button>
-      <button type="button" data-fbs-filter="revelator" aria-pressed="false">🥈 Revelator</button>
-      <button type="button" data-fbs-filter="neophytus" aria-pressed="false">🥉 Neophytus</button>
-      <button type="button" data-fbs-filter="praetor" aria-pressed="false">🎖️ Praetor</button>
-      <button type="button" data-fbs-filter="desertor" aria-pressed="false">💀 Desertores</button>
-    </div>
-    <p class="fbs-result-count" data-fbs-count>${team.members.length} nomes revelados</p>
-    <div class="fbs-roster" role="list">${team.members.map((member) => renderFbsMember(member)).join("")}</div>
+    </li>`).join("")}</ul>
+    <h3 class="fbs-subheading">Títulos filosóficos</h3>
+    <dl class="fbs-title-list">${team.titles.map((title) => `<div>
+      <dt><span aria-hidden="true">${title.symbol}</span> ${escapeHtml(title.name)}</dt><dd>${escapeHtml(title.rule)}</dd>
+    </div>`).join("")}</dl>
   </div>
 </section>
 <section class="fbs-section fbs-legacy" id="legado">
   <div class="section-inner">
-    <p class="fbs-section-code">IV // ARQUIVO DE COMBUSTÃO</p>
-    <div class="fbs-section-heading"><h2>A Fênix deixa rastro</h2><p>Como a Fênix, a ordem renasce para representar o Brasil, reconectar gerações e transformar retorno em movimento coletivo.</p></div>
-    <ol class="fbs-chronicle">
-      <li><time>2016</time><div><strong>A centelha</strong><p>Mreaggle retorna ao Jumpstyle, convida Dourado e inicia o movimento de reencontro com a velha guarda.</p></div></li>
-      <li><time>2017</time><div><strong>Nasce a Fireborn Squad</strong><p>Oito fundadores formam um time nacional para reunir os melhores jumpers de cada geração e região e defender o Brasil em ligas internacionais.</p></div></li>
-      <li><time>2024</time><div><strong>Jumpstyle Never Dies</strong><p>A comunidade grava com D-Stroyer no Ibirapuera. No mês seguinte, a FBS é convidada a se apresentar ao vivo no Mais Você.</p></div></li>
-      <li><time>AGORA</time><div><strong>A chama é responsabilidade</strong><p>Vinte e oito nomes compõem o registro histórico da ordem. Cada grau mede permanência; cada título registra serviço.</p></div></li>
-    </ol>
+    <header class="fbs-section-heading"><h2>A Fênix deixa rastro</h2><p>Dos reencontros da velha guarda à gravação de Jumpstyle Never Dies, a FBS conecta gerações da cena brasileira.</p></header>
+    <div class="fbs-legacy-grid">
+      <ol class="fbs-chronicle">
+        <li><time datetime="2016">2016</time><div><strong>A centelha</strong><p>Mreaggle retorna ao Jumpstyle, convida Dourado e inicia o movimento de reencontro com a velha guarda.</p></div></li>
+        <li><time datetime="2017">2017</time><div><strong>Nasce a Fireborn Squad</strong><p>Oito fundadores formam o time para reunir jumpers de diferentes gerações e regiões e representar o Brasil em ligas internacionais.</p></div></li>
+        <li><time datetime="2024">2024</time><div><strong>Jumpstyle Never Dies</strong><p>A comunidade grava com D-Stroyer no Ibirapuera. Em 5 de março, jumpers se apresentam ao vivo no Mais Você.</p><a class="fbs-text-link" href="https://gshow.globo.com/tv/mais-voce/episodio/2024/03/05/videos-do-episodio-de-mais-voce-de-terca-feira-5-de-marco-de-2024.ghtml" target="_blank" rel="noopener noreferrer">Ver a apresentação no Gshow <span aria-hidden="true">↗</span></a></div></li>
+      </ol>
+      ${renderArchiveVideo("AxL1BJcTx00", "pt-BR", "Jumpstyle Never Dies, clipe oficial de D-Stroyer")}
+    </div>
+    <a class="fbs-text-link fbs-history-link" href="${sitePath("/historia/#tv-e-clipe")}">Ler a história da cena brasileira <span aria-hidden="true">→</span></a>
   </div>
 </section>
-<section class="fbs-final"><div class="section-inner"><img src="${sitePath("assets/fireborn-squad.png")}" alt="" width="620" height="1041"><p>As grandes mentes por trás do Jumpstyle Brasileiro</p><strong>A Fênix não é feita de quem nunca caiu.<br>É feita de quem decidiu levantar.</strong></div></section>`;
+<section class="fbs-final"><div class="section-inner"><p>A Fênix não é feita de quem nunca caiu.<br>É feita de quem decidiu levantar.</p></div></section>`;
 }
 
 function renderFbsMember(member) {
   const team = siteData.fbsTeam;
   const grade = team.grades.find((item) => item.id === member.grade);
-  const titles = member.titles.map((id) => team.titles.find((item) => item.id === id)).filter(Boolean);
-  const filters = [member.grade, member.active ? "active" : "desertor", ...member.titles].join(" ");
-  return `<details class="fbs-member ${member.active ? "is-active" : "is-desertor"}" data-fbs-card data-fbs-tags="${filters}" role="listitem">
-    <summary>
-      <span class="fbs-order">${roman(member.order)}</span>
-      <span class="fbs-member-main"><span class="fbs-status ${member.active ? "is-online" : "is-out"}" aria-hidden="true"></span><strong>${escapeHtml(member.name)}</strong><small>${member.active ? "Na formação" : "Desertor"}</small></span>
-      <span class="fbs-member-symbols" aria-label="${escapeHtml([grade.name, ...titles.map((title) => title.name)].join(", "))}">${grade.symbol}${titles.map((title) => title.symbol).join("")}</span>
-    </summary>
-    <div class="fbs-member-detail"><span>Grau ${grade.number}</span><strong>${escapeHtml(grade.name)}</strong>${titles.length ? `<p>${titles.map((title) => `${title.symbol} ${escapeHtml(title.name)}`).join(" · ")}</p>` : "<p>Sem título filosófico adicional.</p>"}</div>
-  </details>`;
+  const titles = member.titles.map((id) => team.titles.find((item) => item.id === id));
+  const number = roman(member.order);
+  const tags = [member.grade, ...member.titles].join(" ");
+  return `<li id="fbs-${slug(member.name)}" class="fbs-member ${member.active ? "is-active" : "is-desertor"}" data-fbs-card data-fbs-name="${escapeHtml(member.name)}" data-fbs-order="${member.order}" data-fbs-roman="${number}" data-fbs-tags="${tags}">
+    <span class="fbs-order">${number}</span>
+    <div class="fbs-member-main">
+      <strong>${escapeHtml(member.name)}</strong>
+      <p class="fbs-member-grade"><span aria-hidden="true">${grade.symbol}</span> Grau ${grade.number} · ${escapeHtml(grade.name)}</p>
+      ${titles.length ? `<ul class="fbs-member-titles">${titles.map((title) => `<li>${escapeHtml(title.name)}</li>`).join("")}</ul>` : ""}
+    </div>
+  </li>`;
 }
 
 function renderFaq() {
@@ -981,7 +983,7 @@ function renderSocialRail(legacy = false) {
 
 function renderMobileDock(route) {
   if (route === "/fireborn-squad/") {
-    return `<nav class="mobile-dock fbs-mobile-dock" aria-label="Atalhos Fireborn Squad"><a href="${sitePath()}" class="fbs-dock-back"><span aria-hidden="true"></span>JSB</a><a href="#ordem"><span aria-hidden="true"></span>Ordem</a><a href="#registro"><span aria-hidden="true"></span>Registro</a><a href="#legado"><span aria-hidden="true"></span>Legado</a><button type="button" data-dock-menu aria-label="Abrir menu completo"><span aria-hidden="true"></span>Mais</button></nav>`;
+    return `<nav class="mobile-dock fbs-mobile-dock" aria-label="Atalhos Fireborn Squad"><a href="${sitePath()}" class="fbs-dock-back" aria-label="Jumpstyle Brasil">JSB</a><a href="#registro">Formação</a><a href="#ordem">Ordem</a><a href="#legado">Legado</a><button type="button" data-dock-menu aria-label="Abrir menu completo">Mais</button></nav>`;
   }
   const items = [
     ["Início", "/"],

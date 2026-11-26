@@ -55,16 +55,21 @@ if (!css.includes("logo-kick-beat var(--beat-speed)") || css.includes("logo-kick
 const fbs = fs.readFileSync("dist/fireborn-squad/index.html", "utf8");
 if (!fbs.includes('class="fbs-page"')) errors.push("Tema exclusivo FBS ausente");
 if (fbs.includes("assets/jsb.css") || fbs.includes('class="ui-icon"') || fbs.includes("brand-diamond")) errors.push("Refatoracao visual JSB vazou para a FBS");
-if (!fbs.includes("data-fbs-ignite") || !fbs.includes("data-fbs-filter")) errors.push("Interacoes FBS ausentes");
-if ((fbs.match(/data-fbs-card/g) || []).length !== 28) errors.push("Roster FBS incompleto no HTML");
+if (!fbs.includes("assets/fbs.css?v=") || !fbs.includes("assets/main.js?v=")) errors.push("Recursos da FBS sem versionamento");
+if (!fbs.includes("data-fbs-ignite") || !fbs.includes("data-fbs-filter") || !fbs.includes("data-fbs-search")) errors.push("Interacoes FBS ausentes");
+if (!/<figcaption>[\s\S]*?data-fbs-ignite-message[\s\S]*?<\/figcaption>/.test(fbs)) errors.push("Mensagem do brasão fora da legenda");
+if ((fbs.match(/data-fbs-card/g) || []).length !== siteData.fbsTeam.members.length) errors.push("Roster FBS incompleto no HTML");
+if (!fbs.includes('<details class="fbs-roster-archive" data-fbs-archive>')) errors.push("Arquivo FBS deve iniciar recolhido");
 if (!fs.existsSync("dist/assets/fireborn-squad.png")) errors.push("Brasao FBS nao copiado para o build");
 if (!fbs.includes("A Fênix deixa rastro")) errors.push("Mascote Fenix ausente da narrativa FBS");
-if (!/fbs-member is-desertor[\s\S]*fbs-status is-out[\s\S]*<strong>Blackzin<\/strong><small>Desertor<\/small>/.test(fbs)) {
+if (!fbs.includes('id="fbs-blackzin" class="fbs-member is-desertor"')) {
   errors.push("Blackzin deve aparecer com status visual de desertor no registro FBS");
 }
-if (!/fbs-member is-active[\s\S]*fbs-status is-online[\s\S]*<strong>Nakpov<\/strong><small>Na formação<\/small>/.test(fbs)) {
+if (!fbs.includes('id="fbs-nakpov" class="fbs-member is-active"')) {
   errors.push("Nakpov deve aparecer como membro ativo no registro FBS");
 }
+if (!/id="fbs-ehu" class="fbs-member is-active"[^>]*data-fbs-order="29"[^>]*data-fbs-roman="XXIX"[^>]*data-fbs-tags="neophytus"/.test(fbs)) errors.push("EHU deve aparecer na formação como Neophytus XXIX");
+if (!fbs.includes('href="https://www.youtube.com/watch?v=AxL1BJcTx00"') || (junResearch.videos.AxL1BJcTx00 && !fbs.includes('data-archive-video="AxL1BJcTx00"'))) errors.push("Clipe oficial ausente da página FBS");
 
 const jun = fs.readFileSync("dist/JUN/index.html", "utf8");
 if (!jun.includes('<html lang="en">') || !jun.includes('class="jun-page"')) errors.push("Tema exclusivo em ingles da JUN ausente");
