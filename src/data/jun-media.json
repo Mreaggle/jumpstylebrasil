@@ -18,15 +18,6 @@
         "height": 1536
       }
     },
-    "https://eenvandaag.avrotros.nl/artikelen/jump-31815": {
-      "image": {
-        "url": "https://eenvandaag.avrotros.nl/cms-assets/f65201c8-3f89-4c30-9f89-df4a36b67563.jpg?width=1200&height=630&fit=cover&v=2025-03-25-03-03",
-        "caption": "Graphic accompanying the Dutch current-affairs item Jump!",
-        "credit": "EenVandaag / AVROTROS",
-        "width": 1200,
-        "height": 630
-      }
-    },
     "https://fortnite.gg/cosmetics?id=4008&type=emote": {
       "image": {
         "url": "https://fortnite.gg/img/items/4008/icon.png?4",
@@ -433,33 +424,6 @@
         "height": 449
       }
     },
-    "https://www.dailymotion.com/video/x2je8b": {
-      "image": {
-        "url": "https://s1.dmcdn.net/v/GH3B1g4PePy72AMn/x720",
-        "caption": "Thumbnail from the Tecktonik demonstration embedded in Le Temps.",
-        "credit": "Dailymotion / Le Temps",
-        "width": 960,
-        "height": 720
-      }
-    },
-    "https://www.dailymotion.com/video/x5utfv": {
-      "image": {
-        "url": "https://s2.dmcdn.net/v/bXMB1gsZkl2NAt0l/x720",
-        "caption": "European Jump Masters archival film thumbnail.",
-        "credit": "JINAC Official / Dailymotion",
-        "width": 960,
-        "height": 720
-      }
-    },
-    "https://www.dailymotion.com/video/x7l1g0": {
-      "image": {
-        "url": "https://s1.dmcdn.net/v/mc6G1gw7BF8TC1fv/x720",
-        "caption": "European Jump Masters 2008, film thumbnail.",
-        "credit": "France Jumpstyle / Dailymotion",
-        "width": 960,
-        "height": 720
-      }
-    },
     "https://www.immaterieelerfgoed.nl/nl/gabbercultuur": {
       "image": {
         "url": "https://www.immaterieelerfgoed.nl/image/2018/3/23/mg_8988_1.jpg%28%29%28mediaclass-media-thumb.9e7f6cb99013a6cc91d80b2f02f077b226ad0295%29%28crop-%2B352%2B283%29%28F4288B63D5AF5A7BD62019E87E164C6F%29.jpg",
@@ -561,13 +525,6 @@
       }
     },
     "https://www.nowness.com/story/1995-gabber-documentary": {
-      "image": {
-        "url": "https://www.nowness.com/media/alnd23b1/1995-gabber-documentary.jpg",
-        "caption": "Still from the 1995 Gabber documentary.",
-        "credit": "NOWNESS",
-        "width": 1320,
-        "height": 556
-      },
       "videos": [
         "https://www.youtube.com/watch?v=iO1oLIOS-kY"
       ]
@@ -625,7 +582,12 @@
     "https://eenvandaag.avrotros.nl/artikelen/jump-31815": {
       "title": "Jump! — EenVandaag, 14 March 2007",
       "channel": "AVROTROS",
-      "embed": "https://embed.avrotros.nl/eenvandaag/POMS_AT_10151237"
+      "embed": "https://embed.avrotros.nl/eenvandaag/POMS_AT_10151237",
+      "poster": {
+        "url": "https://eenvandaag.avrotros.nl/cms-assets/f65201c8-3f89-4c30-9f89-df4a36b67563.jpg?width=1200&height=630&fit=cover&v=2025-03-25-03-03",
+        "width": 1200,
+        "height": 630
+      }
     },
     "https://fortnite.gg/cosmetics?id=4008&type=emote": {
       "title": "Springy — Fortnite emote preview",
@@ -635,17 +597,32 @@
     "https://www.dailymotion.com/video/x2je8b": {
       "title": "TreaxY & VavaN",
       "channel": "Dailymotion / Le Temps",
-      "embed": "https://geo.dailymotion.com/player.html?video=x2je8b&"
+      "embed": "https://geo.dailymotion.com/player.html?video=x2je8b&",
+      "poster": {
+        "url": "https://s1.dmcdn.net/v/GH3B1g4PePy72AMn/x720",
+        "width": 960,
+        "height": 720
+      }
     },
     "https://www.dailymotion.com/video/x5utfv": {
       "title": "JUMPSTYLE CONTEST MEETING JUMPING IS NOT A CRIME EUROPEAN MA",
       "channel": "JINAC Official / Dailymotion",
-      "embed": "https://geo.dailymotion.com/player.html?video=x5utfv&"
+      "embed": "https://geo.dailymotion.com/player.html?video=x5utfv&",
+      "poster": {
+        "url": "https://s2.dmcdn.net/v/bXMB1gsZkl2NAt0l/x720",
+        "width": 960,
+        "height": 720
+      }
     },
     "https://www.dailymotion.com/video/x7l1g0": {
       "title": "22.11.08 - F'm.R @ Sotto's - Zottegem",
       "channel": "France Jumpstyle / Dailymotion",
-      "embed": "https://geo.dailymotion.com/player.html?video=x7l1g0&"
+      "embed": "https://geo.dailymotion.com/player.html?video=x7l1g0&",
+      "poster": {
+        "url": "https://s1.dmcdn.net/v/mc6G1gw7BF8TC1fv/x720",
+        "width": 960,
+        "height": 720
+      }
     },
     "https://www.instagram.com/reel/DFBo14VIRtm/": {
       "title": "Warsaw Jumpstyle multijump, January 2025",
@@ -763,7 +740,12 @@
     },
     "https://www.youtube.com/watch?v=iO1oLIOS-kY": {
       "title": "1995 Gabber documentary (Lola Da Musica) with English subtitles",
-      "channel": "Archi"
+      "channel": "Archi",
+      "poster": {
+        "url": "https://www.nowness.com/media/alnd23b1/1995-gabber-documentary.jpg",
+        "width": 1320,
+        "height": 556
+      }
     },
     "https://www.youtube.com/watch?v=l-u9g3ga46Y": {
       "title": "HEBJSL vol.1 | Duo Division | SheVa & Motor vs DasHouse & Hank | FINAL",

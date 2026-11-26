@@ -728,12 +728,8 @@ function junSearchAttributes(view, { title, text, date, year, end = year, era, c
 function renderJunEvent(event) {
   const id = `${event.year}-${slug(event.title)}`;
   const extras = (archiveMedia.highlights[id] ?? []).map(youtubeUrl);
-  const media = collectJunMedia([...extras, event.url]);
   const linkedRecord = junRecordMedia.get(junMedia.highlights[id]);
-  if (linkedRecord) {
-    if (!media.images.length || media.images[0].videoStill) media.images = linkedRecord.images.length ? linkedRecord.images : media.images;
-    media.videos = uniqueJunVideos([...media.videos, ...linkedRecord.videos]);
-  }
+  const media = collectJunMedia([...extras, event.url], [], linkedRecord);
   media.videos = media.videos.slice(0, 1);
   const codes = event.code.split(" ");
   const fields = junSearchAttributes("curated", {
@@ -764,28 +760,26 @@ function junVideo(url) {
     const source = youtubeUrl(id);
     return {
       ...entry, source, embed: `https://www.youtube-nocookie.com/embed/${id}?rel=0`,
-      image: { url: `https://i.ytimg.com/vi/${id}/hqdefault.jpg`, width: 480, height: 360,
-        caption: `Video thumbnail: ${entry.title}`, credit: entry.channel, source, videoStill: true },
+      poster: entry.poster ?? { url: `https://i.ytimg.com/vi/${id}/hqdefault.jpg`, width: 480, height: 360 },
     };
   }
-  const picture = junMediaBySource.get(sourceKey(url));
-  const image = picture?.image ? { ...picture.image, source: picture.url, videoStill: true } : undefined;
-  return { ...entry, source: url, image };
+  return { ...entry, source: url };
 }
 
 function uniqueJunVideos(videos) {
   return [...new Map(videos.map((video) => [sourceKey(video.source), video])).values()];
 }
 
-function collectJunMedia(urls, localImages = []) {
+function collectJunMedia(urls, localImages = [], linkedRecord) {
   const sources = urls.map((url) => junMediaBySource.get(sourceKey(url))).filter(Boolean);
-  const videos = uniqueJunVideos([...urls, ...sources.flatMap(({ videos = [] }) => videos)].map(junVideo).filter(Boolean));
+  const citedVideos = [...urls, ...sources.flatMap(({ videos = [] }) => videos)].map(junVideo).filter(Boolean);
+  const videos = uniqueJunVideos([...citedVideos, ...(linkedRecord?.videos ?? [])]);
+  const posters = new Set(videos.flatMap(({ poster }) => poster ? [sourceKey(poster.url)] : []));
   const images = localImages.map((id) => ({ id }));
   if (!images.length) {
-    const source = sources.find(({ image }) => image);
-    const poster = videos.find(({ image }) => image)?.image;
+    const source = sources.find(({ image }) => image && !posters.has(sourceKey(image.url)));
     if (source) images.push({ ...source.image, source: source.url });
-    else if (poster) images.push(poster);
+    else images.push(...(linkedRecord?.images ?? []).filter(({ url }) => !posters.has(sourceKey(url))));
   }
   return { images, videos };
 }
@@ -794,7 +788,7 @@ function renderJunRecordMedia({ images, videos }, { expanded = false } = {}) {
   function disclosure(kind, items, render) {
     if (!items.length) return "";
     const label = items.length === 1 ? kind : `${kind}s`;
-    const open = expanded && kind === "video" ? " open" : "";
+    const open = expanded ? " open" : "";
     return `<details class="jun-record-media jun-record-${kind}" data-jun-media${open}><summary>${icon(kind === "video" ? "play" : "archive")}<span>Show ${label}</span><span>Hide ${label}</span></summary><div>${items.map(render).join("")}</div></details>`;
   }
   const image = disclosure("image", images, renderJunImage);
@@ -812,7 +806,7 @@ function renderJunImage(image) {
 
 function renderJunVideo(video) {
   const title = escapeHtml(video.title);
-  const poster = video.image;
+  const poster = video.poster;
   const preview = !video.file && poster ? `<img class="jun-video-poster" src="${escapeHtml(poster.url)}" width="${poster.width}" height="${poster.height}" alt="" loading="lazy" decoding="async">` : "";
   const player = video.file
     ? `<video aria-label="${title}" controls playsinline preload="none"${poster ? ` poster="${escapeHtml(poster.url)}"` : ""} src="${escapeHtml(video.file)}"></video>`

@@ -59,6 +59,7 @@ for (const event of junData.timeline) {
 
 const junIds = new Set(parseGlobalTimeline(globalTimeline).events.map(({ id }) => id));
 const isPublicMediaUrl = (url) => /^https:\/\//.test(url) && Boolean(sourceKey(url));
+const isPicture = ({ url, width, height }) => isPublicMediaUrl(url) && [width, height].every((size) => Number.isInteger(size) && size > 0);
 const junVideoSources = new Set(Object.keys(junMedia.videos).map(sourceKey));
 const junMediaSources = new Set(Object.keys(junMedia.sources).map(sourceKey));
 function isKnownVideo(url) {
@@ -66,10 +67,11 @@ function isKnownVideo(url) {
 }
 for (const [url, { image, videos = [] }] of Object.entries(junMedia.sources)) {
   if (!isPublicMediaUrl(url) || videos.some((video) => !isKnownVideo(video)) || (!image && !videos.length)) errors.push(`Fonte de mídia JUN inválida: ${url}`);
-  if (image && (!isPublicMediaUrl(image.url) || !image.caption || ![image.width, image.height].every((size) => Number.isInteger(size) && size > 0))) errors.push(`Imagem JUN inválida: ${url}`);
+  if (image && (!isPicture(image) || !image.caption)) errors.push(`Imagem JUN inválida: ${url}`);
 }
-for (const [url, { title, embed, file }] of Object.entries(junMedia.videos)) {
+for (const [url, { title, embed, file, poster }] of Object.entries(junMedia.videos)) {
   if (!isPublicMediaUrl(url) || !title || (!youtubeId(url) && (Boolean(embed) === Boolean(file) || !isPublicMediaUrl(embed ?? file)))) errors.push(`Vídeo JUN inválido: ${url}`);
+  if (poster && !isPicture(poster)) errors.push(`Miniatura de vídeo JUN inválida: ${url}`);
 }
 for (const [id, urls] of Object.entries(junMedia.records)) {
   if (!junIds.has(id) || urls.some((url) => !isPublicMediaUrl(url) || (!junMediaSources.has(sourceKey(url)) && !isKnownVideo(url)))) errors.push(`Mídia JUN sem vínculo verificável no registro ${id}`);
