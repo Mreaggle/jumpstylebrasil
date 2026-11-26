@@ -3,6 +3,7 @@ import path from "node:path";
 import crypto from "node:crypto";
 import { markdownLinks, parseGlobalTimeline, timelineText } from "../src/generated/jun-timeline.mjs";
 import { countrySearchNames, sourceKey, youtubeId } from "../src/generated/jun-search.mjs";
+import { renderJunStandards } from "./render-jun-standards.mjs";
 
 const root = process.cwd();
 const dist = path.join(root, "dist");
@@ -16,6 +17,9 @@ const translationData = readJson("src/data/translation-languages.json");
 const globalTimelineMarkdown = fs.readFileSync(path.join(root, "src/data/global-timeline.md"), "utf8");
 const globalTimeline = parseGlobalTimeline(globalTimelineMarkdown);
 const videoAsset = "assets/archive-media.css";
+const standardsRoute = "/JUN/standards/";
+const standardsStyle = "assets/jun-standards.css";
+const assessmentScript = "assets/jun-assessment.js";
 const junModule = fs.readFileSync(path.join(root, "src/scripts/jun-search.js"), "utf8");
 const junSearchCore = fs.readFileSync(path.join(root, "src/generated/jun-search.mjs"), "utf8");
 const originalContent = readJson("src/data/original-content.json");
@@ -23,12 +27,14 @@ const assetVersion = crypto.createHash("sha256")
   .update(fs.readFileSync(path.join(root, "src/styles/site.css")))
   .update(fs.readFileSync(path.join(root, "src/styles/jsb.css")))
   .update(fs.readFileSync(path.join(root, "src/styles/jun.css")))
+  .update(fs.readFileSync(path.join(root, "src/styles/jun-standards.css")))
   .update(fs.readFileSync(path.join(root, "src/styles/fbs.css")))
   .update(fs.readFileSync(path.join(root, "src/styles/archive-media.css")))
   .update(fs.readFileSync(path.join(root, "src/styles/credit.css")))
   .update(fs.readFileSync(path.join(root, "src/scripts/main.js")))
   .update(junModule)
   .update(junSearchCore)
+  .update(fs.readFileSync(path.join(root, "src/scripts/jun-assessment.js")))
   .digest("hex")
   .slice(0, 12);
 const originalByPage = new Map(originalContent.pages.map((page) => [page.page, page]));
@@ -47,16 +53,19 @@ fs.mkdirSync(dist, { recursive: true });
 copyFile("src/styles/site.css", "assets/site.css");
 copyFile("src/styles/jsb.css", "assets/jsb.css");
 copyFile("src/styles/jun.css", "assets/jun.css");
+copyFile("src/styles/jun-standards.css", standardsStyle);
 copyFile("src/styles/fbs.css", "assets/fbs.css");
 copyFile("src/styles/archive-media.css", videoAsset);
 copyFile("src/styles/credit.css", "assets/credit.css");
 copyFile("src/scripts/main.js", "assets/main.js");
+copyFile("src/scripts/jun-assessment.js", assessmentScript);
 writeText(`assets/jun-search-${assetVersion}.js`, junModule.replace("./jun-search-core.mjs", `./jun-search-core-${assetVersion}.mjs`));
 writeText(`assets/jun-search-core-${assetVersion}.mjs`, junSearchCore);
 copyFile("width_200.png", "assets/jumper-logo.png");
 copyFile("fbs.png", "assets/fireborn-squad.png");
 copyFile("JUN LOGO.png", "assets/jun-logo.png");
 copyDir("src/assets/archive", "assets/archive");
+copyDir("src/assets/standards", "assets/standards");
 copyFile("src/assets/fonts/PixelOperator.woff", "assets/fonts/PixelOperator.woff");
 copyFile("src/assets/fonts/PixelOperator-Bold.woff", "assets/fonts/PixelOperator-Bold.woff");
 copyFile("width_200.png", "favicon.png");
@@ -107,6 +116,12 @@ function writeText(file, text) {
 }
 
 function renderPage(page) {
+  if (page.route === standardsRoute) {
+    return renderJunShell({
+      title: `${page.title} | JUN`, description: page.lead, route: page.route,
+      body: renderJunStandards({ icon, sitePath, repositoryUrl: junData.repositoryUrl })
+    });
+  }
   const isFbs = page.route === "/fireborn-squad/";
   const isJun = page.route === "/JUN/";
   const isHistory = page.route === "/historia/";
@@ -199,9 +214,16 @@ function renderShell({ title, description, route, body }) {
 }
 
 function renderJunShell({ title, description, route, body }) {
+  const isStandards = route === standardsRoute;
   const canonical = new URL(route.slice(1), siteData.site.url).href;
   const socialImage = new URL("assets/jun-logo.png", siteData.site.url).href;
-  const sections = [["Timeline", "timeline", "timeline"], ["Countries", "nations", "globe"], ["Key figures", "figures", "users"], ["Sources", "sources", "archive"]];
+  const sections = [["Timeline", "timeline", "timeline"], ["Countries", "nations", "globe"], ["Key figures", "figures", "users"], ["Sources", "sources", "archive"], ["Standards", "standards", "trophy"]];
+  const sectionLink = ([label, anchor, symbol], mobile = false) => {
+    const isStandardsLink = anchor === "standards";
+    const href = isStandardsLink ? sitePath(standardsRoute) : `${isStandards ? sitePath("/JUN/") : ""}#${anchor}`;
+    const current = isStandards && isStandardsLink ? ' aria-current="page"' : "";
+    return `<a href="${href}"${current}>${mobile ? icon(symbol) : ""}${label}</a>`;
+  };
   return `<!doctype html>
 <html lang="en">
 <head>
@@ -210,7 +232,7 @@ function renderJunShell({ title, description, route, body }) {
   ${renderGoogleTag()}
   <title>${escapeHtml(title)}</title>
   <meta name="description" content="${escapeHtml(description)}">
-  <meta name="keywords" content="Jumpstyle history, Jumpstyle timeline, Jumpstyle museum, Jumpstyle dancers, Jumpstyle meetings, Hardjump, Ownstyle, Sidejump, Tekstyle, Patrick Jumpen">
+  <meta name="keywords" content="${isStandards ? "Jumpstyle league standards, Jumpstyle judging, Jumpstyle competition, scoring calculator, Power, Onbeat, Technique, Variety" : "Jumpstyle history, Jumpstyle timeline, Jumpstyle museum, Jumpstyle dancers, Jumpstyle meetings, Hardjump, Ownstyle, Sidejump, Tekstyle, Patrick Jumpen"}">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
   <meta name="theme-color" content="#08101f">
   <link rel="canonical" href="${canonical}">
@@ -236,7 +258,7 @@ function renderJunShell({ title, description, route, body }) {
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="${sitePath("assets/site.css")}?v=${assetVersion}">
   <link rel="stylesheet" href="${sitePath("assets/jun.css")}?v=${assetVersion}">
-  <link rel="stylesheet" href="${sitePath(videoAsset)}?v=${assetVersion}">
+  <link rel="stylesheet" href="${sitePath(isStandards ? standardsStyle : videoAsset)}?v=${assetVersion}">
   <link rel="stylesheet" href="${sitePath("assets/credit.css")}?v=${assetVersion}">
   <script type="application/ld+json">${JSON.stringify(jsonLd(route))}</script>
 </head>
@@ -250,13 +272,13 @@ function renderJunShell({ title, description, route, body }) {
         <span class="menu-icon" aria-hidden="true"></span><span class="sr-only">Open menu</span>
       </button>
       <nav id="site-nav" class="site-nav jun-nav" aria-label="JUN sections" data-site-nav>
-        ${sections.map(([label, anchor]) => `<a href="#${anchor}">${label}</a>`).join("")}<a class="jun-back-link" href="${sitePath()}">Jumpstyle Brasil</a>
+        ${sections.map((section) => sectionLink(section)).join("")}<a class="jun-back-link" href="${sitePath()}">Jumpstyle Brasil</a>
         ${renderJunTranslation()}
       </nav>
     </div>
   </header>
   <main id="content">${body}</main>
-  <nav class="mobile-dock jun-mobile-dock" aria-label="JUN shortcuts">${sections.map(([label, anchor, symbol]) => `<a href="#${anchor}">${icon(symbol)}${label}</a>`).join("")}</nav>
+  <nav class="mobile-dock jun-mobile-dock" aria-label="JUN shortcuts">${sections.map((section) => sectionLink(section, true)).join("")}</nav>
   <footer class="site-footer jun-footer">
     <div class="footer-inner">
       <div class="footer-brand"><img src="${sitePath("assets/jun-logo.png")}" alt="" width="1080" height="1080"><strong>Jumpstyle United Nations</strong></div>
@@ -266,7 +288,7 @@ function renderJunShell({ title, description, route, body }) {
   </footer>
   ${renderCredit("en")}
   <script src="${sitePath("assets/main.js")}?v=${assetVersion}" defer></script>
-  <script type="module" src="${sitePath(`assets/jun-search-${assetVersion}.js`)}"></script>
+  <script type="module" src="${isStandards ? `${sitePath(assessmentScript)}?v=${assetVersion}` : sitePath(`assets/jun-search-${assetVersion}.js`)}"></script>
 </body>
 </html>`;
 }
@@ -1109,6 +1131,10 @@ function icon(name) {
     users: '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M17 11a4 4 0 0 0 0-8m5 18v-2a4 4 0 0 0-3-3.9"/>',
     menu: '<path d="M4 6h16M4 12h16M4 18h16"/>',
     check: '<path d="m5 12 4 4L19 6"/>',
+    target: '<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="3.5"/><path d="M12 1.5v4m0 13v4m-10.5-10.5h4m13 0h4"/>',
+    shuffle: '<path d="M20 4h-4m4 0v4m0 12h-4m4 0v-4M4 5h2c4 0 5 14 10 14h3M4 19h2c4 0 5-14 10-14h3"/>',
+    jumper: '<circle cx="12" cy="4.5" r="2"/><path d="M12 7.5v7m-5-3 5-3 5 3m-5 3-4 6m4-6 4 6"/>',
+    reset: '<path d="M4 5v5h5M4.5 10a8 8 0 1 1 .8 6.4"/>',
     download: '<path d="M12 3v12m-5-5 5 5 5-5M5 21h14"/>',
     share: '<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.7 10.7 6.6-4.4m-6.6 7 6.6 4.4"/>',
     play: '<circle cx="12" cy="12" r="9"/><path d="m10 8 6 4-6 4V8Z"/>',
@@ -1140,6 +1166,18 @@ function renderJunLlms() {
 }
 
 function jsonLd(route) {
+  if (route === standardsRoute) {
+    const page = siteData.pages.find(({ route }) => route === standardsRoute);
+    return {
+      "@context": "https://schema.org",
+      "@type": "WebPage",
+      name: page.title,
+      description: page.lead,
+      url: new URL(standardsRoute.slice(1), siteData.site.url).href,
+      inLanguage: "en",
+      isPartOf: { "@type": "WebSite", name: "Jumpstyle United Nations", url: new URL("JUN/", siteData.site.url).href }
+    };
+  }
   if (route === "/JUN/") {
     const url = new URL("JUN/", siteData.site.url).href;
     return {

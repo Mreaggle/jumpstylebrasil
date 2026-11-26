@@ -34,6 +34,7 @@
 .jun-nav a { border-color: var(--jun-line); color: var(--jun-text); font: 600 1rem/1.35 "Space Grotesk", sans-serif; text-transform: none; }
 .jun-nav a::after { content: none; }
 .jun-nav a:hover { background: var(--jun-panel); color: var(--jun-cyan); }
+.jun-page :is(.jun-nav, .jun-mobile-dock) a[aria-current="page"] { background: var(--jun-blue); color: var(--jun-cyan); }
 .jun-nav .jun-back-link { color: var(--jun-muted); }
 .jun-translate { position: relative; }
 .jun-translate-button { min-height: 44px; padding: .55rem .8rem; border: 1px solid var(--jun-line); border-radius: 5px; background: var(--jun-panel); color: var(--jun-text); font-size: .9rem; cursor: pointer; }
@@ -194,7 +195,7 @@
 .jun-final { padding-block: 3.8rem; border-block: 1px solid var(--jun-line); background: var(--jun-blue); }
 .jun-final p { color: var(--jun-muted); }
 
-.jun-mobile-dock { grid-template-columns: repeat(4, minmax(0, 1fr)); border-color: #526886; background: #0b1627; }
+.jun-mobile-dock { grid-template-columns: repeat(5, minmax(0, 1fr)); border-color: #526886; background: #0b1627; }
 .jun-mobile-dock a { gap: .28rem; color: var(--jun-text); font-size: .73rem; }
 .jun-mobile-dock .ui-icon { width: 19px; height: 19px; margin-inline: auto; color: var(--jun-cyan); }
 .jun-footer { background: #080f1b; border-color: var(--jun-line); }

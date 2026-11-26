@@ -3,6 +3,7 @@ import path from "node:path";
 import { execFileSync } from "node:child_process";
 import { markdownLinks, parseGlobalTimeline, timelineText } from "../src/generated/jun-timeline.mjs";
 import { compileQuery, countrySearchNames, indexFields, searchScore, sourceKey, youtubeId } from "../src/generated/jun-search.mjs";
+import { evaluateAssessment } from "../src/scripts/jun-assessment.js";
 
 const siteData = JSON.parse(fs.readFileSync("src/data/site-data.json", "utf8"));
 const junData = JSON.parse(fs.readFileSync("src/data/jun-data.json", "utf8"));
@@ -20,7 +21,7 @@ for (const page of siteData.pages) {
   if (!html.includes('name="viewport"')) errors.push(`Viewport ausente: ${page.route}`);
   if (!html.includes("data-menu-button")) errors.push(`Menu mobile ausente: ${page.route}`);
   if (html.includes("Texto original preservado") || html.includes("Registro original")) errors.push(`Texto de bastidor exposto: ${page.route}`);
-  const expectedCredit = page.route === "/JUN/" ? "Developed &amp; Powered-By" : "Desenvolvido e sustentado por";
+  const expectedCredit = page.route.startsWith("/JUN/") ? "Developed &amp; Powered-By" : "Desenvolvido e sustentado por";
   const expectedHandle = "@Mreaggle";
   if (!html.includes(expectedCredit) || !html.includes(`>${expectedHandle}</a>`) || !html.includes('href="https://instagram.com/mreaggle"')) errors.push(`Credito de desenvolvimento ausente ou incorreto: ${page.route}`);
   if (html.indexOf('class="site-credit"') < html.lastIndexOf("</footer>")) errors.push(`Credito deve ficar abaixo do rodape: ${page.route}`);
@@ -118,6 +119,23 @@ for (const event of fullTimelineEvents) {
 if (!jun.includes('assets/archive/koefnoen-2007.webp') || !jun.includes('creativecommons.org/licenses/by/2.0/')) errors.push("Fotografia de arquivo da JUN sem crédito ou licença");
 if (!jun.includes('"@type":"CollectionPage"') || !jun.includes('"@type":"ItemList"')) errors.push("Dados estruturados da JUN ausentes");
 if (!jun.includes('<link rel="canonical" href="https://jumpstyle.com.br/JUN/">')) errors.push("Canonical da JUN incorreto");
+const standards = fs.readFileSync("dist/JUN/standards/index.html", "utf8");
+if (!jun.includes('<a href="/JUN/standards/">Standards</a>') || !standards.includes('href="/JUN/standards/" aria-current="page"') || !standards.includes('href="/JUN/#timeline"')) errors.push("Guia Standards ausente da navegação da JUN");
+for (const id of ["organization", "judging-criteria", "competition", "scoring", "assessment-calculator", "integrity"]) {
+  if (!standards.includes(`id="${id}"`)) errors.push(`Seção ausente na guia Standards: ${id}`);
+}
+if (!standards.includes("Editorial draft") || (standards.match(/type="range" min="0" max="10" step="0.1"/g) ?? []).length !== 4 || !standards.includes("data-final-score>8.25") || !standards.includes("data-overall-performance>82.5%")) errors.push("A calculadora deve reproduzir o exemplo de avaliação da proposta JUN");
+const standardsPdf = "assets/standards/official-jun-league-standards.pdf";
+if (!standards.includes(`href="/${standardsPdf}" download=`) || !fs.readFileSync(`dist/${standardsPdf}`).equals(fs.readFileSync(`src/${standardsPdf}`)) || /<(iframe|object|embed)\b/i.test(standards)) errors.push("Guia Standards deve ser HTML e oferecer o PDF original para download");
+for (const [scores, score, performance] of [
+  [[8, 9, 7.5, 8.5], "8.25", "82.5%"],
+  [[0, 0, 0, 0], "0.00", "0%"],
+  [[10, 10, 10, 10], "10.00", "100%"],
+  [[0.1, 0, 0, 0], "0.025", "0.25%"]
+]) {
+  const result = evaluateAssessment(scores);
+  if (result.score !== score || result.performance !== performance) errors.push(`Resultado de avaliação JUN incorreto: ${scores.join(", ")}`);
+}
 if (!fs.existsSync("dist/JUN/llms.txt") || !fs.readFileSync("dist/JUN/llms.txt", "utf8").includes("## Complete Global Timeline source")) errors.push("Guia integral legivel por agentes da JUN ausente");
 if (!fs.existsSync("dist/JUN/global-timeline.md") || fs.readFileSync("dist/JUN/global-timeline.md", "utf8") !== globalTimeline) errors.push("Markdown integral da Global Timeline nao foi preservado no build");
 const junVisibleText = normalizeTimelineText(htmlToText(jun));

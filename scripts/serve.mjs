@@ -45,6 +45,7 @@ function sendFile(file, response, status) {
     ".mjs": "text/javascript; charset=utf-8",
     ".json": "application/json; charset=utf-8",
     ".png": "image/png",
+    ".pdf": "application/pdf",
     ".webp": "image/webp",
     ".svg": "image/svg+xml",
     ".txt": "text/plain; charset=utf-8",
