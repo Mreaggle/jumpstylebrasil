@@ -309,6 +309,11 @@
       "lead": "Explore the proposed Jumpstyle league framework, the four judging criteria and the interactive assessment calculator."
     },
     {
+      "route": "/JUN/volunteers/",
+      "title": "Volunteers",
+      "lead": "Meet the volunteers who helped build the Jumpstyle United Nations archive, from sharing local knowledge to verifying events and sources."
+    },
+    {
       "route": "/faq/",
       "sourcePage": 9,
       "title": "FAQ",

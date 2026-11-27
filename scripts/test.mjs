@@ -121,6 +121,23 @@ if (!jun.includes('"@type":"CollectionPage"') || !jun.includes('"@type":"ItemLis
 if (!jun.includes('<link rel="canonical" href="https://jumpstyle.com.br/JUN/">')) errors.push("Canonical da JUN incorreto");
 const standards = fs.readFileSync("dist/JUN/standards/index.html", "utf8");
 if (!jun.includes('<a href="/JUN/standards/">Standards</a>') || !standards.includes('href="/JUN/standards/" aria-current="page"') || !standards.includes('href="/JUN/#timeline"')) errors.push("Guia Standards ausente da navegação da JUN");
+const volunteerPage = fs.readFileSync("dist/JUN/volunteers/index.html", "utf8");
+const { groups } = JSON.parse(fs.readFileSync("src/data/jun-volunteers.json", "utf8"));
+if (![jun, standards].every((html) => html.includes('<a href="/JUN/volunteers/">Volunteers</a>')) ||
+    !volunteerPage.includes('href="/JUN/volunteers/" aria-current="page"') ||
+    !volunteerPage.includes('href="/JUN/#timeline"')) errors.push("Guia Volunteers ausente da navegação da JUN");
+for (const { code, people } of groups) {
+  const anchor = `volunteers-${code.toLowerCase()}`;
+  const sectionStart = volunteerPage.indexOf(`id="${anchor}"`);
+  if (sectionStart < 0 || !volunteerPage.includes(`href="#${anchor}"`)) {
+    errors.push(`País ausente da guia Volunteers: ${code}`);
+    continue;
+  }
+  const section = htmlToText(volunteerPage.slice(sectionStart, volunteerPage.indexOf("</section>", sectionStart)));
+  for (const { name, note } of people) {
+    if (!section.includes(name) || (note && !section.includes(note))) errors.push(`Nome ou nota ausente da guia Volunteers: ${name}`);
+  }
+}
 for (const id of ["organization", "judging-criteria", "competition", "scoring", "assessment-calculator", "integrity"]) {
   if (!standards.includes(`id="${id}"`)) errors.push(`Seção ausente na guia Standards: ${id}`);
 }

@@ -195,7 +195,32 @@
 .jun-final { padding-block: 3.8rem; border-block: 1px solid var(--jun-line); background: var(--jun-blue); }
 .jun-final p { color: var(--jun-muted); }
 
-.jun-mobile-dock { grid-template-columns: repeat(5, minmax(0, 1fr)); border-color: #526886; background: #0b1627; }
+.jun-volunteer-intro { border-top: 0; }
+.jun-volunteer-summary { display: grid; gap: clamp(1.5rem, 5vw, 4rem); }
+.jun-volunteer-summary h1 { font-size: clamp(2.4rem, 8vw, 5.25rem); }
+.jun-volunteer-summary p { max-width: 62ch; margin: 1.2rem 0 0; color: var(--jun-muted); font-size: clamp(1rem, 2vw, 1.14rem); }
+.jun-volunteer-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-self: start; gap: 1rem; margin: 0; padding: 1.2rem; border: 1px solid var(--jun-line); border-radius: 8px; background: var(--jun-panel); }
+.jun-volunteer-stats div { display: grid; gap: .3rem; }
+.jun-volunteer-stats dt { color: var(--jun-muted); font-size: .92rem; }
+.jun-volunteer-stats dd { grid-row: 1; margin: 0; color: var(--jun-cyan); font: 700 2.6rem/1 "Pixel Operator", monospace; }
+#volunteer-roster .jun-section-heading { display: block; }
+#volunteer-roster h2 { max-width: none; font-size: clamp(1.85rem, 5vw, 3.5rem); }
+.jun-volunteer-index ul { display: flex; flex-wrap: wrap; gap: .35rem .5rem; margin: 0 0 1.6rem; padding: 0; list-style: none; }
+.jun-volunteer-index a { display: inline-flex; align-items: center; gap: .45rem; min-height: 44px; padding: .25rem .65rem; border: 1px solid var(--jun-line); border-radius: 5px; color: var(--jun-cyan); font-size: .9rem; text-decoration: none; }
+.jun-volunteer-index a:hover { background: var(--jun-panel); text-decoration: underline; text-underline-offset: .2em; }
+.jun-volunteer-grid { columns: 3 16rem; column-gap: 1rem; }
+.jun-volunteer-country { break-inside: avoid; margin-bottom: 1rem; padding: 1rem 1.2rem .75rem; border: 1px solid var(--jun-line); border-radius: 8px; background: var(--jun-panel); }
+.jun-volunteer-country:target { border-color: var(--jun-green); }
+.jun-volunteer-country h3 { margin: 0; color: var(--jun-text); font: 700 1.18rem/1.25 "Space Grotesk", system-ui, sans-serif; letter-spacing: 0; text-transform: none; }
+.jun-volunteer-country h3 span { margin-inline-end: .3rem; }
+.jun-volunteer-country ul { margin: .75rem 0 0; padding: 0; list-style: none; }
+.jun-volunteer-country li { padding-block: .48rem; border-top: 1px solid var(--jun-line); }
+.jun-volunteer-country a { display: inline-flex; align-items: center; gap: .35rem; color: var(--jun-cyan); text-decoration: underline; text-decoration-color: var(--jun-line); text-underline-offset: .23em; }
+.jun-volunteer-country a:hover { color: var(--jun-text); text-decoration-color: currentColor; }
+.jun-volunteer-country a .ui-icon { width: .9em; height: .9em; }
+.jun-volunteer-country small { display: block; margin-top: .22rem; color: var(--jun-muted); font-size: .82rem; }
+
+.jun-mobile-dock { grid-template-columns: repeat(6, minmax(0, 1fr)); border-color: #526886; background: #0b1627; }
 .jun-mobile-dock a { gap: .28rem; color: var(--jun-text); font-size: .73rem; }
 .jun-mobile-dock .ui-icon { width: 19px; height: 19px; margin-inline: auto; color: var(--jun-cyan); }
 .jun-footer { background: #080f1b; border-color: var(--jun-line); }
@@ -203,6 +228,10 @@
 .jun-footer .footer-brand img { object-fit: contain; }
 .jun-footer .button { border-color: var(--jun-line); background: var(--jun-panel); color: var(--jun-text); }
 
+@media (max-width: 390px) {
+  .jun-mobile-dock { grid-template-columns: repeat(4, minmax(0, 1fr)) minmax(0, 1.07fr) minmax(0, 1.15fr); }
+  .jun-mobile-dock a { font-size: .62rem; }
+}
 @media (max-width: 979px) {
   .jun-nav { position: absolute; inset: 70px 0 auto; height: calc(100dvh - 70px); display: none; transform: none; }
   .nav-open .jun-nav { display: grid; }
@@ -220,6 +249,7 @@
   .jun-method { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 @media (min-width: 700px) {
+  .jun-volunteer-summary { grid-template-columns: minmax(0, 1fr) clamp(190px, 26vw, 270px); }
   .jun-hero-copy { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 1.5rem; }
   .jun-hero-emblem { grid-column: 2; grid-row: 1; width: 100%; max-width: 390px; }
   .jun-hero-text { grid-column: 1; grid-row: 1; }

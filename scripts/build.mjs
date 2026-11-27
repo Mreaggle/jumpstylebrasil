@@ -9,6 +9,7 @@ const root = process.cwd();
 const dist = path.join(root, "dist");
 const siteData = readJson("src/data/site-data.json");
 const junData = readJson("src/data/jun-data.json");
+const junVolunteers = readJson("src/data/jun-volunteers.json");
 const junResearch = readJson("src/data/jun-research.json");
 const archiveMedia = readJson("src/data/archive-media.json");
 const junMedia = readJson("src/data/jun-media.json");
@@ -18,6 +19,7 @@ const globalTimelineMarkdown = fs.readFileSync(path.join(root, "src/data/global-
 const globalTimeline = parseGlobalTimeline(globalTimelineMarkdown);
 const videoAsset = "assets/archive-media.css";
 const standardsRoute = "/JUN/standards/";
+const volunteersRoute = "/JUN/volunteers/";
 const standardsStyle = "assets/jun-standards.css";
 const assessmentScript = "assets/jun-assessment.js";
 const junModule = fs.readFileSync(path.join(root, "src/scripts/jun-search.js"), "utf8");
@@ -122,6 +124,12 @@ function renderPage(page) {
       body: renderJunStandards({ icon, sitePath, repositoryUrl: junData.repositoryUrl })
     });
   }
+  if (page.route === volunteersRoute) {
+    return renderJunShell({
+      title: `${page.title} | JUN`, description: page.lead, route: page.route,
+      body: renderJunVolunteers()
+    });
+  }
   const isFbs = page.route === "/fireborn-squad/";
   const isJun = page.route === "/JUN/";
   const isHistory = page.route === "/historia/";
@@ -214,15 +222,24 @@ function renderShell({ title, description, route, body }) {
 }
 
 function renderJunShell({ title, description, route, body }) {
+  const isArchive = route === "/JUN/";
   const isStandards = route === standardsRoute;
   const canonical = new URL(route.slice(1), siteData.site.url).href;
   const socialImage = new URL("assets/jun-logo.png", siteData.site.url).href;
-  const sections = [["Timeline", "timeline", "timeline"], ["Countries", "nations", "globe"], ["Key figures", "figures", "users"], ["Sources", "sources", "archive"], ["Standards", "standards", "trophy"]];
-  const sectionLink = ([label, anchor, symbol], mobile = false) => {
-    const isStandardsLink = anchor === "standards";
-    const href = isStandardsLink ? sitePath(standardsRoute) : `${isStandards ? sitePath("/JUN/") : ""}#${anchor}`;
-    const current = isStandards && isStandardsLink ? ' aria-current="page"' : "";
-    return `<a href="${href}"${current}>${mobile ? icon(symbol) : ""}${label}</a>`;
+  const sections = [
+    ["Timeline", "#timeline", "timeline"],
+    ["Countries", "#nations", "globe"],
+    ["Key figures", "#figures", "users", "Figures"],
+    ["Sources", "#sources", "archive"],
+    ["Standards", standardsRoute, "trophy"],
+    ["Volunteers", volunteersRoute, "heart"]
+  ];
+  const sectionLink = ([label, destination, symbol, shortLabel], mobile = false) => {
+    const href = destination.startsWith("#")
+      ? `${isArchive ? "" : sitePath("/JUN/")}${destination}`
+      : sitePath(destination);
+    const current = destination === route ? ' aria-current="page"' : "";
+    return `<a href="${href}"${current}>${mobile ? icon(symbol) : ""}${mobile && shortLabel ? shortLabel : label}</a>`;
   };
   return `<!doctype html>
 <html lang="en">
@@ -258,7 +275,7 @@ function renderJunShell({ title, description, route, body }) {
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="${sitePath("assets/site.css")}?v=${assetVersion}">
   <link rel="stylesheet" href="${sitePath("assets/jun.css")}?v=${assetVersion}">
-  <link rel="stylesheet" href="${sitePath(isStandards ? standardsStyle : videoAsset)}?v=${assetVersion}">
+  ${isArchive || isStandards ? `<link rel="stylesheet" href="${sitePath(isStandards ? standardsStyle : videoAsset)}?v=${assetVersion}">` : ""}
   <link rel="stylesheet" href="${sitePath("assets/credit.css")}?v=${assetVersion}">
   <script type="application/ld+json">${JSON.stringify(jsonLd(route))}</script>
 </head>
@@ -288,7 +305,8 @@ function renderJunShell({ title, description, route, body }) {
   </footer>
   ${renderCredit("en")}
   <script src="${sitePath("assets/main.js")}?v=${assetVersion}" defer></script>
-  <script type="module" src="${isStandards ? `${sitePath(assessmentScript)}?v=${assetVersion}` : sitePath(`assets/jun-search-${assetVersion}.js`)}"></script>
+  ${isStandards ? `<script type="module" src="${sitePath(assessmentScript)}?v=${assetVersion}"></script>` : ""}
+  ${isArchive ? `<script type="module" src="${sitePath(`assets/jun-search-${assetVersion}.js`)}"></script>` : ""}
 </body>
 </html>`;
 }
@@ -534,6 +552,40 @@ function renderCreators() {
     <div class="section-head"><h2>Creators brasileiros</h2><p>Quem transforma treino, técnica, história e vivência em conteúdo para fortalecer a comunidade brasileira de Jumpstyle.</p></div>
     <div class="creator-grid">${siteData.creators.map((name) => `<article class="creator-card"><strong>@${escapeHtml(name)}</strong><p>Creator da comunidade brasileira, compartilhando o movimento e inspirando novos jumpers.</p></article>`).join("")}</div>
   </div></section>`;
+}
+
+function renderJunVolunteers() {
+  const { introduction, groups } = junVolunteers;
+  const volunteerCount = groups.reduce((total, { people }) => total + people.length, 0);
+  const sourceUrl = `${junData.repositoryUrl}/blob/main/Volunteers.md`;
+  const countryLinks = groups.map(({ code, country }) => `<li><a href="#volunteers-${code.toLowerCase()}"><span aria-hidden="true">${flagEmoji(code)}</span> ${escapeHtml(country)}</a></li>`).join("");
+  const roster = groups.map(({ code, country, people }) => `<section class="jun-volunteer-country" id="volunteers-${code.toLowerCase()}">
+      <h3><span aria-hidden="true">${flagEmoji(code)}</span> ${escapeHtml(country)}</h3>
+      <ul>${people.map(({ name, url, note }) => `<li>${url ? `<a href="${escapeHtml(url)}">${escapeHtml(name)} ${icon("arrow-up-right")}</a>` : `<span>${escapeHtml(name)}</span>`}${note ? `<small>${escapeHtml(note)}</small>` : ""}</li>`).join("")}</ul>
+    </section>`).join("");
+  return `<section class="jun-section jun-volunteer-intro" aria-labelledby="volunteers-title">
+  <div class="section-inner jun-volunteer-summary">
+    <div class="jun-hero-text">
+      <h1 id="volunteers-title">Volunteers</h1>
+      ${introduction.map((paragraph) => `<p>${escapeHtml(paragraph)}</p>`).join("")}
+      <div class="jun-actions">
+        <a class="jun-button" href="#volunteer-roster">Find volunteers ${icon("arrow-right")}</a>
+        <a class="jun-text-link" href="${sourceUrl}">View roster on GitHub ${icon("arrow-up-right")}</a>
+      </div>
+    </div>
+    <dl class="jun-volunteer-stats">
+      <div><dt>Volunteers</dt><dd>${volunteerCount}</dd></div>
+      <div><dt>Countries</dt><dd>${groups.length}</dd></div>
+    </dl>
+  </div>
+</section>
+<section class="jun-section" id="volunteer-roster" aria-labelledby="volunteer-roster-title">
+  <div class="section-inner">
+    <div class="jun-section-heading"><h2 id="volunteer-roster-title">Volunteers by country</h2></div>
+    <nav class="jun-volunteer-index" aria-label="Jump to a country"><ul>${countryLinks}</ul></nav>
+    <div class="jun-volunteer-grid">${roster}</div>
+  </div>
+</section>`;
 }
 
 function renderJunHero() {
@@ -1129,6 +1181,7 @@ function icon(name) {
     archive: '<path d="M4 7h16v14H4zM3 3h18v4H3z"/><path d="M9 11h6"/>',
     help: '<circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.7 2.7 0 1 1 4.2 2.2c-1 .7-1.7 1.1-1.7 2.8m0 3h.01"/>',
     users: '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M17 11a4 4 0 0 0 0-8m5 18v-2a4 4 0 0 0-3-3.9"/>',
+    heart: '<path d="M20.8 5.7a4.6 4.6 0 0 0-6.5 0L12 8l-2.3-2.3a4.6 4.6 0 0 0-6.5 6.5l8.8 8.7 8.8-8.7a4.6 4.6 0 0 0 0-6.5Z"/>',
     menu: '<path d="M4 6h16M4 12h16M4 18h16"/>',
     check: '<path d="m5 12 4 4L19 6"/>',
     target: '<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="3.5"/><path d="M12 1.5v4m0 13v4m-10.5-10.5h4m13 0h4"/>',
@@ -1166,14 +1219,14 @@ function renderJunLlms() {
 }
 
 function jsonLd(route) {
-  if (route === standardsRoute) {
-    const page = siteData.pages.find(({ route }) => route === standardsRoute);
+  if (route === standardsRoute || route === volunteersRoute) {
+    const page = siteData.pages.find((page) => page.route === route);
     return {
       "@context": "https://schema.org",
       "@type": "WebPage",
       name: page.title,
       description: page.lead,
-      url: new URL(standardsRoute.slice(1), siteData.site.url).href,
+      url: new URL(route.slice(1), siteData.site.url).href,
       inLanguage: "en",
       isPartOf: { "@type": "WebSite", name: "Jumpstyle United Nations", url: new URL("JUN/", siteData.site.url).href }
     };

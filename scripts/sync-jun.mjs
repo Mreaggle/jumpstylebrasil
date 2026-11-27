@@ -30,6 +30,7 @@ const current = fs.readFileSync(target, "utf8");
 const keyFiguresMarkdown = fs.readFileSync(keyFiguresSourcePath, "utf8");
 const junData = JSON.parse(fs.readFileSync(junDataPath, "utf8"));
 const expectedFigures = parseKeyFigures(keyFiguresMarkdown, junData);
+const volunteers = parseVolunteers(fs.readFileSync(path.join(archiveRoot, "Volunteers.md"), "utf8"), junData.countries);
 const eventCount = (canonical.match(/^[ ]{2}-[ ]+/gm) || []).length;
 const countryRegistry = JSON.parse(fs.readFileSync(path.join(archiveRoot, "data/country-research.json"), "utf8"));
 const sourceRegistry = JSON.parse(fs.readFileSync(path.join(archiveRoot, "data/source-registry.json"), "utf8"));
@@ -43,6 +44,7 @@ const archiveIndex = {
 };
 const generated = [
   ["src/data/jun-research.json", `${JSON.stringify(archiveIndex, null, 2)}\n`],
+  ["src/data/jun-volunteers.json", `${JSON.stringify(volunteers, null, 2)}\n`],
   ...["search", "timeline"].map((name) => [
     `src/generated/jun-${name}.mjs`,
     fs.readFileSync(path.join(archiveRoot, `scripts/lib/${name}.mjs`), "utf8"),
@@ -105,6 +107,8 @@ manifest.synchronization = {
   generated_copy: "src/data/global-timeline.md",
   key_figures_path: "JUNToolkit/KeyFiguresWorldwide/Dance/README.md",
   generated_key_figures: "src/data/jun-data.json#figures",
+  volunteers_path: "Volunteers.md",
+  generated_volunteers: "src/data/jun-volunteers.json",
   rule: "The deployed JUN page must be built from the canonical archive checkout; never update the displayed count independently."
 };
 fs.writeFileSync(manifestPath, `${JSON.stringify(manifest, null, 2)}\n`);
@@ -123,6 +127,31 @@ function gitBlobSha(content) {
     .update(`blob ${payload.length}\0`)
     .update(payload)
     .digest("hex");
+}
+
+function parseVolunteers(markdown, countries) {
+  const [intro, roster] = markdown.trim().split(/^## Volunteers by country\s*$/m);
+  const introduction = intro.replace(/^# Volunteers\r?\n/, "").trim().split(/\r?\n\s*\r?\n/);
+  if (!roster || !introduction[0]) throw new Error("Volunteers.md is missing the introduction or country roster.");
+
+  const countriesByHeading = new Map(countries.map(({ code, name }) => [`${flagEmoji(code)} ${name}`, { code, country: name }]));
+  const groups = [];
+  for (const section of roster.trim().split(/^### /m).filter(Boolean)) {
+    const [heading, ...lines] = section.trim().split(/\r?\n/);
+    const country = countriesByHeading.get(heading);
+    if (!country || groups.some(({ code }) => code === country.code)) {
+      throw new Error(`Invalid or duplicate Volunteers.md country: ${heading}`);
+    }
+    const people = lines.filter((line) => line.trim()).map((line) => {
+      const entry = line.match(/^- (?:\[([^\]]+)\]\((https:\/\/[^\s)]+)\)|([^\[\]\n]+?))(?: — (.+))?$/);
+      if (!entry) throw new Error(`Invalid Volunteers.md entry under ${heading}: ${line}`);
+      const [, linkedName, url, plainName, note] = entry;
+      return { name: linkedName ?? plainName, ...(url && { url }), ...(note && { note }) };
+    });
+    if (!people.length) throw new Error(`Empty Volunteers.md country: ${heading}`);
+    groups.push({ ...country, people });
+  }
+  return { introduction, groups };
 }
 
 function parseKeyFigures(markdown, data) {
