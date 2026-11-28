@@ -143,10 +143,10 @@ function parseVolunteers(markdown, countries) {
       throw new Error(`Invalid or duplicate Volunteers.md country: ${heading}`);
     }
     const people = lines.filter((line) => line.trim()).map((line) => {
-      const entry = line.match(/^- (?:\[([^\]]+)\]\((https:\/\/[^\s)]+)\)|([^\[\]\n]+?))(?: — (.+)| (\(Based in [^)]+\)))?$/);
+      const entry = line.match(/^- (?:\[([^\]]+)\]\((https:\/\/[^\s)]+)\)|([^\[\]\n]+?))(?: — (.+)| (\((?:Based in|From) [^)]+\)))?$/);
       if (!entry) throw new Error(`Invalid Volunteers.md entry under ${heading}: ${line}`);
-      const [, linkedName, url, plainName, description, baseNote] = entry;
-      const note = baseNote ?? description;
+      const [, linkedName, url, plainName, description, countryNote] = entry;
+      const note = countryNote ?? description;
       return { name: linkedName ?? plainName, ...(url && { url }), ...(note && { note }) };
     });
     if (!people.length) throw new Error(`Empty Volunteers.md country: ${heading}`);

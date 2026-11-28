@@ -556,7 +556,8 @@ function renderCreators() {
 
 function renderJunVolunteers() {
   const { introduction, groups } = junVolunteers;
-  const volunteerCount = groups.reduce((total, { people }) => total + people.length, 0);
+  const listings = groups.flatMap(({ people }) => people);
+  const volunteerCount = new Set(listings.map((person) => person.url ? JSON.stringify([person.name, person.url]) : person)).size;
   const sourceUrl = `${junData.repositoryUrl}/blob/main/Volunteers.md`;
   const countryLinks = groups.map(({ code, country }) => `<li><a href="#volunteers-${code.toLowerCase()}"><span aria-hidden="true">${flagEmoji(code)}</span> ${escapeHtml(country)}</a></li>`).join("");
   const roster = groups.map(({ code, country, people }) => `<section class="jun-volunteer-country" id="volunteers-${code.toLowerCase()}">

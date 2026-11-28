@@ -111,6 +111,17 @@
       ]
     },
     {
+      "code": "DE",
+      "country": "Germany",
+      "people": [
+        {
+          "name": "Badsz",
+          "url": "https://www.instagram.com/dimabadsz/",
+          "note": "(From Russia)"
+        }
+      ]
+    },
+    {
       "code": "ID",
       "country": "Indonesia",
       "people": [
@@ -163,6 +174,17 @@
       ]
     },
     {
+      "code": "ME",
+      "country": "Montenegro",
+      "people": [
+        {
+          "name": "SheVa",
+          "url": "https://www.youtube.com/watch?v=qS9-_yTgQQA",
+          "note": "(From Russia)"
+        }
+      ]
+    },
+    {
       "code": "NL",
       "country": "Netherlands",
       "people": [
@@ -173,6 +195,17 @@
         {
           "name": "Jelle",
           "url": "https://www.youtube.com/watch?v=bt8yiCr8rYA"
+        }
+      ]
+    },
+    {
+      "code": "PE",
+      "country": "Peru",
+      "people": [
+        {
+          "name": "Honterz",
+          "url": "https://www.youtube.com/watch?v=QDzlQnJdQZ0",
+          "note": "(From Venezuela)"
         }
       ]
     },
@@ -258,6 +291,11 @@
         {
           "name": "Grinzler",
           "url": "https://www.youtube.com/watch?v=w53EWqLCERI"
+        },
+        {
+          "name": "ilyhiryu",
+          "url": "https://www.youtube.com/watch?v=7xoM8-8Uawk",
+          "note": "(From Russia)"
         }
       ]
     },
@@ -267,7 +305,8 @@
       "people": [
         {
           "name": "Honterz",
-          "url": "https://www.youtube.com/watch?v=QDzlQnJdQZ0"
+          "url": "https://www.youtube.com/watch?v=QDzlQnJdQZ0",
+          "note": "(Based in Peru)"
         }
       ]
     }

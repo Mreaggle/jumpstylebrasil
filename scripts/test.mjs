@@ -123,6 +123,10 @@ const standards = fs.readFileSync("dist/JUN/standards/index.html", "utf8");
 if (!jun.includes('<a href="/JUN/standards/">Standards</a>') || !standards.includes('href="/JUN/standards/" aria-current="page"') || !standards.includes('href="/JUN/#timeline"')) errors.push("Guia Standards ausente da navegação da JUN");
 const volunteerPage = fs.readFileSync("dist/JUN/volunteers/index.html", "utf8");
 const { groups } = JSON.parse(fs.readFileSync("src/data/jun-volunteers.json", "utf8"));
+const listings = groups.flatMap(({ people }) => people);
+const volunteers = listings.filter(({ name, url }, index) => !url || listings.findIndex((person) => person.name === name && person.url === url) === index);
+if (!volunteerPage.includes(`<dt>Volunteers</dt><dd>${volunteers.length}</dd>`) ||
+    !volunteerPage.includes(`<dt>Countries</dt><dd>${groups.length}</dd>`)) errors.push("Contadores da guia Volunteers devem contar cada pessoa uma vez e incluir todos os países exibidos");
 if (![jun, standards].every((html) => html.includes('<a href="/JUN/volunteers/">Volunteers</a>')) ||
     !volunteerPage.includes('href="/JUN/volunteers/" aria-current="page"') ||
     !volunteerPage.includes('href="/JUN/#timeline"')) errors.push("Guia Volunteers ausente da navegação da JUN");
