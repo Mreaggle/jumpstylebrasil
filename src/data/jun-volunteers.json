@@ -111,17 +111,6 @@
       ]
     },
     {
-      "code": "DE",
-      "country": "Germany",
-      "people": [
-        {
-          "name": "Badsz",
-          "url": "https://www.instagram.com/dimabadsz/",
-          "note": "From Russia and based in Germany."
-        }
-      ]
-    },
-    {
       "code": "ID",
       "country": "Indonesia",
       "people": [
@@ -174,17 +163,6 @@
       ]
     },
     {
-      "code": "ME",
-      "country": "Montenegro",
-      "people": [
-        {
-          "name": "SheVa",
-          "url": "https://www.youtube.com/watch?v=qS9-_yTgQQA",
-          "note": "From Russia and based in Montenegro."
-        }
-      ]
-    },
-    {
       "code": "NL",
       "country": "Netherlands",
       "people": [
@@ -225,6 +203,27 @@
       ]
     },
     {
+      "code": "RU",
+      "country": "Russia",
+      "people": [
+        {
+          "name": "Badsz",
+          "url": "https://www.instagram.com/dimabadsz/",
+          "note": "(Based in Germany)"
+        },
+        {
+          "name": "SheVa",
+          "url": "https://www.youtube.com/watch?v=qS9-_yTgQQA",
+          "note": "(Based in Montenegro)"
+        },
+        {
+          "name": "ilyhiryu",
+          "url": "https://www.youtube.com/watch?v=7xoM8-8Uawk",
+          "note": "(Based in the United States)"
+        }
+      ]
+    },
+    {
       "code": "ES",
       "country": "Spain",
       "people": [
@@ -259,11 +258,6 @@
         {
           "name": "Grinzler",
           "url": "https://www.youtube.com/watch?v=w53EWqLCERI"
-        },
-        {
-          "name": "ilyhiryu",
-          "url": "https://www.youtube.com/watch?v=7xoM8-8Uawk",
-          "note": "Born in Russia and based in the United States."
         }
       ]
     },
