@@ -111,6 +111,17 @@
       ]
     },
     {
+      "code": "DE",
+      "country": "Germany",
+      "people": [
+        {
+          "name": "Badsz",
+          "url": "https://www.youtube.com/watch?v=xQIGg9rXsb0",
+          "note": "From Russia and based in Germany."
+        }
+      ]
+    },
+    {
       "code": "ID",
       "country": "Indonesia",
       "people": [
@@ -209,10 +220,6 @@
         {
           "name": "SheVa",
           "url": "https://www.youtube.com/watch?v=qS9-_yTgQQA"
-        },
-        {
-          "name": "Badsz",
-          "url": "https://www.youtube.com/watch?v=xQIGg9rXsb0"
         }
       ]
     },
