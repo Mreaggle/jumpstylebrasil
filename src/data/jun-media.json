@@ -648,6 +648,69 @@
         "width": 1520,
         "height": 1080
       }
+    },
+    "https://hardstylemag.com/maarten-vorwerk-jeckyll-hyde-jumps-not-dead/": {
+      "image": {
+        "url": "https://hardstylemag.com/wp-content/uploads/2017/09/Maarten-1-Zwart-1024x683.jpg",
+        "caption": "Portrait from the 2017 interview with Maarten Vorwerk.",
+        "credit": "Hardstyle Mag",
+        "width": 1024,
+        "height": 683
+      }
+    },
+    "https://theatromunicipal.org.br/eventos/danca-requiem-sp/": {
+      "image": {
+        "url": "https://theatromunicipal.org.br/wp-content/uploads/2025/08/dd0d5d16-bb52-4cd9-a5cc-ccf561559ce7-e1739460976811.jpg",
+        "caption": "Production photograph from the São Paulo programme for Réquiem SP.",
+        "credit": "Theatro Municipal de São Paulo",
+        "width": 1280,
+        "height": 341
+      }
+    },
+    "https://theatromunicipal.org.br/eventos/danca-festival-de-danca-de-joinville-noite-de-gala/": {
+      "image": {
+        "url": "https://theatromunicipal.org.br/wp-content/uploads/2025/08/WhatsApp-Image-2025-07-16-at-22.10.27.jpeg",
+        "caption": "Programme photograph for the Joinville Dance Festival gala.",
+        "credit": "Theatro Municipal de São Paulo",
+        "width": 1600,
+        "height": 1102
+      }
+    },
+    "https://theatromunicipal.org.br/eventos/bale-da-cidade-turne-colombia/": {
+      "image": {
+        "url": "https://theatromunicipal.org.br/wp-content/uploads/2025/09/265_rafael-salvador-cr7_9192-1.jpg",
+        "caption": "Production photograph accompanying the announcement of the Colombian tour.",
+        "credit": "Theatro Municipal de São Paulo",
+        "width": 1700,
+        "height": 1133
+      }
+    },
+    "https://theatromunicipal.org.br/eventos/bale-da-cidade-de-sao-paulo-turne-mexico/": {
+      "image": {
+        "url": "https://theatromunicipal.org.br/wp-content/uploads/2026/04/6e7a9838.larissa-paz-scaled.jpg",
+        "caption": "Production photograph accompanying the announcement of the Mexico tour.",
+        "credit": "Larissa Paz / Theatro Municipal de São Paulo",
+        "width": 2560,
+        "height": 1903
+      }
+    },
+    "https://trinbagoevents.com/event/myths-and-legends-hallo-rave-halloween-party/": {
+      "image": {
+        "url": "https://4f14f3f2b2e5fd1c43c0-19fdc616b209d38d8f477bc6e666e66f.ssl.cf1.rackcdn.com/events/myths-legends-hallo-rave-halloween-party-280707-IeBPGens2j.jpg",
+        "caption": "Caribbean Alternatives' flyer for Myths & Legends Hallo-Rave.",
+        "credit": "Caribbean Alternatives / Trinbago Events",
+        "width": 600,
+        "height": 600
+      }
+    },
+    "https://melleefresh.bandcamp.com/album/nasty-boys": {
+      "image": {
+        "url": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/50/79/1a/50791ab9-f0ca-e94c-2459-335ccd960ea9/cover.jpg/600x600bf-60.jpg",
+        "caption": "Cover artwork for the Nasty Boys remix single.",
+        "credit": "Melleefresh and dj genderfluid / Apple Music",
+        "width": 600,
+        "height": 600
+      }
     }
   },
   "videos": {
