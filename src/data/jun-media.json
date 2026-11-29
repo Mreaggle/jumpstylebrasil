@@ -594,6 +594,60 @@
         "width": 1280,
         "height": 670
       }
+    },
+    "https://www.derstandard.at/story/3326850/wir-sagen-nicht-nach-jedem-satz-bam-oida": {
+      "image": {
+        "url": "https://i.ds.at/muWurA/rs:fill:1200:600/plain/20080506/kroacha5-titel.jpg",
+        "caption": "Lead photograph from the report on Vienna's 2008 Krocha party.",
+        "credit": "Der Standard",
+        "width": 129,
+        "height": 86
+      }
+    },
+    "https://www.chrudimka.cz/1-esko-slovenska-jumpstyle-liga": {
+      "image": {
+        "url": "https://www.chrudimka.cz/wp-content/uploads/2010/02/alt_liga.jpg",
+        "caption": "Artwork from the 2010 Czech–Slovak Jumpstyle league announcement.",
+        "credit": "Chrudimka.cz",
+        "width": 200,
+        "height": 160
+      }
+    },
+    "https://fta.ca/en/programme/to-da-bone": {
+      "image": {
+        "url": "https://fta.ca/uploads/Editions-anterieures/2017_Edition/_750x9999_fit_center-center_99_none/01_LAHORDE-TO-DA-BONE-Tom-de-Peyret-2017-403.jpg",
+        "caption": "To Da Bone production photograph in the Festival TransAmériques archive.",
+        "credit": "Tom de Peyret / Festival TransAmériques",
+        "width": 750,
+        "height": 500
+      }
+    },
+    "https://www.teatromunicipaldoporto.pt/pt/programa/la-horde-fr-to-da-bone-estreia-nacional-coproducao/": {
+      "image": {
+        "url": "https://www.teatromunicipaldoporto.pt/imagens/eventos/evento_img5a90108c80455.png",
+        "caption": "To Da Bone production photograph in the Rivoli event programme.",
+        "credit": "Teatro Municipal do Porto",
+        "width": 740,
+        "height": 524
+      }
+    },
+    "https://dansenshus.se/program/to-da-bone/": {
+      "image": {
+        "url": "https://dansenshus.se/wp-content/uploads/2018/11/topbild-lahorde.jpg",
+        "caption": "To Da Bone production photograph in the Stockholm event programme.",
+        "credit": "Dansens Hus",
+        "width": 2520,
+        "height": 1148
+      }
+    },
+    "https://www.spiritstudio.ee/event-details-registration/jumpstyle-shuffle-with-infinity": {
+      "image": {
+        "url": "https://static.wixstatic.com/media/81b4ef_6b99ca90b5594f33943800045e18da09~mv2.png",
+        "caption": "Spirit Studio's poster for the October 12 Jumpstyle and Shuffle workshops with Infinity.",
+        "credit": "Spirit Studio",
+        "width": 1520,
+        "height": 1080
+      }
     }
   },
   "videos": {
