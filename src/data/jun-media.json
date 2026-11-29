@@ -711,6 +711,51 @@
         "width": 600,
         "height": 600
       }
+    },
+    "https://ra.co/events/2577977": {
+      "image": {
+        "url": "https://imgproxy.ra.co/_/rs:fit:700:700/aHR0cHM6Ly9pbWFnZXMucmEuY28vMTg0MzNkZWM5NjFiMDFlNjRmZmI2MzliNzUyZjVkYWEzMTE0YjBjYS5qcGc=",
+        "caption": "Flyer for DJ WÜRM's November 2026 Shanghai date at Doop.",
+        "credit": "Illsee / Resident Advisor",
+        "width": 495,
+        "height": 700
+      }
+    },
+    "https://ra.co/events/2138748": {
+      "image": {
+        "url": "https://imgproxy.ra.co/_/rs:fit:700:700/aHR0cHM6Ly9pbWFnZXMucmEuY28vMTIyMmUzZmI3ODAyOGU5YjI0MTUyZmQ1YWY5MTFkZTFlNWMxNDA0ZC5wbmc=",
+        "caption": "Muakk's flyer for the April 2025 event at Video Club in Bogotá.",
+        "credit": "Muakk / Resident Advisor",
+        "width": 560,
+        "height": 700
+      }
+    },
+    "https://ra.co/events/2239009": {
+      "image": {
+        "url": "https://imgproxy.ra.co/_/rs:fit:700:700/aHR0cHM6Ly9pbWFnZXMucmEuY28vYTVkNDFmOGExMDczODE3MGZkYzFiMjUwZDQ0NDNjMTBmYTgwNDRiNy5wbmc=",
+        "caption": "Flyer for the September 2025 JUMPCORE night in Chicago.",
+        "credit": "JUMPCORE / Resident Advisor",
+        "width": 560,
+        "height": 700
+      }
+    },
+    "https://unitedjumpfront.bandcamp.com/album/bodywork": {
+      "image": {
+        "url": "https://f4.bcbits.com/img/a4290102709_5.jpg",
+        "caption": "BODYWORK, cover artwork for SAINTCLAIR's 2026 EP.",
+        "credit": "XXHARDBIT3S / United Jump Front",
+        "width": 700,
+        "height": 700
+      }
+    },
+    "https://music.apple.com/us/album/da-real-jumpstyle-ep/185559464": {
+      "image": {
+        "url": "https://is1-ssl.mzstatic.com/image/thumb/Music/24/c2/08/mzi.mmjxefwb.jpg/600x600bf-60.jpg",
+        "caption": "Cover of Da Boy Tommy featuring The Jumpers' Da Real Jumpstyle EP.",
+        "credit": "Jumper Light / Apple Music",
+        "width": 600,
+        "height": 600
+      }
     }
   },
   "videos": {
@@ -917,6 +962,14 @@
     "https://www.youtube.com/watch?v=zcr31JuTa84": {
       "title": "Flashback Festival | Official 2019 Aftermovie",
       "channel": "Bass Events"
+    },
+    "https://www.youtube.com/watch?v=gG7IEzFx6nI": {
+      "title": "WSJL | VANITO | WINNER | FINAL | JUMPSTYLERS.RU",
+      "channel": "MsVaNiTo"
+    },
+    "https://www.youtube.com/watch?v=iTN_-GCPLrg": {
+      "title": "Da Boy Tommy ft The Jumpers - Da Real Jumpstyle (TMF Showcase)",
+      "channel": "bartlimb"
     }
   },
   "records": {
@@ -1151,6 +1204,16 @@
     ],
     "284": [
       "https://kedzierzynkozle.pl/pl/galeria/v-ogolnopolski-zlot-jumpstyle-w-kedzierzynie-kozlu"
+    ],
+    "294": [
+      "https://music.apple.com/us/album/da-real-jumpstyle-ep/185559464",
+      "https://www.youtube.com/watch?v=iTN_-GCPLrg"
+    ],
+    "310": [
+      "https://www.youtube.com/watch?v=gG7IEzFx6nI"
+    ],
+    "311": [
+      "https://www.youtube.com/watch?v=hbvcx-1Nw84"
     ]
   },
   "highlights": {

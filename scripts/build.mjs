@@ -914,10 +914,11 @@ function renderArchiveImage(id, language) {
   const image = archiveMedia.images[id];
   if (!image || !fs.existsSync(path.join(root, "src/assets/archive", image.file))) throw new Error(`Missing archive image ${id}`);
   const { alt, caption } = image[language];
-  const modifications = language === "pt-BR" ? "versão em WebP" : "WebP version";
+  const license = image.license && image.licenseUrl ? ` · <a href="${image.licenseUrl}" target="_blank" rel="noopener noreferrer">${image.license}</a>` : "";
+  const format = image.file.endsWith(".webp") ? (language === "pt-BR" ? " · versão em WebP" : " · WebP version") : "";
   return `<figure class="archive-media archive-photo">
     <img src="${sitePath(`assets/archive/${image.file}`)}" alt="${escapeHtml(alt)}" width="${image.width}" height="${image.height}" loading="lazy" decoding="async">
-    <figcaption><strong>${escapeHtml(caption)}</strong><span><a href="${image.source}" target="_blank" rel="noopener noreferrer">${escapeHtml(image.credit)}</a> · <a href="${image.licenseUrl}" target="_blank" rel="noopener noreferrer">${image.license}</a> · ${modifications}</span></figcaption>
+    <figcaption><strong>${escapeHtml(caption)}</strong><span><a href="${image.source}" target="_blank" rel="noopener noreferrer">${escapeHtml(image.credit)}</a>${license}${format}</span></figcaption>
   </figure>`;
 }
 

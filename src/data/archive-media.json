@@ -33,11 +33,29 @@
         "alt": "Dançarinos praticam passos numa quadra de basquete ao ar livre.",
         "caption": "Frame de um vídeo comunitário catalogado como Jumpstyle, Hardjump e Shuffle."
       }
+    },
+    "tuczepy-2016": {
+      "file": "tuczepy-jumpstyle-meeting-2016.png",
+      "width": 358,
+      "height": 194,
+      "source": "https://www.tuczepy.pl/asp/pliki/gazeta/xviii.pdf#page=21",
+      "credit": "Głos Gminy Tuczępy, p. 21",
+      "en": {
+        "alt": "Jumpstyle dancers perform a group routine outdoors in Tuczępy.",
+        "caption": "Group routine at the second local Jumpstyle meeting in Tuczępy on 30 July 2016."
+      },
+      "pt-BR": {
+        "alt": "Dançarinos de Jumpstyle apresentam uma coreografia ao ar livre em Tuczępy.",
+        "caption": "Coreografia em grupo no segundo encontro local de Jumpstyle em Tuczępy, em 30 de julho de 2016."
+      }
     }
   },
   "recordImages": {
     "278": [
       "koefnoen"
+    ],
+    "297": [
+      "tuczepy-2016"
     ]
   },
   "highlights": {
