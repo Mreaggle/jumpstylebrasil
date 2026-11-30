@@ -1,5 +1,32 @@
 {
   "sources": {
+    "https://music.apple.com/us/album/neon-sad-jumpstyle-ep/1867625688": {
+      "image": {
+        "url": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/0c/84/f6/0c84f673-9691-8e05-9a4c-38c8de46893a/cover.jpg/600x600bb.jpg",
+        "caption": "Cover of the NEON SAD JUMPSTYLE EP.",
+        "credit": "0to8 / Apple Music",
+        "width": 600,
+        "height": 600
+      }
+    },
+    "https://music.apple.com/us/album/midu-kawai-jumpstyle-ep/1877781470": {
+      "image": {
+        "url": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/d4/54/fc/d454fc20-628e-ea09-36c0-45a3b7c3fa35/cover.jpg/600x600bb.jpg",
+        "caption": "Cover of the MIDU KAWAI JUMPSTYLE EP.",
+        "credit": "0to8 / Apple Music",
+        "width": 600,
+        "height": 600
+      }
+    },
+    "https://music.apple.com/us/album/name-back-jumpstyle-ep/6768342405": {
+      "image": {
+        "url": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/80/d0/3d/80d03d9e-f0dc-556a-18f0-8411dec52dfd/cover.jpg/600x600bb.jpg",
+        "caption": "Cover of the NAME BACK JUMPSTYLE EP.",
+        "credit": "0to8 / Apple Music",
+        "width": 600,
+        "height": 600
+      }
+    },
     "https://www.senscritique.com/album/jumpstyle_maniacs_volume_01/15620407": {
       "image": {
         "url": "https://media.senscritique.com/media/000009761935/300/jumpstyle_maniacs_volume_01.jpg",
