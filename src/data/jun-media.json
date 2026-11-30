@@ -1,5 +1,41 @@
 {
   "sources": {
+    "https://www.senscritique.com/album/jumpstyle_maniacs_volume_01/15620407": {
+      "image": {
+        "url": "https://media.senscritique.com/media/000009761935/300/jumpstyle_maniacs_volume_01.jpg",
+        "caption": "Cover of the Jumpstyle Maniacs compilation discussed on BHTuning in March 2009.",
+        "credit": "More Music / SensCritique",
+        "width": 300,
+        "height": 300
+      }
+    },
+    "https://tpac.org.taipei/en/posts/498": {
+      "image": {
+        "url": "https://backstage.tpac-taipei.org/uploads/%E5%B9%B3%E5%8F%B0%E8%A8%88%E7%95%AB/%E5%9C%8B%E9%9A%9B%E7%B5%90%E7%9B%9F/camping%20asia/2025/%E5%B4%A9%E4%B8%96%E5%85%89%E6%99%AF/%C2%A9%20Jordan%20Core_0.png",
+        "caption": "Portrait of (LA)HORDE from the article documenting its research trip to Georgia.",
+        "credit": "Jordan Core / Taipei Performing Arts Center",
+        "width": 1200,
+        "height": 800
+      }
+    },
+    "https://athina984.gr/2026/09/18/stegi-stin-quot-efiveia-quot-oidipodas-techniti-noimosyni-iliada-sto-gipedo-kai-oles-oi-ekplixeis-tis-sezon-2026-2027/": {
+      "image": {
+        "url": "https://athina984.gr/wp-content/uploads/2026/09/Onassis-Stegi-facade%C2%A9Andreas-Simopoulos-scaled-e1789729162448.webp",
+        "caption": "The Onassis Stegi venue in Athens, pictured in the 2026 season announcement.",
+        "credit": "Andreas Simopoulos / Athens 9.84",
+        "width": 960,
+        "height": 540
+      }
+    },
+    "https://radiorecord.md/posturi-radio/00s-record/": {
+      "image": {
+        "url": "https://radiorecord.md/wp-content/uploads/2026/05/logo300-300.jpg",
+        "caption": "Radio RECORD Moldova’s logo on the 00’s channel page.",
+        "credit": "Radio RECORD Moldova",
+        "width": 300,
+        "height": 300
+      }
+    },
     "https://music.apple.com/us/album/jump-never-dies-ep/1847038088": {
       "image": {
         "url": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/8d/55/fb/8d55fb6c-b71e-6fa6-179a-f06403fa926e/5584510156150_cover.jpg/600x600bb.jpg",
