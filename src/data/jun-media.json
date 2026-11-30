@@ -1,5 +1,23 @@
 {
   "sources": {
+    "https://fabrica-club.ro/eveniment/enkore-gabber-halloween/": {
+      "image": {
+        "url": "https://fabrica-club.ro/wp-content/uploads/2023/10/EnKore-Gabber-Halloween.jpg",
+        "caption": "Fabrica flyer for EnKore: Gabber Halloween, 27 October 2023.",
+        "credit": "Fabrica / EnKore",
+        "width": 994,
+        "height": 520
+      }
+    },
+    "https://fabrica-club.ro/eveniment/kronozone-back-2-da-oldskool-enkore/": {
+      "image": {
+        "url": "https://fabrica-club.ro/wp-content/uploads/2025/04/Kronozone-Back-2-Da-Oldskool-EnKore.jpg",
+        "caption": "Fabrica flyer for Kronozone: Back 2 Da Oldskool, 4 April 2025.",
+        "credit": "Fabrica / EnKore",
+        "width": 1920,
+        "height": 1005
+      }
+    },
     "https://archive2013-2020.ctm-festival.de/archive/all-artists/a-e/darkraver/": {
       "image": {
         "url": "https://archive2013-2020.ctm-festival.de/fileadmin/user_upload/images/Artists/D/Darkraver-540x00.jpg",
