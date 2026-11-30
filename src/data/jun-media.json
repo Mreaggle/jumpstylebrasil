@@ -1,5 +1,14 @@
 {
   "sources": {
+    "https://plixsend.com/radios/andorre-andorre": {
+      "image": {
+        "url": "https://plixsend.com/uploads/radios/1789334278274-playlist-andorre-square.webp?v=1.0.1",
+        "caption": "Artwork for PlixSend’s dedicated Andorra radio stream.",
+        "credit": "PlixSend",
+        "width": 640,
+        "height": 640
+      }
+    },
     "https://music.apple.com/us/album/neon-sad-jumpstyle-ep/1867625688": {
       "image": {
         "url": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/0c/84/f6/0c84f673-9691-8e05-9a4c-38c8de46893a/cover.jpg/600x600bb.jpg",
