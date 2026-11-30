@@ -200,7 +200,9 @@ setView(view);
 revealTarget(location.hash, { scroll: true });
 
 const countrySearch = document.querySelector("[data-jun-nation-search]");
+const countryFilter = document.querySelector("[data-jun-nation-filter]");
 const countryStatus = document.querySelector("[data-jun-nation-count]");
+const countryGrid = document.querySelector("[data-jun-documented-countries]");
 const queue = document.querySelector("[data-jun-research-queue]");
 const queueCount = document.querySelector("[data-jun-queue-count]");
 const countryEmpty = document.querySelector("[data-jun-nation-empty]");
@@ -209,29 +211,36 @@ const countryIndex = [...document.querySelectorAll("[data-jun-nation-searchable]
 }));
 let queueWasOpen;
 
-countrySearch.addEventListener("input", () => {
+function updateCountries() {
   const compiled = compileQuery(countrySearch.value);
-  const isSearching = compiled.parts.length > 0;
+  const selectedStatus = countryFilter.value;
+  const filtered = compiled.parts.length > 0 || selectedStatus !== "all";
   let documented = 0;
   let pending = 0;
   for (const { element, index } of countryIndex) {
-    element.hidden = !searchScore(index, compiled);
+    const documentation = element.dataset.junNationStatus;
+    element.hidden = (selectedStatus !== "all" && documentation !== selectedStatus) || !searchScore(index, compiled);
     if (element.hidden) continue;
-    if (element.dataset.junNationStatus === "documented") documented += 1;
+    if (documentation === "documented") documented += 1;
     else pending += 1;
   }
-  if (isSearching) {
+  if (filtered) {
     queueWasOpen ??= queue.open;
     queue.open = pending > 0;
   } else if (queueWasOpen !== undefined) {
     queue.open = queueWasOpen;
     queueWasOpen = undefined;
   }
+  countryGrid.hidden = !documented;
   queue.hidden = !pending;
   queueCount.textContent = countLabel(pending, "country or territory", "countries and territories");
   countryStatus.textContent = `${documented} documented · ${pending} in the research queue`;
   countryEmpty.hidden = Boolean(documented + pending);
-});
+}
+
+countrySearch.addEventListener("input", updateCountries);
+countryFilter.addEventListener("change", updateCountries);
+updateCountries();
 
 const figureSearch = document.querySelector("[data-jun-figure-search]");
 const figureStatus = document.querySelector("[data-jun-figure-count]");

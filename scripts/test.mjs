@@ -87,6 +87,15 @@ const documented = Object.values(junResearch.countryStatus).filter((status) => s
 if ((jun.match(/class="jun-country"/g) || []).length !== documented || !jun.includes('<details class="jun-research-queue" data-jun-research-queue>')) errors.push("Fila de pesquisa de países deve iniciar recolhida");
 if (!jun.includes("data-jun-translate-toggle") || !jun.includes("data-jun-translate-language")) errors.push("Tradutor automatico JUN ausente");
 if (!jun.includes("data-jun-nation-search") || !jun.includes("data-jun-figure-search")) errors.push("Busca de países e figuras JUN ausente");
+if (!/<select[^>]+data-jun-nation-filter>[\s\S]*?value="all"[\s\S]*?value="documented"[\s\S]*?value="pending"[\s\S]*?<\/select>/.test(jun)) {
+  errors.push("Filtro de documentação ausente em Countries");
+}
+const countryRecordCounts = new Map();
+for (const { id } of fullTimelineEvents) {
+  for (const code of junResearch.recordCountries[id]) countryRecordCounts.set(code, (countryRecordCounts.get(code) ?? 0) + 1);
+}
+const renderedCountryCounts = new Map([...jun.matchAll(/data-jun-nation="([A-Z]{2})"[^>]*>[\s\S]*?data-jun-country-record-count="(\d+)"/g)]
+  .map(([, code, count]) => [code, Number(count)]));
 if ((jun.match(/class="jun-figure"/g) || []).length !== junData.figures.length) errors.push("Figuras historicas JUN incompletas no HTML");
 if (!jun.includes("Mr. Covin") || !jun.includes("🇫🇷 France")) errors.push("Mr. Covin e a bandeira francesa devem aparecer em Key Figures Worldwide");
 if (jun.includes("Community-indexed figure whose work contributed")) errors.push("Frontend JUN ainda contem comentarios genericos em Key Figures");
@@ -95,6 +104,7 @@ if ((jun.match(/class="jun-event-impact"/g) || []).length !== junData.timeline.l
 for (const country of junData.countries) {
   const flag = flagEmoji(country.code);
   if (flag && !htmlToText(jun).includes(`${flag} ${country.name}`)) errors.push(`Bandeira ausente para ${country.name}`);
+  if (renderedCountryCounts.get(country.code) !== (countryRecordCounts.get(country.code) ?? 0)) errors.push(`Contagem de registros incorreta para ${country.name}`);
 }
 for (const filter of ["search", "country", "era", "source-filter", "media-filter"]) {
   if (!jun.includes(`data-jun-${filter}`)) errors.push(`Filtro da timeline JUN ausente: ${filter}`);

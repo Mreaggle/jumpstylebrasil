@@ -678,6 +678,16 @@ function junEraForYear(year) {
 
 function renderJun() {
   const countryOptions = junData.countries.map(({ code, name }) => `<option value="${code}">${flagEmoji(code)} ${escapeHtml(name)}</option>`).join("");
+  const recordCounts = new Map();
+  for (const { id, year } of globalTimeline.events) {
+    const contextual = junEraForYear(Number(year)) === "context";
+    for (const code of junResearch.recordCountries[id]) {
+      const count = recordCounts.get(code) ?? { total: 0, context: 0 };
+      count.total += 1;
+      if (contextual) count.context += 1;
+      recordCounts.set(code, count);
+    }
+  }
   const documented = junData.countries.filter(({ code }) => junResearch.countryStatus[code] === "research-in-progress");
   const pending = junData.countries.filter(({ code }) => junResearch.countryStatus[code] !== "research-in-progress");
   const reviewed = new Intl.DateTimeFormat("en", { month: "long", year: "numeric", timeZone: "UTC" }).format(new Date(junResearch.reviewedThrough));
@@ -718,14 +728,18 @@ function renderJun() {
 </section>
 <section class="jun-section jun-nations-section" id="nations">
   <div class="section-inner">
-    <header class="jun-section-heading"><div><p class="jun-section-code">Countries and territories</p><h2>Explore the national archives</h2></div><p>Follow the scene through local videos, meetings and leagues. The research queue includes places where the archive is still gathering evidence.</p></header>
-    <div class="jun-index-search"><label for="jun-nation-query">Find a country or territory</label><input id="jun-nation-query" type="search" data-jun-nation-search placeholder="Name or country code" autocomplete="off"><p role="status" data-jun-nation-count>${documented.length} documented · ${pending.length} in the research queue</p></div>
-    <div class="jun-country-grid">${documented.map(renderJunCountry).join("")}</div>
+    <header class="jun-section-heading"><div><p class="jun-section-code">Countries and territories</p><h2>Explore the national archives</h2></div><p>Counts show entries in the complete timeline. The research queue lists places still awaiting Jumpstyle evidence.</p></header>
+    <div class="jun-index-search jun-country-tools">
+      <div><label for="jun-nation-query">Find a country or territory</label><input id="jun-nation-query" type="search" data-jun-nation-search placeholder="Name or country code" autocomplete="off"></div>
+      <div><label for="jun-nation-filter">Documentation status</label><select id="jun-nation-filter" data-jun-nation-filter><option value="all">All</option><option value="documented">Documented</option><option value="pending">Undocumented</option></select></div>
+      <p role="status" data-jun-nation-count>${documented.length} documented · ${pending.length} in the research queue</p>
+    </div>
+    <div class="jun-country-grid" data-jun-documented-countries>${documented.map((country) => renderJunCountry(country, recordCounts.get(country.code))).join("")}</div>
     <details class="jun-research-queue" data-jun-research-queue>
       <summary><span>Research queue</span><small data-jun-queue-count>${pending.length} countries and territories</small></summary>
-      <ul>${pending.map((country) => `<li data-jun-nation="${country.code}" data-jun-nation-status="pending" data-jun-nation-searchable="${escapeHtml(countrySearchNames(country.code, country.name))}"><a href="${escapeHtml(country.archive)}" target="_blank" rel="noopener noreferrer">${flagEmoji(country.code)} ${escapeHtml(country.name)} <small>${country.code}</small></a></li>`).join("")}</ul>
+      <ul>${pending.map((country) => `<li data-jun-nation="${country.code}" data-jun-nation-status="pending" data-jun-nation-searchable="${escapeHtml(countrySearchNames(country.code, country.name))}"><a href="${escapeHtml(country.archive)}" target="_blank" rel="noopener noreferrer"><span>${flagEmoji(country.code)} ${escapeHtml(country.name)}</span><small>${country.code} · ${renderJunCountryRecordCount(recordCounts.get(country.code))}</small></a></li>`).join("")}</ul>
     </details>
-    <p class="jun-empty" data-jun-nation-empty hidden>No countries or territories match this search.</p>
+    <p class="jun-empty" data-jun-nation-empty hidden>No countries or territories match these filters.</p>
   </div>
 </section>
 <section class="jun-section jun-figures-section" id="figures">
@@ -974,10 +988,15 @@ function renderArchiveImage(id, language) {
   </figure>`;
 }
 
-function renderJunCountry(country) {
+function renderJunCountryRecordCount({ total = 0, context = 0 } = {}) {
+  const noun = total && total === context ? "context record" : "record";
+  return `<span class="jun-country-record-count" data-jun-country-record-count="${total}">${total} ${noun}${total === 1 ? "" : "s"}</span>`;
+}
+
+function renderJunCountry(country, count) {
   const flag = flagEmoji(country.code);
   return `<article class="jun-country" data-jun-nation="${country.code}" data-jun-nation-status="documented" data-jun-nation-searchable="${escapeHtml(countrySearchNames(country.code, country.name))}">
-    <h3><span aria-hidden="true">${flag}</span> ${escapeHtml(country.name)}</h3>
+    <header><h3><span aria-hidden="true">${flag}</span> ${escapeHtml(country.name)}</h3>${renderJunCountryRecordCount(count)}</header>
     <p>${escapeHtml(country.focus)}</p>
     ${country.figures !== "Research pending." ? `<dl><dt>${escapeHtml(country.figuresLabel || "Key figures")}</dt><dd>${escapeHtml(country.figures)}</dd></dl>` : ""}
     <a class="jun-text-link" href="${escapeHtml(country.archive)}" target="_blank" rel="noopener noreferrer">Open ${escapeHtml(country.name)} archive <span aria-hidden="true">↗</span></a>
