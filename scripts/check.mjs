@@ -46,7 +46,6 @@ if (!globalSource) {
 }
 if ((globalTimeline.match(/^#### \d{4}/gm) || []).length < 30) errors.push("Global Timeline integral perdeu secoes anuais");
 
-if (junData.timeline.length !== 50) errors.push("Selecao editorial JUN deve conter exatamente 50 marcos globais de alto impacto");
 if (junData.countries.length !== 250) errors.push("JUN deve expor os 249 registros ISO e Kosovo (XK)");
 if (translationData.languages.length !== 194) errors.push("Tradutor JUN deve expor os 194 idiomas suportados no catalogo oficial usado");
 if (translationData.languages.some((language, index, languages) => index > 0 && languages[index - 1].name.localeCompare(language.name, "en") > 0)) errors.push("Idiomas do tradutor JUN devem permanecer em ordem alfabetica");

@@ -811,6 +811,16 @@
         "height": 720
       }
     },
+    "https://www.dailymotion.com/video/x481o2": {
+      "title": "Jumpstyle @ Midem 2008 Patrick Jumpen",
+      "channel": "Patrick Jumpen / Dailymotion",
+      "embed": "https://geo.dailymotion.com/player.html?video=x481o2",
+      "poster": {
+        "url": "https://s1.dmcdn.net/v/R3vo1eozDfzwkd2C/x480",
+        "width": 640,
+        "height": 480
+      }
+    },
     "https://www.dailymotion.com/video/x5utfv": {
       "title": "JUMPSTYLE CONTEST MEETING JUMPING IS NOT A CRIME EUROPEAN MA",
       "channel": "JINAC Official / Dailymotion",
@@ -1250,6 +1260,8 @@
     "1999-halloween-becomes-a-belgian-hit": "033",
     "2007-berlin-meetings-make-the-multijump-monumental": "071",
     "2007-jumpstyle-reaches-the-top-of-dutch-pop-culture": "088",
+    "2007-patrick-jumpen-brings-holiday-into-the-dutch-top-5": "078",
+    "2007-patrick-jumpen-brings-the-steps-to-dvd": "082",
     "2008-a-jumpstyle-album-reaches-number-one-in-the-united-kingdom": "099",
     "2009-a-footwear-campaign-backs-a-national-meeting": "129",
     "2009-jumpstylepolska-connects-meetings-and-leagues": "073",
