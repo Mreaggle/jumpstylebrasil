@@ -58,7 +58,7 @@
     "CI": "research-needed",
     "HR": "research-needed",
     "CU": "research-needed",
-    "CW": "research-needed",
+    "CW": "research-in-progress",
     "CY": "research-needed",
     "CZ": "research-in-progress",
     "DK": "research-needed",
@@ -78,7 +78,7 @@
     "FJ": "research-needed",
     "FI": "research-needed",
     "FR": "research-in-progress",
-    "GF": "research-needed",
+    "GF": "research-in-progress",
     "PF": "research-needed",
     "TF": "research-needed",
     "GA": "research-needed",
@@ -1177,6 +1177,16 @@
     "391": [
       "PL"
     ],
+    "392": [
+      "CW"
+    ],
+    "393": [
+      "CW"
+    ],
+    "394": [
+      "GF",
+      "FR"
+    ],
     "001": [
       "JM"
     ],
@@ -2050,6 +2060,10 @@
     "q6ucPABectQ": {
       "title": "2nd Serbian Jumpstyle Meeting | Belgrade, Kalemegdan fortress 10th July 2012 [HD 720p]",
       "channel": "JumpstyleSerbiaDance"
+    },
+    "qcdIjWTSdiw": {
+      "title": "Teaser - DUB - 2023",
+      "channel": "Compagnie Amala Dianor"
     },
     "qqDLTk6Hu9k": {
       "title": "Big Orgus",

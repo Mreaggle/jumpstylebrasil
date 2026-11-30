@@ -1,5 +1,14 @@
 {
   "sources": {
+    "https://archive2013-2020.ctm-festival.de/archive/all-artists/a-e/darkraver/": {
+      "image": {
+        "url": "https://archive2013-2020.ctm-festival.de/fileadmin/user_upload/images/Artists/D/Darkraver-540x00.jpg",
+        "caption": "Darkraver portrait from CTM's artist archive.",
+        "credit": "CTM Festival",
+        "width": 540,
+        "height": 300
+      }
+    },
     "https://3voor12.vpro.nl/artikelen/jump-adepten-snappen-niks-van-jumpstyle-verbod": {
       "image": {
         "url": "https://images.vpro.nl/5uz1gpp0kg9e/ex_0,ey_41,eh_251,ew_446,w_640/source.webp",
