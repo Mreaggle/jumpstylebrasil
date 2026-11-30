@@ -52,4 +52,4 @@ O workflow `.github/workflows/deploy-pages.yml` valida e publica `dist/` via Git
 
 **Regra de sincronia JUN:** o numero de registros exibido no front nunca deve ser alterado manualmente. Ele e calculado no build a partir da copia integral do arquivo canonico. Toda atualizacao da Global Timeline deve primeiro entrar no repositorio JUN e depois acionar/reexecutar este deploy; `npm run check:jun-sync` deve falhar se a copia local ou o manifesto estiverem defasados.
 
-O build tambem gera `dist/JUN/index.html`, `dist/JUN/llms.txt` e o indice geral `dist/llms.txt`. Assim, `https://jumpstyle.com.br/JUN/` continua no mesmo Pages e dominio, mas usa shell, navegacao, idioma, metadados e identidade visual proprios.
+O build publica o acervo em `/JUN/` e o artigo em inglês em `/JUN/history/`. O artigo e sua edição Markdown usam `src/data/jun-history.json`, com as mesmas notas editoriais e fontes. O sitemap lista as páginas HTML canônicas. Os índices `/llms.txt` e `/JUN/llms.txt` apontam para o artigo, a cronologia integral e a política editorial. A chave pública IndexNow é servida como arquivo de texto na raiz.

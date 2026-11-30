@@ -1,6 +1,7 @@
 {
-  "tagline": "THE WORLD'S LARGEST JUMPSTYLE MUSEUM",
-  "lead": "A living, open archive of the dance, music, people and communities that carried Jumpstyle from Belgian clubs to a worldwide digital culture.",
+  "archiveTitle": "Jumpstyle Archive & Timeline",
+  "tagline": "THE GLOBAL JUMPSTYLE ARCHIVE",
+  "lead": "An open archive and online museum of Jumpstyle history, from Belgian club records to dance videos, meetings and leagues around the world.",
   "repositoryUrl": "https://github.com/Mreaggle/JumpstyleUnitedNations",
   "timelineUrl": "https://github.com/Mreaggle/JumpstyleUnitedNations/blob/main/JumpstyleTimeline/Global/global-timeline.md",
   "figuresUrl": "https://github.com/Mreaggle/JumpstyleUnitedNations/blob/main/JUNToolkit/KeyFiguresWorldwide/Dance/README.md",

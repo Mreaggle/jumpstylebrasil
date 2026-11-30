@@ -1,0 +1,56 @@
+{
+  "updated": "2026-11-30",
+  "intro": "Jumpstyle is both a genre of electronic dance music and a style of dance. Jump emerged in Belgium's club and record scene in the late 1990s. The dance uses hops, kicks and changes of support timed to the beat. By the mid-2000s, videos made the steps easier to learn and share beyond the clubs.",
+  "sections": [
+    {
+      "id": "belgian-origins",
+      "title": "Belgian origins and the sound of Jump",
+      "text": "Jumper Records dates its first release, Da Rick's *Attention*, to 1997. Its catalogue and the Belgian singles chart document the spread of Jump as a named music genre. Da Boy Tommy's *Halloween* reached number one on the Flemish chart in 1999. Community histories connect early forms of the dance to the Cherry Moon club in Lokeren and to a skiing-like step called *skiën*.",
+      "note": "The label catalogue dates the releases. The community account places early steps in a club scene, where the exact date and authorship of the first steps remain open.",
+      "sources": [
+        { "label": "Jumper Records catalogue and label history", "url": "https://www.jumperrecords.com/history", "record": "027" },
+        { "label": "Ultratop singles chart, 13 November 1999", "url": "https://www.ultratop.be/nl/ultratop50/1999/19991113", "record": "033" },
+        { "label": "Cherry Moon and the skiën account", "record": "025" }
+      ]
+    },
+    {
+      "id": "tutorials-and-meetings",
+      "title": "Dutch tutorials, chart hits and dance meetings",
+      "text": "In 2007, Dutch broadcaster EenVandaag reported on the spread of the dance. Patrick Pereira and Dion Teurlings taught the steps in videos as Patrick Jumpen released music and performed live. Patrick Jumpen's *Holiday* reached number five in the Dutch Top 40. Dancers also filmed themselves meeting in public places. A Berlin recording gives 8 December 2007 as the gathering date.",
+      "note": "The Berlin video was uploaded on 9 December. The surviving English tutorial linked below was republished in 2013.",
+      "video": "QNNUDS_hgUk",
+      "sources": [
+        { "label": "EenVandaag report, 14 March 2007", "url": "https://eenvandaag.avrotros.nl/artikelen/jump-31815" },
+        { "label": "English tutorial by Patrick and Dion", "url": "https://www.youtube.com/watch?v=QNNUDS_hgUk" },
+        { "label": "Dutch Top 40 chart history for Holiday", "url": "https://www.top40.nl/patrick-jumpen/patrick-jumpen-holiday-7706", "record": "078" },
+        { "label": "Original Berlin meeting upload", "url": "https://www.youtube.com/watch?v=U7S8venJ6B0", "record": "279" }
+      ]
+    },
+    {
+      "id": "leagues-and-local-scenes",
+      "title": "Online leagues and local scenes",
+      "text": "Forums and video exchanges helped dancers organize meetings and competitions across cities and countries. JumpStylers.ru lists four divisions in its first all-Russian league, held from October 2008 to March 2009. An April 2009 snapshot of JumpstylePolska.pl preserves forum sections for meetings and a Polish league. In Brazil, *Folha de Londrina* described how High Jumpers combined separately filmed performances in a group video. In Guadalajara, *El Informador* documented Jump Lords practising together in 2010 and learning steps on YouTube.",
+      "note": "League names, divisions and standings follow the organizers' records. A dated forum capture establishes what was visible when the archive captured it.",
+      "sources": [
+        { "label": "JumpStylers.ru league results", "url": "https://jumpstylers.ru/jumpstyle-league-winners.html", "record": "299" },
+        { "label": "JumpstylePolska.pl forum, April 2009 capture", "url": "https://web.archive.org/web/20090416222333/http://www.jumpstylepolska.pl/", "record": "123" },
+        { "label": "Folha de Londrina on High Jumpers, 2009", "url": "https://www.folhadelondrina.com.br/cadernos-especiais/balancou-gravou-postou-680084.html", "record": "281" },
+        { "label": "El Informador on Jump Lords, 2011", "url": "https://www.informador.mx/Jalisco/Jumpstyle-un-salto-de-internet-a-las-calles-de-la-ciudad-20110226-0198.html", "record": "282" }
+      ]
+    },
+    {
+      "id": "stage-and-competition",
+      "title": "Jumpstyle on stage and in current competition",
+      "text": "The Ballet National de Marseille traces (LA)HORDE's *To Da Bone* from a ten-minute work shown in Paris in 2016 to a full-length production developed for the 2017–18 season. Its credits name Jumpstyle dancers from several countries. Online competition continued alongside stage work. The official TOPJUMPERZ League 2026 bracket lists Marshall of Mexico as champion after a 6–3 final against Klucha of Poland.",
+      "sources": [
+        { "label": "Ballet National de Marseille production history and credits", "url": "https://www.ballet-de-marseille.com/en/activites/to-da-bone", "record": "285" },
+        { "label": "TOPJUMPERZ League 2026 official bracket", "url": "https://topjumperz.com/league/?id=lg-d1", "record": "292" }
+      ]
+    }
+  ],
+  "editorialNotes": [
+    "JUN uses the event date when a source gives one. When only a publication or upload date is known, the record labels it. Archive captures date the preserved page.",
+    "Country and territory entries in the research queue await attributable evidence. The public timeline reflects the sources recovered so far, and records can be added as the community shares evidence.",
+    "Competition records reproduce the results published by organizers. Each entry is a historical record of a result under that league's rules."
+  ]
+}

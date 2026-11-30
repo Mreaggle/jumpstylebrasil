@@ -16,7 +16,7 @@ const junSourceManifest = readJson("manifests/jun-source-manifest.json");
 const errors = [];
 const routes = new Set(siteData.pages.map((page) => page.route));
 
-for (const route of ["/", "/all-star/", "/historia/", "/como-dancar/", "/roadmap/", "/manifesto/", "/musicas/", "/criadores/", "/fireborn-squad/", "/JUN/", "/JUN/standards/", "/JUN/volunteers/", "/faq/"]) {
+for (const route of ["/", "/all-star/", "/historia/", "/como-dancar/", "/roadmap/", "/manifesto/", "/musicas/", "/criadores/", "/fireborn-squad/", "/JUN/", "/JUN/history/", "/JUN/standards/", "/JUN/volunteers/", "/faq/"]) {
   if (!routes.has(route)) errors.push(`Rota obrigatoria ausente: ${route}`);
 }
 

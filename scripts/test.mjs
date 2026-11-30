@@ -76,7 +76,7 @@ const jun = fs.readFileSync("dist/JUN/index.html", "utf8");
 if (!jun.includes('<html lang="en">') || !jun.includes('class="jun-page"')) errors.push("Tema exclusivo em ingles da JUN ausente");
 if (jun.includes("assets/jsb.css") || !jun.includes("assets/jun.css?v=") || !jun.includes('<meta name="theme-color" content="#08101f">')) errors.push("Tema isolado e versionado da JUN ausente");
 if (jun.includes("jun-world-lines") || jun.includes("jun-signal") || jun.includes("jun-figure-order")) errors.push("Elementos decorativos removidos reapareceram na JUN");
-if (!jun.includes("THE WORLD&#39;S LARGEST JUMPSTYLE MUSEUM")) errors.push("Posicionamento principal da JUN ausente");
+if (!jun.includes("THE GLOBAL JUMPSTYLE ARCHIVE")) errors.push("Posicionamento principal da JUN ausente");
 if (!jun.includes('assets/jun-logo.png') || !fs.existsSync("dist/assets/jun-logo.png")) errors.push("Logo JUN nao copiada para o build");
 if (!fs.existsSync("dist/assets/fonts/PixelOperator.woff") || !fs.existsSync("dist/assets/fonts/PixelOperator-Bold.woff")) errors.push("Pixel Operator nao copiada para o build");
 if ((jun.match(/data-jun-record="curated"/g) || []).length !== junData.timeline.length) errors.push("Timeline JUN incompleta no HTML");
@@ -119,6 +119,26 @@ for (const event of fullTimelineEvents) {
 if (!jun.includes('assets/archive/koefnoen-2007.webp') || !jun.includes('creativecommons.org/licenses/by/2.0/')) errors.push("Fotografia de arquivo da JUN sem crédito ou licença");
 if (!jun.includes('"@type":"CollectionPage"') || !jun.includes('"@type":"ItemList"')) errors.push("Dados estruturados da JUN ausentes");
 if (!jun.includes('<link rel="canonical" href="https://jumpstyle.com.br/JUN/">')) errors.push("Canonical da JUN incorreto");
+const junHistory = fs.readFileSync("dist/JUN/history/index.html", "utf8");
+const junHistoryText = fs.readFileSync("dist/JUN/history.md", "utf8");
+const junHistoryUrl = new URL("JUN/history/", siteData.site.url).href;
+const sitemap = fs.readFileSync("dist/sitemap.xml", "utf8");
+for (const [html, url] of [[jun, new URL("JUN/", siteData.site.url).href], [junHistory, junHistoryUrl]]) {
+  if (!html.includes(`<link rel="canonical" href="${url}">`) || !sitemap.includes(`<loc>${url}</loc>`)) errors.push(`Página de descoberta da JUN ausente: ${url}`);
+}
+if (!jun.includes("<title>Jumpstyle Archive &amp; Timeline | Jumpstyle United Nations</title>") ||
+    !junHistory.includes('id="editorial-notes"') || !junHistoryText.includes("## Editorial notes") ||
+    !junHistory.includes('rel="alternate" type="text/markdown"') || !jun.includes('href="/JUN/history/"')) {
+  errors.push("História e acervo da JUN devem ter títulos, links e notas editoriais próprios");
+}
+const archiveJsonLd = JSON.parse(jun.match(/<script type="application\/ld\+json">([^<]*)<\/script>/)[1]);
+const archiveItems = archiveJsonLd["@graph"].find((item) => item["@type"] === "ItemList").itemListElement;
+if (archiveItems.length !== renderedJunRecords.size || archiveItems.some(({ item }) => !renderedJunRecords.has(new URL(item.url).hash.replace("#jun-record-", "")))) {
+  errors.push("Registros nos dados estruturados da JUN devem apontar para URLs públicas válidas");
+}
+for (const [, id] of junHistory.matchAll(/href="\/JUN\/#jun-record-(\d+)"/g)) {
+  if (!renderedJunRecords.has(id) || !junHistoryText.includes(`/JUN/#jun-record-${id}`)) errors.push(`Referência faltante na história da JUN: ${id}`);
+}
 const standards = fs.readFileSync("dist/JUN/standards/index.html", "utf8");
 if (!jun.includes('<a href="/JUN/standards/">Standards</a>') || !standards.includes('href="/JUN/standards/" aria-current="page"') || !standards.includes('href="/JUN/#timeline"')) errors.push("Guia Standards ausente da navegação da JUN");
 const volunteerPage = fs.readFileSync("dist/JUN/volunteers/index.html", "utf8");
@@ -170,7 +190,7 @@ for (const { url } of markdownLinks(globalTimeline)) {
 }
 if (jun.includes("JUN-whatsapp-chat") || fs.existsSync("dist/JUN-whatsapp-chat.txt") || fs.existsSync("dist/JUN/JUN-whatsapp-chat.txt")) errors.push("Export privado da JUN exposto no build");
 if (!home.includes('href="/JUN/"')) errors.push("Home sem acesso local para a JUN");
-if (siteData.externalLinks.jun.url !== "https://jumpstyle.com.br/JUN/" || !home.includes('href="https://jumpstyle.com.br/JUN/"')) errors.push("Botao Museu global JUN nao aponta para a rota oficial");
+if (siteData.externalLinks.jun.url !== "https://jumpstyle.com.br/JUN/" || !home.includes('href="https://jumpstyle.com.br/JUN/"')) errors.push("Link para o acervo da JUN não aponta para a rota oficial");
 if (!home.includes('href="/STL/"')) errors.push("Home sem acesso local para a STL");
 if (!home.includes('href="/JUN/#timeline"') || !home.includes('href="/JUN/#figures"') || home.indexOf('id="comunidade"') > home.indexOf('class="home-routes"') || !home.includes('class="home-start"')) errors.push("Acessos de comunidade, dança ou museu ausentes na home");
 

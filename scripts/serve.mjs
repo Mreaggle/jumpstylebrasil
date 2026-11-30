@@ -49,6 +49,7 @@ function sendFile(file, response, status) {
     ".webp": "image/webp",
     ".svg": "image/svg+xml",
     ".txt": "text/plain; charset=utf-8",
+    ".md": "text/markdown; charset=utf-8",
     ".xml": "application/xml; charset=utf-8"
   }[ext] || "application/octet-stream";
   response.writeHead(status, { "content-type": type });
