@@ -1,7 +1,7 @@
 {
   "title": "História do Jumpstyle",
   "description": "História do Jumpstyle como dança e gênero musical, dos clubes belgas à circulação pela internet, às ligas e à cena brasileira.",
-  "updated": "2026-11-26",
+  "updated": "2026-11-30",
   "summary": [
     {
       "text": "Jumpstyle é o nome de uma dança e de uma vertente da música eletrônica associada às pistas belgas do fim dos anos 1990. A dança combina saltos, chutes e trocas de apoio em relação à batida. Nos Países Baixos, *jump* também designa a música, e *jumpen*, o ato de dançar.",
@@ -35,8 +35,12 @@
           "refs": ["jumper", "attention", "bill", "halloween"]
         },
         {
-          "text": "O acervo comunitário relaciona formas iniciais de dançar Jump à boate Cherry Moon, em Lokeren, e à expressão *skiën*, associada a movimentos que lembram o esqui. Os depoimentos ajudam a localizar a tradição no circuito de clubes. A data precisa e a autoria dos primeiros passos continuam em aberto. No início dos anos 2000, sucessos de pista como *Big Orgus*, de DJ Furax, documentam a continuidade desse circuito.",
-          "refs": ["jun", "campenhout", "furax"]
+          "text": "Entrevistado por Nadia Van Campenhout em 2008, Da Rick contou que um colaborador do primeiro disco sugeriu o nome do selo ao parar atrás de uma Citroën Jumper num semáforo. O nome também combinava com o som saltitante que estavam produzindo.",
+          "refs": ["campenhout-label"]
+        },
+        {
+          "text": "O acervo comunitário relaciona formas iniciais de dançar Jump à boate Cherry Moon, em Lokeren. Da Rick recorda que, em festas de meados dos anos 1990, dançarinos misturavam o *skiën* das pistas belgas, com movimentos que lembram o esqui, e o *hakken* do hardcore neerlandês. A data precisa e a autoria dos primeiros passos continuam em aberto. No início dos anos 2000, sucessos de pista como *Big Orgus*, de DJ Furax, documentam a continuidade desse circuito.",
+          "refs": ["jun", "campenhout-steps", "furax"]
         }
       ]
     },
@@ -54,6 +58,13 @@
         {
           "text": "A circulação foi desigual. Clubes franco-belgas programavam Jump e outras vertentes de hard dance, enquanto grupos filmavam em quartos, praças e estações. O vídeo de um encontro em Berlim, datado de 8 de dezembro de 2007 na descrição, mostra como as gravações coletivas ajudaram a transmitir o formato do *meeting*. No Reino Unido, o álbum *Jumping All Over the World*, do Scooter, liderou a parada em 2008.",
           "refs": ["lemonde", "berlin", "scooter"]
+        },
+        {
+          "text": "Na Bélgica, Van Campenhout acompanhou a terceira edição do Teenage Jump em novembro de 2007. A matinê no Highstreet, em Hoogstraten, teve um concurso com cerca de 70 participantes e uma demonstração em dupla de Patrick Jumpen. Em fevereiro de 2008, a pesquisadora registrou cerca de 18 mil pessoas no Reverze, na Antuérpia, com Jumpstyle e Hardstyle na programação.",
+          "refs": ["campenhout-teenage", "campenhout-reverze"]
+        },
+        {
+          "media": { "video": "BhKHxuBXKlo", "caption": "Vídeo oficial do Reverze de fevereiro de 2008, publicado pela Bass Events." }
         }
       ]
     },
@@ -64,6 +75,10 @@
         {
           "text": "O jump belga combinou bumbos marcados, padrões repetitivos e timbres associados ao repertório eletrônico anterior. O impulso do bumbo dá ao dançarino uma referência para marcar apoios e chutes. Os repertórios da dança também incorporaram faixas de hardstyle e French Tek. O nome da música usada em uma apresentação e o nome do estilo de dança podem, portanto, ser diferentes.",
           "refs": ["campenhout", "jumper", "ballet"]
+        },
+        {
+          "text": "Em 2007, DJ Massiv descreveu uma faixa típica de jump com bumbo forte, palmas, caixa, melodia e cerca de 145 BPM. O guia da HARD CULTR de 2026 destaca, em faixas de jump, o bumbo em quatro tempos e o baixo entre as batidas. Ao comparar com o hardstyle, o guia chama atenção para a distorção e o prolongamento do bumbo. Essas características variam entre as produções.",
+          "refs": ["campenhout-tempo", "hardcultr-guide"]
         }
       ]
     },
@@ -167,6 +182,13 @@
           "refs": ["pitchfork", "jumper", "natte"]
         },
         {
+          "text": "Em janeiro de 2026, LNY TNZ lançou *Jump Never Dies* pelo selo FVCK GENRES, com oito faixas e colaborações de DJ Greg C, Pat B, Mark With A K e outros produtores. Em maio, Mr. Polska, Ski Aggu e Natte Visstick lançaram *Spring*, que combina rap em neerlandês e alemão com uma batida de jump.",
+          "refs": ["lnytnz-ep", "spring", "hardcultr-revival"]
+        },
+        {
+          "media": { "video": "fSr2P2T7E4g", "caption": "Videoclipe oficial de Spring, de Mr. Polska, Ski Aggu e Natte Visstick." }
+        },
+        {
           "text": "A competição por vídeo continuou a conectar cenas distantes. Em novembro de 2026, a chave oficial da TOPJUMPERZ League registrou Marshall, do México, como campeão após uma final por 6 a 3 contra Klucha, da Polônia. Sel, da Espanha, ficou em terceiro, e Clay, da Indonésia, em quarto.",
           "refs": ["topjumperz"]
         }
@@ -177,6 +199,15 @@
     "campenhout": ["Van Campenhout, Nadia. De jumpcultuur: Een kwalitatieve verkenning van een muziek- en dansrage. Katholieke Universiteit Leuven, 2008.", "https://vi.be/files/research/2008_BA_Nadia_Van_Campenhout.pdf"],
     "jumper": ["Jumper Records. The history of Jumper Records e catálogo de lançamentos.", "https://www.jumperrecords.com/history"],
     "jun": ["Jumpstyle United Nations. Global Timeline, acervo comunitário.", "https://github.com/Mreaggle/JumpstyleUnitedNations/blob/main/JumpstyleTimeline/Global/global-timeline.md"],
+    "campenhout-label": ["Van Campenhout, Nadia. De jumpcultuur, pp. 31–32. Entrevista com Da Rick.", "https://vi.be/files/research/2008_BA_Nadia_Van_Campenhout.pdf#page=31"],
+    "campenhout-steps": ["Van Campenhout, Nadia. De jumpcultuur, pp. 39–40. Skiën e hakken no depoimento de Da Rick.", "https://vi.be/files/research/2008_BA_Nadia_Van_Campenhout.pdf#page=39"],
+    "campenhout-tempo": ["Van Campenhout, Nadia. De jumpcultuur, p. 34. Entrevista com DJ Massiv.", "https://vi.be/files/research/2008_BA_Nadia_Van_Campenhout.pdf#page=34"],
+    "campenhout-teenage": ["Van Campenhout, Nadia. De jumpcultuur, pp. 76–79. Teenage Jump.", "https://vi.be/files/research/2008_BA_Nadia_Van_Campenhout.pdf#page=76"],
+    "campenhout-reverze": ["Van Campenhout, Nadia. De jumpcultuur, pp. 80–86. Reverze.", "https://vi.be/files/research/2008_BA_Nadia_Van_Campenhout.pdf#page=80"],
+    "hardcultr-guide": ["HARD CULTR. Hardstyle vs Jumpstyle, 2026.", "https://www.hardcultr.com/guides/hardstyle-vs-jumpstyle-explained-2026/"],
+    "hardcultr-revival": ["HARD CULTR. Jumpstyle Revival, 2026.", "https://www.hardcultr.com/culture/jumpstyle-revival-2026/"],
+    "lnytnz-ep": ["FVCK GENRES. Jump Never Dies EP, créditos de lançamento.", "https://music.apple.com/us/album/jump-never-dies-ep/1847038088"],
+    "spring": ["Mr. Polska, Ski Aggu e Natte Visstick. Spring, créditos de lançamento.", "https://music.apple.com/us/album/spring-single/6766620247"],
     "folha": ["Godoy, Omar. Balançou, gravou, postou. Folha de Londrina, 20 de abril de 2009.", "https://www.folhadelondrina.com.br/cadernos-especiais/balancou-gravou-postou-680084.html"],
     "speedy": ["Speedy J. Pull Over, catálogo do artista.", "https://speedyj.bandcamp.com/album/pull-over"],
     "poing": ["Dutch Top 40. Rotterdam Termination Source: histórico de paradas.", "https://www.top40.nl/top40-artiesten/rotterdam-termination-source"],

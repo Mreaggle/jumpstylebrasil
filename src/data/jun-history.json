@@ -5,18 +5,19 @@
     {
       "id": "belgian-origins",
       "title": "Belgian origins and the sound of Jump",
-      "text": "Jumper Records dates its first release, Da Rick's *Attention*, to 1997. Its catalogue and the Belgian singles chart document the spread of Jump as a named music genre. Da Boy Tommy's *Halloween* reached number one on the Flemish chart in 1999. Community histories connect early forms of the dance to the Cherry Moon club in Lokeren and to a skiing-like step called *skiën*.",
+      "text": "Jumper Records dates its first release, Da Rick's *Attention*, to 1997. Its catalogue and the Belgian singles chart document the spread of Jump as a named music genre. Da Boy Tommy's *Halloween* reached number one on the Flemish chart in 1999. In a 2008 interview with Nadia Van Campenhout, Da Rick says a collaborator suggested the name Jumper Records after seeing a Citroën Jumper at a traffic light. He also recalls dancers exchanging movements from Belgian *skiën* and Dutch *hakken* at parties in the mid-1990s.",
       "note": "The label catalogue dates the releases. The community account places early steps in a club scene, where the exact date and authorship of the first steps remain open.",
       "sources": [
         { "label": "Jumper Records catalogue and label history", "url": "https://www.jumperrecords.com/history", "record": "027" },
         { "label": "Ultratop singles chart, 13 November 1999", "url": "https://www.ultratop.be/nl/ultratop50/1999/19991113", "record": "033" },
-        { "label": "Cherry Moon and the skiën account", "record": "025" }
+        { "label": "Da Rick on the name Jumper Records", "url": "https://vi.be/files/research/2008_BA_Nadia_Van_Campenhout.pdf#page=31", "record": "027" },
+        { "label": "Da Rick on skiën and hakken", "url": "https://vi.be/files/research/2008_BA_Nadia_Van_Campenhout.pdf#page=39", "record": "025" }
       ]
     },
     {
       "id": "tutorials-and-meetings",
       "title": "Dutch tutorials, chart hits and dance meetings",
-      "text": "In 2007, Dutch broadcaster EenVandaag reported on the spread of the dance. Patrick Pereira and Dion Teurlings taught the steps in videos as Patrick Jumpen released music and performed live. Patrick Jumpen's *Holiday* reached number five in the Dutch Top 40. Dancers also filmed themselves meeting in public places. A Berlin recording gives 8 December 2007 as the gathering date.",
+      "text": "In 2007, Dutch broadcaster EenVandaag reported on the spread of the dance. Patrick Pereira and Dion Teurlings taught the steps in videos as Patrick Jumpen released music and performed live. Patrick Jumpen's *Holiday* reached number five in the Dutch Top 40. Van Campenhout observed Patrick Jumpen giving a duet demonstration alongside an under-16 contest at Highstreet in Belgium in November 2007. Dancers also filmed themselves meeting in public places. A Berlin recording gives 8 December 2007 as the gathering date.",
       "note": "The Berlin video was uploaded on 9 December. Patrick Jumpen's English tutorial appeared on Dailymotion on 6 November 2007. The embedded copy was republished by Lower East Side Records in 2013.",
       "video": "QNNUDS_hgUk",
       "sources": [
@@ -24,7 +25,19 @@
         { "label": "Patrick Jumpen's November 2007 tutorial upload", "url": "https://www.dailymotion.com/video/x3eibv", "record": "411" },
         { "label": "English tutorial by Patrick and Dion", "url": "https://www.youtube.com/watch?v=QNNUDS_hgUk" },
         { "label": "Dutch Top 40 chart history for Holiday", "url": "https://www.top40.nl/patrick-jumpen/patrick-jumpen-holiday-7706", "record": "078" },
+        { "label": "Van Campenhout at Teenage Jump", "url": "https://vi.be/files/research/2008_BA_Nadia_Van_Campenhout.pdf#page=76", "record": "414" },
         { "label": "Original Berlin meeting upload", "url": "https://www.youtube.com/watch?v=U7S8venJ6B0", "record": "279" }
+      ]
+    },
+    {
+      "id": "jump-and-hardstyle",
+      "title": "Jump and Hardstyle on the same dance floor",
+      "text": "In a December 2007 interview, DJ Massiv describes Jump records of the period in terms of a strong kick, percussion, melody and a tempo around 145 BPM. HARD CULTR's 2026 guide contrasts the punchy kick and offbeat bass heard in many Jump tracks with the sustained, distorted kick common in Hardstyle. These production choices vary by release. Both genres appeared on the programme at Reverze in February 2008.",
+      "video": "BhKHxuBXKlo",
+      "sources": [
+        { "label": "DJ Massiv on the sound of Jump", "url": "https://vi.be/files/research/2008_BA_Nadia_Van_Campenhout.pdf#page=34", "record": "417" },
+        { "label": "HARD CULTR guide to Jumpstyle and Hardstyle", "url": "https://www.hardcultr.com/guides/hardstyle-vs-jumpstyle-explained-2026/" },
+        { "label": "Van Campenhout's report from Reverze", "url": "https://vi.be/files/research/2008_BA_Nadia_Van_Campenhout.pdf#page=80", "record": "415" }
       ]
     },
     {
@@ -37,6 +50,17 @@
         { "label": "JumpstylePolska.pl forum, April 2009 capture", "url": "https://web.archive.org/web/20090416222333/http://www.jumpstylepolska.pl/", "record": "123" },
         { "label": "Folha de Londrina on High Jumpers, 2009", "url": "https://www.folhadelondrina.com.br/cadernos-especiais/balancou-gravou-postou-680084.html", "record": "281" },
         { "label": "El Informador on Jump Lords, 2011", "url": "https://www.informador.mx/Jalisco/Jumpstyle-un-salto-de-internet-a-las-calles-de-la-ciudad-20110226-0198.html", "record": "282" }
+      ]
+    },
+    {
+      "id": "jumpstyle-recordings-in-2026",
+      "title": "Jumpstyle recordings in 2026",
+      "text": "LNY TNZ released the eight-track *Jump Never Dies* EP in January on FVCK GENRES, with collaborators including DJ Greg C, Pat B and Mark With A K. In May, Mr. Polska, Ski Aggu and Natte Visstick released *Spring*, combining Dutch- and German-language rap with a Jumpstyle beat.",
+      "video": "fSr2P2T7E4g",
+      "sources": [
+        { "label": "Jump Never Dies EP credits", "url": "https://music.apple.com/us/album/jump-never-dies-ep/1847038088", "record": "418" },
+        { "label": "Spring single credits", "url": "https://music.apple.com/us/album/spring-single/6766620247", "record": "419" },
+        { "label": "HARD CULTR coverage of the 2026 releases", "url": "https://www.hardcultr.com/culture/jumpstyle-revival-2026/" }
       ]
     },
     {

@@ -1,5 +1,65 @@
 {
   "images": {
+    "reverze-2008": {
+      "file": "reverze-2008-sportpaleis.png",
+      "width": 339,
+      "height": 226,
+      "source": "https://vi.be/files/research/2008_BA_Nadia_Van_Campenhout.pdf#page=86",
+      "credit": "Partyflock / De jumpcultuur, p. 86",
+      "en": {
+        "alt": "Red stage lights over the main room at Antwerp's Sportpaleis.",
+        "caption": "Reverze main stage at the Sportpaleis, 23 February 2008."
+      },
+      "pt-BR": {
+        "alt": "Luzes vermelhas sobre o palco principal do Sportpaleis, na Antuérpia.",
+        "caption": "Palco principal do Reverze no Sportpaleis, em 23 de fevereiro de 2008."
+      }
+    },
+    "complex-areaz": {
+      "file": "complex-areaz-eventhall.png",
+      "width": 300,
+      "height": 201,
+      "source": "https://vi.be/files/research/2008_BA_Nadia_Van_Campenhout.pdf#page=91",
+      "credit": "Complex / De jumpcultuur, p. 91",
+      "en": {
+        "alt": "The crowd and lighting in the main room at Areaz Eventhall.",
+        "caption": "Complex main room, as shown on the club's site and reproduced in the thesis."
+      },
+      "pt-BR": {
+        "alt": "Público e iluminação na pista principal do Areaz Eventhall.",
+        "caption": "Pista principal do Complex, em foto do site do clube reproduzida na dissertação."
+      }
+    },
+    "campenhout-thesis": {
+      "file": "de-jumpcultuur-2008.png",
+      "width": 594,
+      "height": 840,
+      "source": "https://vi.be/files/research/2008_BA_Nadia_Van_Campenhout.pdf",
+      "credit": "Nadia Van Campenhout / KU Leuven",
+      "en": {
+        "alt": "Title page of Nadia Van Campenhout's De jumpcultuur.",
+        "caption": "Title page of De jumpcultuur, KU Leuven, 2007–08."
+      },
+      "pt-BR": {
+        "alt": "Folha de rosto de De jumpcultuur, de Nadia Van Campenhout.",
+        "caption": "Folha de rosto de De jumpcultuur, KU Leuven, 2007–2008."
+      }
+    },
+    "coone-my-dirty-workz": {
+      "file": "coone-my-dirty-workz-2008.jpg",
+      "width": 500,
+      "height": 486,
+      "source": "https://musicbrainz.org/release/fbd09fe0-c198-43a6-8c12-1fcf883cbfca/cover-art",
+      "credit": "541 / Cover Art Archive",
+      "en": {
+        "alt": "Coone on the cover of My Dirty Workz.",
+        "caption": "Coone's 2008 album My Dirty Workz includes two versions of Words from the Gang."
+      },
+      "pt-BR": {
+        "alt": "Coone na capa de My Dirty Workz.",
+        "caption": "O álbum My Dirty Workz, de Coone, inclui duas versões de Words from the Gang."
+      }
+    },
     "koefnoen": {
       "file": "koefnoen-2007.webp",
       "width": 1200,
@@ -56,6 +116,18 @@
     ],
     "297": [
       "tuczepy-2016"
+    ],
+    "415": [
+      "reverze-2008"
+    ],
+    "416": [
+      "complex-areaz"
+    ],
+    "417": [
+      "campenhout-thesis"
+    ],
+    "420": [
+      "coone-my-dirty-workz"
     ]
   },
   "highlights": {

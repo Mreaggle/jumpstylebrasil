@@ -1,5 +1,23 @@
 {
   "sources": {
+    "https://music.apple.com/us/album/jump-never-dies-ep/1847038088": {
+      "image": {
+        "url": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/8d/55/fb/8d55fb6c-b71e-6fa6-179a-f06403fa926e/5584510156150_cover.jpg/600x600bb.jpg",
+        "caption": "Cover of the Jump Never Dies EP by LNY TNZ.",
+        "credit": "FVCK GENRES / Apple Music",
+        "width": 600,
+        "height": 600
+      }
+    },
+    "https://music.apple.com/us/album/spring-single/6766620247": {
+      "image": {
+        "url": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/31/b8/2b/31b82bbf-7cb1-6314-32f1-38498db08474/8721466903194.png/600x600bb.jpg",
+        "caption": "Cover of Spring by Mr. Polska, Ski Aggu and Natte Visstick.",
+        "credit": "Mr. Polska / Apple Music",
+        "width": 600,
+        "height": 600
+      }
+    },
     "https://fabrica-club.ro/eveniment/enkore-gabber-halloween/": {
       "image": {
         "url": "https://fabrica-club.ro/wp-content/uploads/2023/10/EnKore-Gabber-Halloween.jpg",
@@ -1256,7 +1274,7 @@
   "highlights": {
     "1991-the-sound-begins-to-take-shape": "010",
     "1993-belgian-labels-and-clubs-build-a-home": "015",
-    "1997-jumper-records-names-a-movement": "024",
+    "1997-jumper-records-names-a-movement": "027",
     "1999-halloween-becomes-a-belgian-hit": "033",
     "2007-berlin-meetings-make-the-multijump-monumental": "071",
     "2007-jumpstyle-reaches-the-top-of-dutch-pop-culture": "088",
