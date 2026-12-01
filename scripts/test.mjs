@@ -131,6 +131,7 @@ if (!jun.includes('"@type":"CollectionPage"') || !jun.includes('"@type":"ItemLis
 if (!jun.includes('<link rel="canonical" href="https://jumpstyle.com.br/JUN/">')) errors.push("Canonical da JUN incorreto");
 const junHistory = fs.readFileSync("dist/JUN/history/index.html", "utf8");
 const junHistoryText = fs.readFileSync("dist/JUN/history.md", "utf8");
+const { sections: historySections } = JSON.parse(fs.readFileSync("src/data/jun-history.json", "utf8"));
 const junHistoryUrl = new URL("JUN/history/", siteData.site.url).href;
 const sitemap = fs.readFileSync("dist/sitemap.xml", "utf8");
 for (const [html, url] of [[jun, new URL("JUN/", siteData.site.url).href], [junHistory, junHistoryUrl]]) {
@@ -148,6 +149,18 @@ if (archiveItems.length !== renderedJunRecords.size || archiveItems.some(({ item
 }
 for (const [, id] of junHistory.matchAll(/href="\/JUN\/#jun-record-(\d+)"/g)) {
   if (!renderedJunRecords.has(id) || !junHistoryText.includes(`/JUN/#jun-record-${id}`)) errors.push(`Referência faltante na história da JUN: ${id}`);
+}
+const historyVideos = new Map([...junHistory.matchAll(/<figure class="archive-media archive-video">([\s\S]*?)<\/figure>/g)]
+  .map(([, figure]) => [figure.match(/data-archive-video="([^"]+)"/)?.[1], htmlToText(figure.match(/<figcaption><strong>(.*?)<\/strong>/)?.[1] ?? "")]));
+for (const { video } of historySections) {
+  if (!video) continue;
+  if (historyVideos.get(video.id) !== video.caption ||
+      !junHistoryText.includes(`[${video.caption}](https://www.youtube.com/watch?v=${video.id})`)) {
+    errors.push(`Legenda do vídeo ${video.id} incorreta na história da JUN`);
+  }
+}
+if ([...historyVideos].some(([id, caption]) => id !== "QNNUDS_hgUk" && caption.includes("Patrick and Dion demonstrate the basic steps"))) {
+  errors.push("A legenda do tutorial de Patrick e Dion deve aparecer apenas no vídeo correspondente");
 }
 const standards = fs.readFileSync("dist/JUN/standards/index.html", "utf8");
 if (!jun.includes('<a href="/JUN/standards/">Standards</a>') || !standards.includes('href="/JUN/standards/" aria-current="page"') || !standards.includes('href="/JUN/#timeline"')) errors.push("Guia Standards ausente da navegação da JUN");

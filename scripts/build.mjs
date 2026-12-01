@@ -623,9 +623,10 @@ function renderJunHistory(title) {
   </ul></nav>
   ${junHistory.sections.map((section) => `<section id="${section.id}">
     <h2>${escapeHtml(section.title)}</h2>
-    <p>${escapeHtml(section.text).replace(/\*([^*]+)\*/g, "<em>$1</em>")}</p>
+    ${section.paragraphs.map((paragraph) => `<p>${escapeHtml(paragraph).replace(/\*([^*]+)\*/g, "<em>$1</em>")}</p>`).join("\n")}
     ${section.note ? `<p class="jun-history-note"><strong>Editorial note.</strong> ${escapeHtml(section.note)}</p>` : ""}
-    ${section.video ? renderArchiveVideo(section.video, "en", "Patrick and Dion demonstrate the basic steps in the English tutorial.") : ""}
+    ${section.image ? renderArchiveImage(section.image, "en") : ""}
+    ${section.video ? renderArchiveVideo(section.video.id, "en", section.video.caption) : ""}
     <ul class="jun-history-sources" aria-label="Sources for ${escapeHtml(section.title)}">${section.sources.map(({ label, url, record }) => `<li>${url ? `<a href="${escapeHtml(url)}">${escapeHtml(label)}</a>` : escapeHtml(label)}${record ? ` <a class="jun-history-record" href="${sitePath(junRecordPath(record))}" aria-label="JUN record ${record} for ${escapeHtml(label)}">Record #${record}</a>` : ""}</li>`).join("")}</ul>
   </section>`).join("")}
   <section id="editorial-notes">
@@ -1334,19 +1335,29 @@ ${junHistory.editorialNotes.join("\n\n")}
 }
 
 function renderJunHistoryMarkdown() {
-  const image = archiveMedia.images.koefnoen;
-  const sections = junHistory.sections.map(({ title, text, note, sources }) => {
+  function imageCitation(id) {
+    const { source, credit, license, licenseUrl, en } = archiveMedia.images[id];
+    return `[${en.caption}](${source}) ${credit}${licenseUrl ? `, [${license}](${licenseUrl})` : ""}.`;
+  }
+  const sections = junHistory.sections.map(({ title, paragraphs, note, image, video, sources }) => {
     const links = sources.map(({ label, url, record }) => {
       const source = url ? `[${label}](${url})` : label;
       return `- ${source}${record ? ` · [JUN record #${record}](${new URL(junRecordPath(record), junUrl).href})` : ""}`;
     });
-    return [`## ${title}`, text, note ? `**Editorial note.** ${note}` : "", links.join("\n")].filter(Boolean).join("\n\n");
+    return [
+      `## ${title}`,
+      ...paragraphs,
+      note ? `**Editorial note.** ${note}` : "",
+      image ? imageCitation(image) : "",
+      video ? `[${video.caption}](${youtubeUrl(video.id)})` : "",
+      links.join("\n")
+    ].filter(Boolean).join("\n\n");
   });
   return [
     "# Jumpstyle History",
     `Jumpstyle United Nations · Updated ${junHistory.updated} · [Public article](${junHistoryUrl})`,
     junHistory.intro,
-    `[${image.en.caption}](${image.source}) ${image.credit}, [${image.license}](${image.licenseUrl}).`,
+    imageCitation("koefnoen"),
     ...sections,
     "## Editorial notes",
     junHistory.editorialNotes.map((note) => `- ${note}`).join("\n"),
