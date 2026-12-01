@@ -178,6 +178,7 @@
       "title": "Dance film and the contemporary stage, 2015–2019",
       "paragraphs": [
         "The French collective (LA)HORDE explored Jumpstyle in its 2015 film *Novaciéries*. A ten-minute version of *To Da Bone* received second prize at Danse Élargie in Paris in 2016, and the collective developed a full-length production for 2017–18 with dancers recruited through the online scene. Festival and theatre programmes preserve performances of the work in Montréal in 2017, Porto in 2018 and Stockholm in 2019.",
+        "In Brazil, Mreaggle returned to the dance with Dourado in September 2016. By October they had released their second duo film. The two danced at Hardfall Neon in February 2017. Dourado’s videos also document Fireborn Squad at the June Hardfall Festival and the October Horror Show in São Paulo, and at Hardfall This Is Madness in April 2018.",
         "The Taipei Performing Arts Center documents the collective meeting local Jumpstyle dancers while researching *Marry Me in Bassiani* in Georgia. In an interview, (LA)HORDE recalled the dancers working from videos of turns in Georgian traditional dance. The research fed into a different stage work developed in 2019."
       ],
       "video": {
@@ -190,6 +191,11 @@
         { "label": "Festival TransAmériques, Montréal", "url": "https://fta.ca/en/programme/to-da-bone", "record": "323" },
         { "label": "Teatro Municipal do Porto programme", "url": "https://www.teatromunicipaldoporto.pt/pt/programa/la-horde-fr-to-da-bone-estreia-nacional-coproducao/", "record": "324" },
         { "label": "Dansens Hus programme, Stockholm", "url": "https://dansenshus.se/program/to-da-bone/", "record": "325" },
+        { "label": "Mreaggle and Dourado’s second duo film", "url": "https://www.youtube.com/watch?v=MArwp4kVcSc", "record": "211" },
+        { "label": "Hardfall Neon, Dourado and Mreaggle’s film", "url": "https://www.youtube.com/watch?v=2G479fRckUs", "record": "438" },
+        { "label": "Fireborn Squad at Hardfall Festival 2017", "url": "https://www.youtube.com/watch?v=_fpPZotcdV8", "record": "440" },
+        { "label": "Fireborn Squad at Hardfall Horror Show", "url": "https://www.youtube.com/watch?v=mbYB6EHc14I", "record": "441" },
+        { "label": "Fireborn Squad at Hardfall This Is Madness", "url": "https://www.youtube.com/watch?v=lbjpc31lILE", "record": "443" },
         { "label": "Taipei Performing Arts Center on research in Georgia", "url": "https://tpac.org.taipei/en/posts/498", "record": "424" }
       ]
     },
@@ -218,6 +224,7 @@
       "title": "New generations and preservation, 2024–2025",
       "paragraphs": [
         "In February 2024, Jumpstyle Brasil gathered at Ibirapuera Park in São Paulo, where dancers filmed material for D-Stroyer's *Jumpstyle Never Dies*. Jumpers performed on Rede Globo's *Mais Você* in March. Hardfall Records released the single later that month. In August, Jumpstyle Brasil organizers founded Jumpstyle United Nations, an open archive for research and cooperation across national scenes.",
+        "Jumpstyle Brasil’s community regards D-Stroyer’s Hardfall as an enduring home for Brazilian jumpers. Fireborn Squad danced at the events in the 2010s. In 2024, the label released D-Stroyer’s single, whose video was made with the dancers. The promoter’s tenth-anniversary programme lists D-Sturb and D-Stroyer at Estação Marquês in September 2026.",
         "The meeting, league and stage traditions continued side by side. Argentina's White Wings and Jumpstyle House published their World Jumpstyle League team quarterfinal entries in September 2024. A multijump in Warsaw in January 2025 continued Poland's meeting tradition, and Atomic Destination Team ran classes in several cities that year. In São Paulo, the Balé da Cidade's March programme for *Réquiem SP* identified Jumpstyle as one of its choreographic sources.",
         "Club programmes and independent releases also documented activity in 2025. Fabrica in Bucharest billed Weust for a Jumpstyle set at Kronozone. Azerbaijani producer HARDX published *AGONY (Jumpstyle Remix)* with dmitry.rx, and 0to8 released *HEAVENLY JUMPSTYLE* from TWXNY, Sxilwix and Innxcence. TWXNY lists Kazakhstan on his official channel."
       ],
@@ -228,6 +235,8 @@
       "sources": [
         { "label": "Globo's Mais Você broadcast, 5 March 2024", "url": "https://gshow.globo.com/tv/mais-voce/episodio/2024/03/05/videos-do-episodio-de-mais-voce-de-terca-feira-5-de-marco-de-2024.ghtml", "record": "247" },
         { "label": "Jumpstyle Never Dies release on Hardfall Records", "url": "https://www.beatport.com/release/jumpstyle-never-dies/4500792", "record": "249" },
+        { "label": "D-Stroyer’s artist profile and the founding of Hardfall", "url": "https://r.shotgun.live/en/artists/dstroyerofficial" },
+        { "label": "Hardfall’s tenth-anniversary programme", "url": "https://www.sympla.com.br/evento/hardfall-10-anos-aprs-d-sturb/3521909" },
         { "label": "Jumpstyle United Nations public repository", "url": "https://github.com/Mreaggle/JumpstyleUnitedNations", "record": "251" },
         { "label": "White Wings' quarterfinal submission", "url": "https://www.youtube.com/watch?v=OVs_PcDXZAw", "record": "376" },
         { "label": "Warsaw multijump footage", "url": "https://www.instagram.com/reel/DFBo14VIRtm/", "record": "260" },

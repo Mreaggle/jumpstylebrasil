@@ -1,5 +1,50 @@
 {
   "sources": {
+    "https://www.mixcloud.com/myotis/hardfall-contest-20-myotis/": {
+      "image": {
+        "url": "https://thumbnailer.mixcloud.com/unsafe/600x600/extaudio/d/e/9/9/e12c-899f-45a2-8b62-4c27d8b083eb",
+        "caption": "Hardfall Neon artwork preserved with Myotis’s contest mix.",
+        "credit": "Hardfall / Myotis",
+        "width": 600,
+        "height": 600
+      }
+    },
+    "https://www.sympla.com.br/evento/lgc/177582": {
+      "image": {
+        "url": "https://images.sympla.com.br/59923d83bbcff-lg.png",
+        "caption": "Promotional artwork for Hardfall Horror Show at Fabrique, 6 October 2017.",
+        "credit": "Hardfall / Sympla",
+        "width": 1200,
+        "height": 675
+      }
+    },
+    "https://www.cap-tain.com/album/jumpstyle-my-style": {
+      "image": {
+        "url": "https://www.cap-tain.com/sites/default/files/photo-album/captain-2022-08-06-jumpstyle-my-style/06082022-dsc09107.jpg",
+        "caption": "The DJ booth at Jumpstyle Is My Style, 6 August 2022.",
+        "credit": "Complexe Cap’tain",
+        "width": 800,
+        "height": 534
+      }
+    },
+    "https://www.cap-tain.com/album/jumpstyle-my-style-1": {
+      "image": {
+        "url": "https://www.cap-tain.com/sites/default/files/photo-album/captain-2024-08-10-jumpstyle-my-style/home/cap_10_08_2024_-239.jpg",
+        "caption": "A dancer on stage at Jumpstyle Is My Style, 10 August 2024.",
+        "credit": "Complexe Cap’tain",
+        "width": 800,
+        "height": 533
+      }
+    },
+    "https://www.cap-tain.com/album/lets-jump": {
+      "image": {
+        "url": "https://www.cap-tain.com/sites/default/files/photo-album/captain-2026-09-19-lets-jump/home/cap_19_09_2026-311.jpg",
+        "caption": "The dance floor at Let’s Jump, 19 September 2026.",
+        "credit": "Complexe Cap’tain",
+        "width": 800,
+        "height": 450
+      }
+    },
     "https://plixsend.com/radios/andorre-andorre": {
       "image": {
         "url": "https://plixsend.com/uploads/radios/1789334278274-playlist-andorre-square.webp?v=1.0.1",
