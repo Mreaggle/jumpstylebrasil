@@ -2060,10 +2060,10 @@
     {
       "code": "XK",
       "name": "Kosovo",
-      "focus": "National archive structure ready for sourced community research.",
+      "focus": "Three uploads by GIJohnnyK preserve Jumpstyle footage from Kosovo in 2009.",
       "figures": "Research pending.",
       "archive": "https://github.com/Mreaggle/JumpstyleUnitedNations/blob/main/JumpstyleTimeline/Kosovo/xk-timeline.md",
-      "status": "research-needed"
+      "status": "research-in-progress"
     },
     {
       "code": "KW",
@@ -2294,10 +2294,10 @@
     {
       "code": "ME",
       "name": "Montenegro",
-      "focus": "National archive structure ready for sourced community research.",
-      "figures": "Research pending.",
+      "focus": "SheVa filmed a trip video and two Jumpstyle league submissions in Montenegro between 2010 and 2012.",
+      "figures": "SheVa",
       "archive": "https://github.com/Mreaggle/JumpstyleUnitedNations/blob/main/JumpstyleTimeline/Montenegro/me-timeline.md",
-      "status": "research-needed"
+      "status": "research-in-progress"
     },
     {
       "code": "MS",
