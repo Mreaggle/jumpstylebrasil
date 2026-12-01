@@ -3096,6 +3096,12 @@
   ],
   "sourceTypes": [
     {
+      "type": "Academic research",
+      "label": "Nadia Van Campenhout, De jumpcultuur (2008)",
+      "locale": "Belgium",
+      "url": "https://vi.be/files/research/2008_BA_Nadia_Van_Campenhout.pdf"
+    },
+    {
       "type": "Official record",
       "label": "Jumper Records history",
       "locale": "Belgium",
@@ -3190,6 +3196,18 @@
       "locale": "DE",
       "label": "German Championship 2026 in Lehrte",
       "url": "https://www.lehrtersv.de/tsa-aktuelles/1062-taf-deutsche-meisterschaft-jumpstyle-und-deutschland-cup-shuffle-lehrte-praesentiert-sich-als-top-ausrichter"
+    },
+    {
+      "type": "Official results",
+      "label": "TOPJUMPERZ League 2026 bracket",
+      "locale": "Global",
+      "url": "https://topjumperz.com/league/?id=lg-d1"
+    },
+    {
+      "type": "Label catalogue",
+      "label": "0to8, Heavenly Jumpstyle EP (2025)",
+      "locale": "KZ",
+      "url": "https://music.apple.com/us/album/heavenly-jumpstyle-ep/1859638749"
     }
   ]
 }

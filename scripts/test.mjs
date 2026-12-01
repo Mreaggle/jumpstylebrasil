@@ -82,28 +82,42 @@ if (!fs.existsSync("dist/assets/fonts/PixelOperator.woff") || !fs.existsSync("di
 if ((jun.match(/data-jun-record="curated"/g) || []).length !== junData.timeline.length) errors.push("Timeline JUN incompleta no HTML");
 if ((jun.match(/data-jun-record="complete"/g) || []).length !== fullTimelineEvents.length) errors.push("Global Timeline integral incompleta no HTML");
 if (!jun.includes('data-jun-view="complete"') || !jun.includes('id="complete-archive"') || !jun.includes("data-jun-search-form")) errors.push("Busca unificada da Global Timeline ausente");
-if ((jun.match(/data-jun-nation="[A-Z]{2}"/g) || []).length !== junData.countries.length) errors.push("Arquivos nacionais JUN incompletos no HTML");
+if (!/>Complete Archive <small>/.test(jun) || /Complete record/i.test(jun)) errors.push("Nome da guia Complete Archive incorreto");
+const junCountries = fs.readFileSync("dist/JUN/countries/index.html", "utf8");
+const junFigures = fs.readFileSync("dist/JUN/key-figures/index.html", "utf8");
+const junSources = fs.readFileSync("dist/JUN/sources/index.html", "utf8");
+const junGuides = [
+  ["nations", "/JUN/countries/", junCountries],
+  ["figures", "/JUN/key-figures/", junFigures],
+  ["sources", "/JUN/sources/", junSources]
+];
+for (const [legacyId, route, html] of junGuides) {
+  if (!jun.includes(`id="${legacyId}" data-jun-section-link href="${route}"`) || !html.includes(`href="${route}" aria-current="page"`)) errors.push(`Navegação da JUN incorreta para ${route}`);
+}
+if (/data-jun-(nation-search|figure-search)|class="jun-cited-sources"/.test(jun)) errors.push("Índices movidos devem carregar em guias próprias");
+if ((junCountries.match(/data-jun-nation="[A-Z]{2}"/g) || []).length !== junData.countries.length) errors.push("Arquivos nacionais JUN incompletos no HTML");
 const documented = Object.values(junResearch.countryStatus).filter((status) => status === "research-in-progress").length;
-if ((jun.match(/class="jun-country"/g) || []).length !== documented || !jun.includes('<details class="jun-research-queue" data-jun-research-queue>')) errors.push("Fila de pesquisa de países deve iniciar recolhida");
+if ((junCountries.match(/class="jun-country"/g) || []).length !== documented || !junCountries.includes('<details class="jun-research-queue" data-jun-research-queue>')) errors.push("Fila de pesquisa de países deve iniciar recolhida");
 if (!jun.includes("data-jun-translate-toggle") || !jun.includes("data-jun-translate-language")) errors.push("Tradutor automatico JUN ausente");
-if (!jun.includes("data-jun-nation-search") || !jun.includes("data-jun-figure-search")) errors.push("Busca de países e figuras JUN ausente");
-if (!/<select[^>]+data-jun-nation-filter>[\s\S]*?value="all"[\s\S]*?value="documented"[\s\S]*?value="pending"[\s\S]*?<\/select>/.test(jun)) {
+if (!junCountries.includes("data-jun-nation-search") || !junFigures.includes("data-jun-figure-search")) errors.push("Busca de países e figuras JUN ausente");
+if (!/<select[^>]+data-jun-nation-filter>[\s\S]*?value="all"[\s\S]*?value="documented"[\s\S]*?value="pending"[\s\S]*?<\/select>/.test(junCountries)) {
   errors.push("Filtro de documentação ausente em Countries");
 }
 const countryRecordCounts = new Map();
 for (const { id } of fullTimelineEvents) {
   for (const code of junResearch.recordCountries[id]) countryRecordCounts.set(code, (countryRecordCounts.get(code) ?? 0) + 1);
 }
-const renderedCountryCounts = new Map([...jun.matchAll(/data-jun-nation="([A-Z]{2})"[^>]*>[\s\S]*?data-jun-country-record-count="(\d+)"/g)]
+const renderedCountryCounts = new Map([...junCountries.matchAll(/data-jun-nation="([A-Z]{2})"[^>]*>[\s\S]*?data-jun-country-record-count="(\d+)"/g)]
   .map(([, code, count]) => [code, Number(count)]));
-if ((jun.match(/class="jun-figure"/g) || []).length !== junData.figures.length) errors.push("Figuras historicas JUN incompletas no HTML");
-if (!jun.includes("Mr. Covin") || !jun.includes("🇫🇷 France")) errors.push("Mr. Covin e a bandeira francesa devem aparecer em Key Figures Worldwide");
-if (jun.includes("Community-indexed figure whose work contributed")) errors.push("Frontend JUN ainda contem comentarios genericos em Key Figures");
-if (!jun.includes(`<small>${junData.timeline.length} highlights</small>`) || !jun.includes(`<strong>${junData.figures.length}</strong><span>Key figures</span>`)) errors.push("Contadores editoriais JUN divergentes");
+if ((junFigures.match(/class="jun-figure"/g) || []).length !== junData.figures.length) errors.push("Figuras historicas JUN incompletas no HTML");
+if (!junFigures.includes("Mr. Covin") || !junFigures.includes("🇫🇷 France")) errors.push("Mr. Covin e a bandeira francesa devem aparecer em Key Figures");
+if (junFigures.includes("Community-indexed figure whose work contributed")) errors.push("Frontend JUN ainda contem comentarios genericos em Key Figures");
+if (!jun.includes(`<small>${junData.timeline.length} highlights</small>`) || !jun.includes(`<strong>${junData.figures.length}</strong><span>Key Figures</span>`)) errors.push("Contadores editoriais JUN divergentes");
 if ((jun.match(/class="jun-event-impact"/g) || []).length !== junData.timeline.length) errors.push("Todo marco em destaque deve explicar seu impacto cultural");
+const countriesText = htmlToText(junCountries);
 for (const country of junData.countries) {
   const flag = flagEmoji(country.code);
-  if (flag && !htmlToText(jun).includes(`${flag} ${country.name}`)) errors.push(`Bandeira ausente para ${country.name}`);
+  if (flag && !countriesText.includes(`${flag} ${country.name}`)) errors.push(`Bandeira ausente para ${country.name}`);
   if (renderedCountryCounts.get(country.code) !== (countryRecordCounts.get(country.code) ?? 0)) errors.push(`Contagem de registros incorreta para ${country.name}`);
 }
 for (const filter of ["search", "country", "era", "source-filter", "media-filter"]) {
@@ -113,6 +127,21 @@ const junExhibition = jun.slice(jun.indexOf('id="jun-curated-timeline"'), jun.in
 if (!junExhibition.includes('class="jun-record-media jun-record-image" data-jun-media open') || /class="jun-record-media jun-record-(image|video)" data-jun-media>/.test(junExhibition)) errors.push("Imagens e vídeos dos destaques da JUN devem iniciar abertos");
 if (!junExhibition.includes('src="https://www.youtube-nocookie.com/embed/AxL1BJcTx00') || jun.includes('/embed/B4FP-ACzWks') || junExhibition.includes("Watch video")) errors.push("Vídeos da exposição JUN devem corresponder à fonte");
 const renderedJunRecords = new Map([...jun.matchAll(/<li class="jun-full-record" id="jun-record-(\d+)"([^>]*>[\s\S]*?)<\/li>/g)].map(([, id, markup]) => [id, markup]));
+const citedSourceRecords = new Map();
+for (const [id, record] of renderedJunRecords) {
+  const links = record.match(/<div class="jun-record-links">([^]*?)<\/div>/)?.[1] ?? "";
+  for (const [, href] of links.matchAll(/href="(https?:\/\/[^"]+)"/g)) {
+    if (!citedSourceRecords.has(href)) citedSourceRecords.set(href, new Set());
+    citedSourceRecords.get(href).add(id);
+  }
+}
+const indexedSourceRecords = new Map([...junSources.matchAll(/class="jun-source-citation" href="([^"]+)"[^]*?<div class="jun-source-records">([^]*?)<\/div>/g)]
+  .map(([, href, links]) => [href, new Set([...links.matchAll(/href="\/JUN\/#jun-record-(\d+)"/g)].map(([, id]) => id))]));
+if (indexedSourceRecords.size !== citedSourceRecords.size ||
+    [...citedSourceRecords].some(([href, ids]) => {
+      const indexed = indexedSourceRecords.get(href);
+      return indexed?.size !== ids.size || [...ids].some((id) => !indexed.has(id));
+    })) errors.push("Índice Sources não corresponde às citações do Complete Archive");
 for (const [id, video] of [["019", "/embed/iO1oLIOS-kY"], ["087", "video=x5utfv"], ["197", "/embed/otrfSJ7DMVI"], ["292", "/embed/NgykUNCFTI0"]]) {
   const record = renderedJunRecords.get(id);
   if (!record?.includes(video) || !record.includes('data-record-media="true"') || record.includes("Show image")) errors.push(`Registro JUN ${id} deve mostrar o vídeo sem uma imagem duplicada`);
@@ -134,7 +163,10 @@ const junHistoryText = fs.readFileSync("dist/JUN/history.md", "utf8");
 const { sections: historySections } = JSON.parse(fs.readFileSync("src/data/jun-history.json", "utf8"));
 const junHistoryUrl = new URL("JUN/history/", siteData.site.url).href;
 const sitemap = fs.readFileSync("dist/sitemap.xml", "utf8");
-for (const [html, url] of [[jun, new URL("JUN/", siteData.site.url).href], [junHistory, junHistoryUrl]]) {
+for (const [html, url] of [
+  [jun, new URL("JUN/", siteData.site.url).href], [junHistory, junHistoryUrl],
+  ...junGuides.map(([, route, html]) => [html, new URL(route, siteData.site.url).href])
+]) {
   if (!html.includes(`<link rel="canonical" href="${url}">`) || !sitemap.includes(`<loc>${url}</loc>`)) errors.push(`Página de descoberta da JUN ausente: ${url}`);
 }
 if (!jun.includes("<title>Jumpstyle Archive &amp; Timeline | Jumpstyle United Nations</title>") ||
@@ -215,7 +247,7 @@ if (jun.includes("JUN-whatsapp-chat") || fs.existsSync("dist/JUN-whatsapp-chat.t
 if (!home.includes('href="/JUN/"')) errors.push("Home sem acesso local para a JUN");
 if (siteData.externalLinks.jun.url !== "https://jumpstyle.com.br/JUN/" || !home.includes('href="https://jumpstyle.com.br/JUN/"')) errors.push("Link para o acervo da JUN não aponta para a rota oficial");
 if (!home.includes('href="/STL/"')) errors.push("Home sem acesso local para a STL");
-if (!home.includes('href="/JUN/#timeline"') || !home.includes('href="/JUN/#figures"') || home.indexOf('id="comunidade"') > home.indexOf('class="home-routes"') || !home.includes('class="home-start"')) errors.push("Acessos de comunidade, dança ou museu ausentes na home");
+if (!home.includes('href="/JUN/#timeline"') || !home.includes('href="/JUN/key-figures/"') || home.indexOf('id="comunidade"') > home.indexOf('class="home-routes"') || !home.includes('class="home-start"')) errors.push("Acessos de comunidade, dança ou museu ausentes na home");
 
 const historyPage = fs.readFileSync("dist/historia/index.html", "utf8");
 if (!historyPage.includes('"@type":"Article"') || !historyPage.includes('aria-label="Sumário do artigo"') || !historyPage.includes('id="referencias"')) errors.push("Artigo histórico sem sumário, referências ou metadados");

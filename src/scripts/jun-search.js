@@ -1,5 +1,13 @@
 import { compileQuery, indexFields, searchScore } from "./jun-search-core.mjs";
 
+function routeLegacySection() {
+  const link = document.getElementById(location.hash.slice(1));
+  if (link?.hasAttribute("data-jun-section-link")) location.replace(link.href);
+}
+
+routeLegacySection();
+window.addEventListener("hashchange", routeLegacySection);
+
 const form = document.querySelector("[data-jun-search-form]");
 const query = form.querySelector("[data-jun-search]");
 const era = form.querySelector("[data-jun-era]");
@@ -81,12 +89,12 @@ function updateTimeline() {
   const count = matches[view].length;
   const alternate = view === "curated" ? "complete" : "curated";
   const alternateCount = matches[alternate].length;
-  const currentLabel = view === "curated" ? "exhibition" : "complete record";
+  const currentLabel = view === "curated" ? "exhibition" : "Complete Archive";
   const noun = view === "curated" ? "highlight" : "record";
-  status.textContent = `${countLabel(count, noun)} in the ${currentLabel}${filtered && view === "curated" ? ` · ${countLabel(alternateCount, "match", "matches")} in the complete record` : ""}`;
+  status.textContent = `${countLabel(count, noun)} in the ${currentLabel}${filtered && view === "curated" ? ` · ${countLabel(alternateCount, "match", "matches")} in the Complete Archive` : ""}`;
   empty.hidden = count > 0;
   otherView.hidden = !alternateCount;
-  otherView.textContent = alternate === "complete" ? "See matches in the complete record" : "See matches in the exhibition";
+  otherView.textContent = alternate === "complete" ? "See matches in the Complete Archive" : "See matches in the exhibition";
   otherView.dataset.targetView = alternate;
   best.hidden = !hasQuery || !count;
   bestList.replaceChildren();
@@ -198,63 +206,3 @@ window.addEventListener("hashchange", () => revealTarget(location.hash, { scroll
 
 setView(view);
 revealTarget(location.hash, { scroll: true });
-
-const countrySearch = document.querySelector("[data-jun-nation-search]");
-const countryFilter = document.querySelector("[data-jun-nation-filter]");
-const countryStatus = document.querySelector("[data-jun-nation-count]");
-const countryGrid = document.querySelector("[data-jun-documented-countries]");
-const queue = document.querySelector("[data-jun-research-queue]");
-const queueCount = document.querySelector("[data-jun-queue-count]");
-const countryEmpty = document.querySelector("[data-jun-nation-empty]");
-const countryIndex = [...document.querySelectorAll("[data-jun-nation-searchable]")].map((element) => ({
-  element, index: indexFields([[element.dataset.junNationSearchable, 1]]),
-}));
-let queueWasOpen;
-
-function updateCountries() {
-  const compiled = compileQuery(countrySearch.value);
-  const selectedStatus = countryFilter.value;
-  const filtered = compiled.parts.length > 0 || selectedStatus !== "all";
-  let documented = 0;
-  let pending = 0;
-  for (const { element, index } of countryIndex) {
-    const documentation = element.dataset.junNationStatus;
-    element.hidden = (selectedStatus !== "all" && documentation !== selectedStatus) || !searchScore(index, compiled);
-    if (element.hidden) continue;
-    if (documentation === "documented") documented += 1;
-    else pending += 1;
-  }
-  if (filtered) {
-    queueWasOpen ??= queue.open;
-    queue.open = pending > 0;
-  } else if (queueWasOpen !== undefined) {
-    queue.open = queueWasOpen;
-    queueWasOpen = undefined;
-  }
-  countryGrid.hidden = !documented;
-  queue.hidden = !pending;
-  queueCount.textContent = countLabel(pending, "country or territory", "countries and territories");
-  countryStatus.textContent = `${documented} documented · ${pending} in the research queue`;
-  countryEmpty.hidden = Boolean(documented + pending);
-}
-
-countrySearch.addEventListener("input", updateCountries);
-countryFilter.addEventListener("change", updateCountries);
-updateCountries();
-
-const figureSearch = document.querySelector("[data-jun-figure-search]");
-const figureStatus = document.querySelector("[data-jun-figure-count]");
-const figureEmpty = document.querySelector("[data-jun-figure-empty]");
-const figureIndex = [...document.querySelectorAll("[data-jun-figure-searchable]")].map((element) => ({
-  element, index: indexFields(JSON.parse(element.dataset.junFigureSearchable).map((field, index) => [field, index === 0 ? 5 : 1])),
-}));
-figureSearch.addEventListener("input", () => {
-  const compiled = compileQuery(figureSearch.value);
-  let count = 0;
-  for (const { element, index } of figureIndex) {
-    element.hidden = !searchScore(index, compiled);
-    if (!element.hidden) count += 1;
-  }
-  figureStatus.textContent = countLabel(count, "figure");
-  figureEmpty.hidden = count > 0;
-});

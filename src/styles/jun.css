@@ -70,7 +70,7 @@
 .jun-section-heading p { max-width: 54ch; margin: 0; color: var(--jun-muted); }
 .jun-section-heading .jun-section-code,
 .jun-section-code { margin: 0 0 .65rem; color: var(--jun-green); font-size: .9rem; font-weight: 700; }
-.jun-section-heading h2,
+.jun-section-heading :is(h1, h2),
 .jun-final h2 { max-width: 21ch; margin: 0; font: 700 clamp(2.1rem, 5vw, 4rem)/.98 "Pixel Operator", monospace; color: var(--jun-text); text-transform: uppercase; letter-spacing: -.02em; overflow-wrap: normal; }
 
 .jun-search { display: grid; grid-template-columns: minmax(0, 1fr); gap: .65rem 1rem; padding: clamp(.9rem, 2vw, 1.25rem); border: 1px solid var(--jun-line); border-radius: 8px; background: var(--jun-panel); }
@@ -165,8 +165,8 @@
 .jun-figure-grid { display: grid; gap: .75rem; }
 .jun-country,
 .jun-figure { display: flex; flex-direction: column; align-items: flex-start; min-width: 0; padding: 1.1rem; border: 1px solid var(--jun-line); border-radius: 7px; background: var(--jun-panel); }
-.jun-country h3,
-.jun-figure h3 { margin: 0; color: var(--jun-text); font: 700 1.34rem/1.15 "Space Grotesk", sans-serif; text-transform: none; }
+.jun-country h2,
+.jun-figure h2 { margin: 0; color: var(--jun-text); font: 700 1.34rem/1.15 "Space Grotesk", sans-serif; text-transform: none; }
 .jun-country > header { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .35rem .6rem; width: 100%; }
 .jun-country-record-count { color: var(--jun-muted); font-size: .88rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .jun-country > p,
@@ -193,6 +193,21 @@
 .jun-source-list a:hover strong { color: var(--jun-cyan); }
 .jun-source-list small { color: var(--jun-muted); font-size: .85rem; }
 .jun-source-list span { grid-column: 2; grid-row: 1 / span 2; color: var(--jun-cyan); }
+.jun-sources-section .jun-actions { margin: 0 0 1.5rem; }
+.jun-source-selection { margin-bottom: 1.75rem; }
+.jun-source-selection .jun-source-list { padding-inline: .9rem; }
+.jun-sources-section .section-inner > p { margin: .4rem 0 1rem; color: var(--jun-muted); }
+.jun-cited-sources { display: grid; gap: .45rem; }
+.jun-source-domain { border: 1px solid var(--jun-line); border-radius: 7px; background: var(--jun-panel); }
+.jun-source-domain summary { min-height: 44px; padding: .6rem .9rem; cursor: pointer; font-weight: 700; overflow-wrap: anywhere; }
+.jun-source-domain summary:hover { color: var(--jun-cyan); }
+.jun-source-domain summary small { margin-left: .45rem; color: var(--jun-muted); font-weight: 500; white-space: nowrap; }
+.jun-source-entries { margin: 0; padding: 0 .9rem; list-style: none; }
+.jun-source-entries > li { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .3rem 1rem; padding: .65rem 0; border-top: 1px solid var(--jun-line); overflow-wrap: anywhere; }
+.jun-source-citation { color: var(--jun-cyan); text-underline-offset: .18em; }
+.jun-source-records { display: flex; flex-wrap: wrap; gap: .25rem .55rem; font-size: .85rem; }
+.jun-source-records a { color: var(--jun-muted); text-underline-offset: .18em; }
+.jun-source-records a:hover { color: var(--jun-text); }
 .jun-method { display: grid; gap: .8rem; margin-top: 1.5rem; }
 .jun-method > div { padding: .8rem 0; border-top: 2px solid var(--jun-line); }
 .jun-method p { margin: .35rem 0 0; color: var(--jun-muted); }

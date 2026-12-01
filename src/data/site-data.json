@@ -310,6 +310,21 @@
       "lead": "A sourced history of Jumpstyle music and dance from the 1990s to 2026, covering Belgian clubs, online tutorials, international leagues and the later revivals."
     },
     {
+      "route": "/JUN/countries/",
+      "title": "Countries and territories",
+      "lead": "Browse national archives and see how many entries each place has in the Complete Archive. The research queue lists places still awaiting Jumpstyle evidence."
+    },
+    {
+      "route": "/JUN/key-figures/",
+      "title": "Key Figures",
+      "lead": "A community-curated index of dancers, artists and organizers across countries and generations."
+    },
+    {
+      "route": "/JUN/sources/",
+      "title": "Sources",
+      "lead": "Find the charts, press coverage, videos, archived forums and other sources cited in JUN’s Complete Archive."
+    },
+    {
       "route": "/JUN/standards/",
       "title": "Official JUN League Standards",
       "lead": "Explore the proposed Jumpstyle league framework, the four judging criteria and the interactive assessment calculator."

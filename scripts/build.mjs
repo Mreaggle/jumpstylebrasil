@@ -21,14 +21,19 @@ const globalTimeline = parseGlobalTimeline(globalTimelineMarkdown);
 const videoAsset = "assets/archive-media.css";
 const junRoute = "/JUN/";
 const junHistoryRoute = "/JUN/history/";
+const junCountriesRoute = "/JUN/countries/";
+const junFiguresRoute = "/JUN/key-figures/";
+const junSourcesRoute = "/JUN/sources/";
 const standardsRoute = "/JUN/standards/";
 const volunteersRoute = "/JUN/volunteers/";
 const junUrl = new URL(junRoute, siteData.site.url).href;
 const junHistoryUrl = new URL(junHistoryRoute, siteData.site.url).href;
 const junEditorialPolicyUrl = `${junData.repositoryUrl}/blob/main/docs/EDITORIAL_POLICY.md`;
+const junSourceRegistryUrl = `${junData.repositoryUrl}/blob/main/data/source-registry.json`;
 const standardsStyle = "assets/jun-standards.css";
 const assessmentScript = "assets/jun-assessment.js";
 const junModule = fs.readFileSync(path.join(root, "src/scripts/jun-search.js"), "utf8");
+const junIndexModule = fs.readFileSync(path.join(root, "src/scripts/jun-indexes.js"), "utf8");
 const junSearchCore = fs.readFileSync(path.join(root, "src/generated/jun-search.mjs"), "utf8");
 const originalContent = readJson("src/data/original-content.json");
 const assetVersion = crypto.createHash("sha256")
@@ -41,6 +46,7 @@ const assetVersion = crypto.createHash("sha256")
   .update(fs.readFileSync(path.join(root, "src/styles/credit.css")))
   .update(fs.readFileSync(path.join(root, "src/scripts/main.js")))
   .update(junModule)
+  .update(junIndexModule)
   .update(junSearchCore)
   .update(fs.readFileSync(path.join(root, "src/scripts/jun-assessment.js")))
   .digest("hex")
@@ -48,6 +54,11 @@ const assetVersion = crypto.createHash("sha256")
 const originalByPage = new Map(originalContent.pages.map((page) => [page.page, page]));
 const junCountries = new Map(junData.countries.map((country) => [country.code, country]));
 const countryCodes = new Set(junData.countries.map((country) => country.code));
+const junIndexPages = new Map([
+  [junCountriesRoute, renderJunCountries],
+  [junFiguresRoute, renderJunFigures],
+  [junSourcesRoute, renderJunSources]
+]);
 const junMediaBySource = new Map(Object.entries(junMedia.sources).map(([url, entry]) => [sourceKey(url), { ...entry, url }]));
 const junVideoBySource = new Map(Object.entries(junMedia.videos).map(([url, entry]) => [sourceKey(url), entry]));
 const junRecordMedia = new Map(globalTimeline.events.map(({ id, markdown }) => {
@@ -68,6 +79,7 @@ copyFile("src/styles/credit.css", "assets/credit.css");
 copyFile("src/scripts/main.js", "assets/main.js");
 copyFile("src/scripts/jun-assessment.js", assessmentScript);
 writeText(`assets/jun-search-${assetVersion}.js`, junModule.replace("./jun-search-core.mjs", `./jun-search-core-${assetVersion}.mjs`));
+writeText(`assets/jun-indexes-${assetVersion}.js`, junIndexModule.replace("./jun-search-core.mjs", `./jun-search-core-${assetVersion}.mjs`));
 writeText(`assets/jun-search-core-${assetVersion}.mjs`, junSearchCore);
 copyFile("width_200.png", "assets/jumper-logo.png");
 copyFile("fbs.png", "assets/fireborn-squad.png");
@@ -144,6 +156,12 @@ function renderPage(page) {
     return renderJunShell({
       title: `${page.title} | JUN`, description: page.lead, route: page.route,
       body: renderJunVolunteers()
+    });
+  }
+  if (junIndexPages.has(page.route)) {
+    return renderJunShell({
+      title: `${page.title} | JUN`, description: page.lead, route: page.route,
+      body: junIndexPages.get(page.route)(page)
     });
   }
   const isFbs = page.route === "/fireborn-squad/";
@@ -246,9 +264,9 @@ function renderJunShell({ title, description, route, body }) {
   const socialImage = new URL(isHistory ? `assets/archive/${historyImage.file}` : "assets/jun-logo.png", siteData.site.url).href;
   const sections = [
     ["Timeline", "#timeline", "timeline"],
-    ["Countries", "#nations", "globe"],
-    ["Key figures", "#figures", "users", "Figures"],
-    ["Sources", "#sources", "archive"],
+    ["Countries", junCountriesRoute, "globe"],
+    ["Key Figures", junFiguresRoute, "users", "Figures"],
+    ["Sources", junSourcesRoute, "archive"],
     ["Standards", standardsRoute, "trophy"],
     ["Volunteers", volunteersRoute, "heart"]
   ];
@@ -317,13 +335,14 @@ function renderJunShell({ title, description, route, body }) {
     <div class="footer-inner">
       <div class="footer-brand"><img src="${sitePath("assets/jun-logo.png")}" alt="" width="1080" height="1080"><strong>Jumpstyle United Nations</strong></div>
       <p>An open global archive built to preserve the culture, credit its people and give future generations a reliable place to begin.</p>
-      <div class="link-grid"><a class="button secondary" href="${sitePath(junHistoryRoute)}">Jumpstyle history</a><a class="button secondary external" href="${junData.repositoryUrl}" target="_blank" rel="noopener noreferrer">Open repository</a><a class="button secondary external" href="${junData.instagramUrl}" target="_blank" rel="noopener noreferrer">Instagram</a><a class="button secondary external" href="${junData.timelineUrl}" target="_blank" rel="noopener noreferrer">Timeline source</a><a class="button secondary" href="${sitePath()}">Jumpstyle Brasil</a></div>
+      <div class="link-grid"><a class="button secondary" href="${sitePath(junHistoryRoute)}">Jumpstyle history</a><a class="button secondary"${isArchive ? ' id="sources" data-jun-section-link' : ""} href="${sitePath(junSourcesRoute)}">Sources</a><a class="button secondary external" href="${junData.repositoryUrl}" target="_blank" rel="noopener noreferrer">Open repository</a><a class="button secondary external" href="${junData.instagramUrl}" target="_blank" rel="noopener noreferrer">Instagram</a><a class="button secondary external" href="${junData.timelineUrl}" target="_blank" rel="noopener noreferrer">Timeline source</a><a class="button secondary" href="${sitePath()}">Jumpstyle Brasil</a></div>
     </div>
   </footer>
   ${renderCredit("en")}
   <script src="${sitePath("assets/main.js")}?v=${assetVersion}" defer></script>
   ${isStandards ? `<script type="module" src="${sitePath(assessmentScript)}?v=${assetVersion}"></script>` : ""}
   ${isArchive ? `<script type="module" src="${sitePath(`assets/jun-search-${assetVersion}.js`)}"></script>` : ""}
+  ${route === junCountriesRoute || route === junFiguresRoute ? `<script type="module" src="${sitePath(`assets/jun-indexes-${assetVersion}.js`)}"></script>` : ""}
 </body>
 </html>`;
 }
@@ -442,7 +461,7 @@ function renderHome() {
       <div class="home-museum-links">
         <a class="button" href="${sitePath("/JUN/")}">Abrir museu global</a>
         <a href="${sitePath("/JUN/#timeline")}">Timeline global</a>
-        <a href="${sitePath("/JUN/#figures")}">Figuras históricas</a>
+          <a href="${sitePath(junFiguresRoute)}">Figuras históricas</a>
       </div>
     </div>
   </div>
@@ -662,8 +681,8 @@ function renderJunHero() {
     <ul class="jun-overview" aria-label="Archive at a glance">
       <li><strong>${startYear}–${endYear}</strong><span>Jumpstyle chronology</span></li>
       <li><a href="#complete-archive"><strong>${globalTimeline.events.length}</strong><span>Timeline records</span></a></li>
-      <li><a href="#nations"><strong>${junData.countries.length}</strong><span>Countries and territories</span></a></li>
-      <li><a href="#figures"><strong>${junData.figures.length}</strong><span>Key figures</span></a></li>
+      <li><a id="nations" data-jun-section-link href="${sitePath(junCountriesRoute)}"><strong>${junData.countries.length}</strong><span>Countries and territories</span></a></li>
+      <li><a id="figures" data-jun-section-link href="${sitePath(junFiguresRoute)}"><strong>${junData.figures.length}</strong><span>Key Figures</span></a></li>
     </ul>
   </div>
 </section>`;
@@ -679,18 +698,6 @@ function junEraForYear(year) {
 
 function renderJun() {
   const countryOptions = junData.countries.map(({ code, name }) => `<option value="${code}">${flagEmoji(code)} ${escapeHtml(name)}</option>`).join("");
-  const recordCounts = new Map();
-  for (const { id, year } of globalTimeline.events) {
-    const contextual = junEraForYear(Number(year)) === "context";
-    for (const code of junResearch.recordCountries[id]) {
-      const count = recordCounts.get(code) ?? { total: 0, context: 0 };
-      count.total += 1;
-      if (contextual) count.context += 1;
-      recordCounts.set(code, count);
-    }
-  }
-  const documented = junData.countries.filter(({ code }) => junResearch.countryStatus[code] === "research-in-progress");
-  const pending = junData.countries.filter(({ code }) => junResearch.countryStatus[code] !== "research-in-progress");
   const reviewed = new Intl.DateTimeFormat("en", { month: "long", year: "numeric", timeZone: "UTC" }).format(new Date(junResearch.reviewedThrough));
   return `<section class="jun-section jun-timeline-section" id="timeline">
   <div class="section-inner">
@@ -714,7 +721,7 @@ function renderJun() {
     </form>
     <div class="jun-view-tabs" role="tablist" aria-label="Global Timeline views">
       <button type="button" role="tab" id="jun-curated-tab" aria-selected="true" aria-controls="jun-curated-timeline" data-jun-view="curated">Exhibition <small>${junData.timeline.length} highlights</small></button>
-      <button type="button" role="tab" id="jun-complete-tab" aria-selected="false" aria-controls="complete-archive" data-jun-view="complete" tabindex="-1">Complete record <small>${globalTimeline.events.length} records</small></button>
+      <button type="button" role="tab" id="jun-complete-tab" aria-selected="false" aria-controls="complete-archive" data-jun-view="complete" tabindex="-1">Complete Archive <small>${globalTimeline.events.length} records</small></button>
     </div>
     <p class="jun-search-status" role="status" data-jun-count>${junData.timeline.length} highlights in the exhibition</p>
     <div class="jun-best-matches" data-jun-best hidden><h3>Best matches</h3><ul></ul></div>
@@ -727,9 +734,25 @@ function renderJun() {
     </div>
   </div>
 </section>
-<section class="jun-section jun-nations-section" id="nations">
+<section class="jun-final"><div class="section-inner"><h2>Help document your scene</h2><p>Share public sources, local knowledge and corrections with the archive.</p><a class="jun-button" href="${junData.repositoryUrl}/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener noreferrer">Contribute on GitHub <span aria-hidden="true">↗</span></a></div></section>`;
+}
+
+function renderJunCountries({ title, lead }) {
+  const recordCounts = new Map();
+  for (const { id, year } of globalTimeline.events) {
+    const contextual = junEraForYear(Number(year)) === "context";
+    for (const code of junResearch.recordCountries[id]) {
+      const count = recordCounts.get(code) ?? { total: 0, context: 0 };
+      count.total += 1;
+      if (contextual) count.context += 1;
+      recordCounts.set(code, count);
+    }
+  }
+  const documented = junData.countries.filter(({ code }) => junResearch.countryStatus[code] === "research-in-progress");
+  const pending = junData.countries.filter(({ code }) => junResearch.countryStatus[code] !== "research-in-progress");
+  return `<section class="jun-section jun-nations-section" id="nations">
   <div class="section-inner">
-    <header class="jun-section-heading"><div><p class="jun-section-code">Countries and territories</p><h2>Explore the national archives</h2></div><p>Counts show entries in the complete timeline. The research queue lists places still awaiting Jumpstyle evidence.</p></header>
+    <header class="jun-section-heading"><h1>${escapeHtml(title)}</h1><p>${escapeHtml(lead)}</p></header>
     <div class="jun-index-search jun-country-tools">
       <div><label for="jun-nation-query">Find a country or territory</label><input id="jun-nation-query" type="search" data-jun-nation-search placeholder="Name or country code" autocomplete="off"></div>
       <div><label for="jun-nation-filter">Documentation status</label><select id="jun-nation-filter" data-jun-nation-filter><option value="all">All</option><option value="documented">Documented</option><option value="pending">Undocumented</option></select></div>
@@ -742,29 +765,68 @@ function renderJun() {
     </details>
     <p class="jun-empty" data-jun-nation-empty hidden>No countries or territories match these filters.</p>
   </div>
-</section>
-<section class="jun-section jun-figures-section" id="figures">
+</section>`;
+}
+
+function renderJunFigures({ title, lead }) {
+  return `<section class="jun-section jun-figures-section" id="figures">
   <div class="section-inner">
-    <header class="jun-section-heading"><div><p class="jun-section-code">Key figures worldwide</p><h2>The people who shaped Jumpstyle</h2></div><p>A community-curated index of dancers, artists and organizers across countries and generations.</p></header>
+    <header class="jun-section-heading"><h1>${escapeHtml(title)}</h1><p>${escapeHtml(lead)}</p></header>
     <div class="jun-index-search"><label for="jun-figure-query">Find a person or project</label><input id="jun-figure-query" type="search" data-jun-figure-search placeholder="Name, alias, country or era" autocomplete="off"><p role="status" data-jun-figure-count>${junData.figures.length} figures</p></div>
     <div class="jun-figure-grid">${junData.figures.map(renderJunFigure).join("")}</div>
     <p class="jun-empty" data-jun-figure-empty hidden>No figures match this search.</p>
     <a class="jun-text-link jun-section-link" href="${junData.figuresUrl}" target="_blank" rel="noopener noreferrer">Open the Key Figures dataset <span aria-hidden="true">↗</span></a>
   </div>
-</section>
-<section class="jun-section jun-sources-section" id="sources">
+</section>`;
+}
+
+function renderJunSources({ title, lead }) {
+  const sources = new Map();
+  const citedRecords = new Set();
+  for (const event of globalTimeline.events) {
+    for (const { url, text } of junRecordCitations(event)) {
+      const href = timelineHref(url);
+      const source = sources.get(href) ?? { text, records: new Set() };
+      source.records.add(event.id);
+      sources.set(href, source);
+      citedRecords.add(event.id);
+    }
+  }
+  const domains = new Map();
+  for (const [href, source] of sources) {
+    const hostname = sourceHost(href);
+    const domain = hostname === "youtu.be" ? "youtube.com" : hostname;
+    if (!domains.has(domain)) domains.set(domain, []);
+    domains.get(domain).push({ href, ...source });
+  }
+  return `<section class="jun-section jun-sources-section" id="sources">
   <div class="section-inner">
-    <header class="jun-section-heading"><div><p class="jun-section-code">Sources</p><h2>Follow the evidence</h2></div><p>Charts, press, videos and archived forums help date events and trace how the dance developed.</p></header>
-    <ul class="jun-source-list">${junData.sourceTypes.map((source) => `<li><a href="${source.url}" target="_blank" rel="noopener noreferrer"><strong>${escapeHtml(source.label)}</strong><small>${escapeHtml(source.type)} · ${renderLocale(source.locale)}</small><span aria-hidden="true">↗</span></a></li>`).join("")}</ul>
+    <header class="jun-section-heading"><h1>${escapeHtml(title)}</h1><p>${escapeHtml(lead)}</p></header>
+    <div class="jun-actions">
+      <a class="jun-text-link" href="${junEditorialPolicyUrl}" target="_blank" rel="noopener noreferrer">Read the evidence policy <span aria-hidden="true">↗</span></a>
+      <a class="jun-text-link" href="${junSourceRegistryUrl}" target="_blank" rel="noopener noreferrer">Open the public source registry <span aria-hidden="true">↗</span></a>
+    </div>
+    <details class="jun-source-domain jun-source-selection"><summary>Selected references</summary>
+      <ul class="jun-source-list">${junData.sourceTypes.map((source) => `<li><a href="${escapeHtml(source.url)}" target="_blank" rel="noopener noreferrer"><strong>${escapeHtml(source.label)}</strong><small>${escapeHtml(source.type)} · ${renderLocale(source.locale)}</small><span aria-hidden="true">↗</span></a></li>`).join("")}</ul>
+    </details>
+    <h2>Cited in the Complete Archive</h2>
+    <p>${sources.size} distinct links across ${citedRecords.size} records. Open a domain to see its sources and the records that cite them.</p>
+    <div class="jun-cited-sources">
+      ${[...domains].sort(([a], [b]) => a.localeCompare(b, "en")).map(([domain, entries]) => `<details class="jun-source-domain">
+        <summary>${escapeHtml(domain)} <small>${entries.length} ${entries.length === 1 ? "link" : "links"}</small></summary>
+        <ul class="jun-source-entries">${entries.map(({ href, text, records }) => `<li>
+          <a class="jun-source-citation" href="${escapeHtml(href)}" target="_blank" rel="noopener noreferrer">${escapeHtml(text)} <span aria-hidden="true">↗</span></a>
+          <div class="jun-source-records">${[...records].map((id) => `<a href="${sitePath(junRecordPath(id))}" aria-label="Open archive record ${id}">#${id}</a>`).join("")}</div>
+        </li>`).join("")}</ul>
+      </details>`).join("")}
+    </div>
     <div class="jun-method">
       <div><strong>Event date</strong><p>Use the date stated in the source for the event itself.</p></div>
       <div><strong>Upload date</strong><p>Label the publication date when the event date is missing.</p></div>
       <div><strong>Archived pages</strong><p>A capture establishes when the page was available.</p></div>
     </div>
-  <a class="jun-text-link jun-section-link" href="${junEditorialPolicyUrl}" target="_blank" rel="noopener noreferrer">Read the evidence policy <span aria-hidden="true">↗</span></a>
   </div>
-</section>
-<section class="jun-final"><div class="section-inner"><h2>Help document your scene</h2><p>Share public sources, local knowledge and corrections with the archive.</p><a class="jun-button" href="${junData.repositoryUrl}/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener noreferrer">Contribute on GitHub <span aria-hidden="true">↗</span></a></div></section>`;
+</section>`;
 }
 
 function renderJunChapter(era) {
@@ -811,15 +873,19 @@ function renderJunFullYear(year, anchoredYears) {
   </details>`;
 }
 
-function renderJunFullRecord(event) {
+function junRecordCitations(event) {
   const links = [...markdownLinks(event.markdown)];
+  const supplemental = (junMedia.records[event.id] ?? []).filter((url) => !links.some((link) => sourceKey(link.url) === sourceKey(url)));
+  return [...links, ...supplemental.map((url) => ({ url, text: sourceHost(url) }))];
+}
+
+function renderJunFullRecord(event) {
+  const citations = junRecordCitations(event);
   const text = timelineText(event.markdown);
   const countries = junResearch.recordCountries[event.id];
   if (!countries) throw new Error(`Missing country assignments for record ${event.id}`);
   const codes = countries.length ? countries : ["GLOBAL"];
   const media = junRecordMedia.get(event.id);
-  const supplemental = (junMedia.records[event.id] ?? []).filter((url) => !links.some((link) => sourceKey(link.url) === sourceKey(url)));
-  const citations = [...links, ...supplemental.map((url) => ({ url, text: sourceHost(url) }))];
   const linked = citations.some(({ url }) => /^https?:\/\//.test(url));
   const title = text.split(/(?<=[.!?])\s/)[0];
   return `<li class="jun-full-record" id="jun-record-${event.id}" ${junSearchAttributes("complete", { title, text, date: event.month, year: event.year, end: event.end, era: junEraForYear(Number(event.year)), codes, links: citations, linked, hasMedia: media.images.length + media.videos.length > 0 })}>
@@ -997,7 +1063,7 @@ function renderJunCountryRecordCount({ total = 0, context = 0 } = {}) {
 function renderJunCountry(country, count) {
   const flag = flagEmoji(country.code);
   return `<article class="jun-country" data-jun-nation="${country.code}" data-jun-nation-status="documented" data-jun-nation-searchable="${escapeHtml(countrySearchNames(country.code, country.name))}">
-    <header><h3><span aria-hidden="true">${flag}</span> ${escapeHtml(country.name)}</h3>${renderJunCountryRecordCount(count)}</header>
+    <header><h2><span aria-hidden="true">${flag}</span> ${escapeHtml(country.name)}</h2>${renderJunCountryRecordCount(count)}</header>
     <p>${escapeHtml(country.focus)}</p>
     ${country.figures !== "Research pending." ? `<dl><dt>${escapeHtml(country.figuresLabel || "Key figures")}</dt><dd>${escapeHtml(country.figures)}</dd></dl>` : ""}
     <a class="jun-text-link" href="${escapeHtml(country.archive)}" target="_blank" rel="noopener noreferrer">Open ${escapeHtml(country.name)} archive <span aria-hidden="true">↗</span></a>
@@ -1022,7 +1088,7 @@ function renderJunFigure(figure) {
   const fields = [figure.name, countrySearchNames(figure.code, figure.country), figure.era, figure.note];
   return `<article class="jun-figure" data-jun-figure-searchable="${escapeHtml(JSON.stringify(fields))}">
     <p class="jun-record-meta"><span>${flagsForCodes(figure.code)} ${escapeHtml(figure.country)}</span><span>${escapeHtml(figure.era)}</span></p>
-    <h3>${escapeHtml(figure.name)}</h3><p>${escapeHtml(figure.note)}</p>
+    <h2>${escapeHtml(figure.name)}</h2><p>${escapeHtml(figure.note)}</p>
     <a class="jun-text-link" href="${escapeHtml(figure.url)}" target="_blank" rel="noopener noreferrer">Open source <span aria-hidden="true">↗</span></a>
   </article>`;
 }
@@ -1294,6 +1360,7 @@ function renderLlmsIndex() {
 - [Jumpstyle history](${junHistoryUrl}): English article with sources and editorial notes.
 - [Jumpstyle history (Markdown)](${junUrl}history.md): Text edition of the same article.
 - [Jumpstyle Archive & Timeline](${junUrl}): The global collection of music, dance, meetings and leagues.
+- [Jumpstyle archive sources](${new URL(junSourcesRoute, siteData.site.url).href}): Source links and the records that cite them.
 - [JUN archive guide](${junUrl}llms.txt): Record citation and evidence guidance.
 - [História do Jumpstyle](${new URL("historia/", siteData.site.url).href}): Portuguese article with a section on the Brazilian scene.
 
@@ -1326,10 +1393,11 @@ ${junHistory.editorialNotes.join("\n\n")}
 
 ## National archives and research
 
-- [Countries and territories](${junUrl}#nations): Documented local archives and entries awaiting evidence.
-- [Key figures](${junUrl}#figures): A community-curated index of dancers, artists and organizers.
+- [Countries and territories](${new URL(junCountriesRoute, siteData.site.url).href}): Documented local archives and entries awaiting evidence.
+- [Key Figures](${new URL(junFiguresRoute, siteData.site.url).href}): A community-curated index of dancers, artists and organizers.
+- [Sources](${new URL(junSourcesRoute, siteData.site.url).href}): Source links and the records that cite them.
 - [Editorial and evidence policy](${junEditorialPolicyUrl}): Evidence statuses, date rules and source handling.
-- [Public source registry](${junData.repositoryUrl}/blob/main/data/source-registry.json): Source metadata and evidence assessments.
+- [Public source registry](${junSourceRegistryUrl}): Source metadata and evidence assessments.
 - [Research status](${junData.repositoryUrl}/blob/main/docs/RESEARCH_STATUS.md): Completed investigations and remaining gaps.
 `;
 }
@@ -1394,7 +1462,7 @@ function jsonLd(route) {
       citation: junHistory.sections.flatMap(({ sources }) => sources.map(({ url }) => url).filter(Boolean))
     };
   }
-  if (route === standardsRoute || route === volunteersRoute) {
+  if (route === standardsRoute || route === volunteersRoute || junIndexPages.has(route)) {
     const page = siteData.pages.find((page) => page.route === route);
     return {
       "@context": "https://schema.org",
