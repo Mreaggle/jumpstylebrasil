@@ -1,5 +1,23 @@
 {
   "sources": {
+    "https://mitxelcode.bandcamp.com/album/d-as-meses-a-os": {
+      "image": {
+        "url": "https://f4.bcbits.com/img/a2538447144_5.jpg",
+        "caption": "Cover of Días Meses Años by Mitxel Code.",
+        "credit": "Mitxel Code / Bandcamp",
+        "width": 700,
+        "height": 700
+      }
+    },
+    "https://www.rollingstone.co.uk/music/news/rosalia-bjork-berghain-performance-brit-awards-2026-exclusive-photo-gallery-59152/": {
+      "image": {
+        "url": "https://www.rollingstone.co.uk/wp-content/uploads/sites/2/2026/03/BRITs26_AaronParsonsPhotography10_mediumres_11-1024x683.jpg",
+        "caption": "Rosalía and the dancers during Berghain at the 2026 BRIT Awards.",
+        "credit": "Aaron Parsons / Rolling Stone UK",
+        "width": 1024,
+        "height": 683
+      }
+    },
     "https://www.mixcloud.com/myotis/hardfall-contest-20-myotis/": {
       "image": {
         "url": "https://thumbnailer.mixcloud.com/unsafe/600x600/extaudio/d/e/9/9/e12c-899f-45a2-8b62-4c27d8b083eb",

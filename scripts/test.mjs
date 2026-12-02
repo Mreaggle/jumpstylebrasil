@@ -149,6 +149,8 @@ for (const [id, video] of [["019", "/embed/iO1oLIOS-kY"], ["087", "video=x5utfv"
 const single = renderedJunRecords.get("249");
 if (!single?.includes("Jumpstyle Never Dies, single cover") || !single.includes("/embed/AxL1BJcTx00") || !single.includes("Show image")) errors.push("Capa do single deve acompanhar o clipe no registro JUN 249");
 if (!renderedJunRecords.get("290")?.includes("Jumpstyle Revolution, EP cover")) errors.push("Capa do EP ausente no registro completo JUN 290");
+const britAwards = renderedJunRecords.get("460");
+if (!britAwards?.includes("/embed/7fyufPkXLbs?rel=0&amp;start=206") || !britAwards.includes("7fyufPkXLbs&amp;t=206s")) errors.push("Registro JUN 460 deve preservar o início do trecho aos 206 segundos");
 if ([...renderedJunRecords.values()].some((record) => record.includes("data-jun-media open"))) errors.push("Mídia do registro completo deve iniciar recolhida");
 for (const event of fullTimelineEvents) {
   const videos = [...markdownLinks(event.markdown)].map(({ url }) => youtubeId(url)).filter((id) => Object.hasOwn(junResearch.videos, id));

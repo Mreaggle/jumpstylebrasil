@@ -965,9 +965,11 @@ function junVideo(url) {
   const entry = junVideoBySource.get(sourceKey(url)) ?? junResearch.videos[id];
   if (!entry) return undefined;
   if (id) {
-    const source = youtubeUrl(id);
+    const start = new URL(url).searchParams.get("t")?.match(/^(\d+)s?$/)?.[1];
+    const source = start ? `${youtubeUrl(id)}&t=${start}s` : youtubeUrl(id);
+    const embed = `https://www.youtube-nocookie.com/embed/${id}?rel=0${start ? `&start=${start}` : ""}`;
     return {
-      ...entry, source, embed: `https://www.youtube-nocookie.com/embed/${id}?rel=0`,
+      ...entry, source, embed,
       poster: entry.poster ?? { url: `https://i.ytimg.com/vi/${id}/hqdefault.jpg`, width: 480, height: 360 },
     };
   }

@@ -25,7 +25,7 @@
     "BE": "research-in-progress",
     "BZ": "research-needed",
     "BJ": "research-needed",
-    "BM": "research-needed",
+    "BM": "research-in-progress",
     "BT": "research-needed",
     "BO": "research-needed",
     "BQ": "research-needed",
@@ -57,7 +57,7 @@
     "CR": "research-in-progress",
     "CI": "research-needed",
     "HR": "research-in-progress",
-    "CU": "research-needed",
+    "CU": "research-in-progress",
     "CW": "research-in-progress",
     "CY": "research-needed",
     "CZ": "research-in-progress",
@@ -175,7 +175,7 @@
     "PS": "research-needed",
     "PA": "research-in-progress",
     "PG": "research-needed",
-    "PY": "research-needed",
+    "PY": "research-in-progress",
     "PE": "research-in-progress",
     "PH": "research-needed",
     "PN": "research-needed",
@@ -1364,6 +1364,32 @@
     "452": [
       "ME"
     ],
+    "453": [
+      "BM"
+    ],
+    "454": [
+      "BM"
+    ],
+    "455": [
+      "BM"
+    ],
+    "456": [
+      "PY"
+    ],
+    "457": [
+      "AR",
+      "PY"
+    ],
+    "458": [
+      "PY"
+    ],
+    "459": [
+      "CU"
+    ],
+    "460": [
+      "GB",
+      "FR"
+    ],
     "001": [
       "JM"
     ],
@@ -1795,6 +1821,10 @@
       "title": "WSJL | SheVa | Group 16 | JUMPSTYLERS.RU",
       "channel": "SHEVA_OSB"
     },
+    "7fyufPkXLbs": {
+      "title": "ROSALÍA - Berghain (Live at The BRIT Awards 2026) ft. Björk",
+      "channel": "RosaliaVEVO"
+    },
     "7z_wJQj0cZg": {
       "title": "Back In Time Meeting [ Part 1! ]",
       "channel": "jumpchicky"
@@ -1814,6 +1844,10 @@
     "9gTjXN5_HK0": {
       "title": "Jumpstyle newbie Suriname",
       "channel": "asersaoed"
+    },
+    "9jms_pn5Rjc": {
+      "title": "Jumpstyle paraguay 2020 hardjump",
+      "channel": "Andrea Alvarez"
     },
     "ActgFfFkSbM": {
       "title": "NATTE VISSTICK 4 THE PEOPLE Pt. 1 (DJ SET)",
@@ -1939,6 +1973,10 @@
       "title": "Duo Jumpstyle - Belgian-Jumpstyle.com",
       "channel": "Pierre-Yves Orban"
     },
+    "Ih6AH9qFt4E": {
+      "title": "Random Jump | BDAHJ | | Craiz |",
+      "channel": "BDA Stylerz"
+    },
     "Intj8PORYag": {
       "title": "First Russian Jumpstyle League |Final| Freestyle | K4^Jumpen vs Lonely Hawk",
       "channel": "Kodo4Jumpen"
@@ -1966,6 +2004,10 @@
     "LSKT0JVTRHo": {
       "title": "***jumpstyle this Ireland Duo***",
       "channel": "jebusisere"
+    },
+    "LroMbVcR3yY": {
+      "title": "JUMPSTYLE VS FREESTEP 2023 | 🇦🇷Argentina vs Paraguay🇵🇾 | Online Battles | IxBaLanKeR vs Huge Bass 🦿🔥",
+      "channel": "The_IxBaLanK3R "
     },
     "M0Bq6WZTwrE": {
       "title": "JUMPSTYLE IS MY STYLE - 10/08/2024 @ COMPLEXE CAP'TAIN",
@@ -2039,9 +2081,17 @@
       "title": "Patrick Jumpen: Jumpstyle How-To Tutorial in English (Part 1)",
       "channel": "Lower East Side Records"
     },
+    "Qn_r8ToNvjc": {
+      "title": "Melbourne shuffle 2020 paraguay",
+      "channel": "Andrea Alvarez"
+    },
     "R8cVa2u4REk": {
       "title": "GreG vs Davids | | FINAL | | Jumpstylers.ru | Winner of Russian Jumpstyle League 2010-2011!!!",
       "channel": "AD_just_me"
+    },
+    "RDKodxA73Pk": {
+      "title": "3 Types of Hardstyle🕷🕸 #dance #cuba #hardstyle #dancetutorial",
+      "channel": "Wasup Alex🕷🕸"
     },
     "RVykgyaZ6FQ": {
       "title": "✖ 1er JumpMeeting Bogotá @ tracklist at 500 views =)  ✖",
@@ -2279,6 +2329,10 @@
       "title": "Mr. Polska, Ski Aggu, Natte Visstick - Spring (Official Video)",
       "channel": "aggu31"
     },
+    "fpS7EbLzgwo": {
+      "title": "Angerfist ft miss k8 - impact [melbourne shuffle,jumpstyle,skank]",
+      "channel": "Andrea Alvarez"
+    },
     "gP6i6Yf3nBo": {
       "title": "JUMPSTYLE CHILE MEET BAQUEDANO 2026!!!",
       "channel": "Jumper Piwie"
@@ -2366,6 +2420,10 @@
     "m4QiSVwFKEM": {
       "title": "5º encontro de Jumpstyle e Melbourne Shuffle Brasilia",
       "channel": "kqtu"
+    },
+    "mYmxkJm9byw": {
+      "title": "TRYOUT for JumpTek | LleelZz | Bermuda",
+      "channel": "BDA Stylerz"
     },
     "m_IUdeG5OgI": {
       "title": "www.JumpingBitches :: JumpTutorial Made By JumpingJob",
@@ -2463,6 +2521,10 @@
       "title": "Ukrainian JUMPSTYLE LEAGUE || FreeStyle || 1/2 final || JumpingSport vs Kykysia",
       "channel": "JumpingSporT"
     },
+    "swQ4n_m2xpo": {
+      "title": "BDA Hardjumperz 2012 Day 1",
+      "channel": "BDA Stylerz"
+    },
     "tXq1O-RtMqs": {
       "title": "Olympikus - Jump Style Brasil",
       "channel": "Guilherme Vieira"
@@ -2530,6 +2592,10 @@
     "xA0x0D6O1sU": {
       "title": "LOS ANGELES JUMPSTYLE COMPETITION 2015 !!!",
       "channel": "Travsz"
+    },
+    "xFnqscTn21Y": {
+      "title": "JumpStars | LleelZz & Smyles | BDA-S",
+      "channel": "BDA Stylerz"
     },
     "xQIGg9rXsb0": {
       "title": "RUSSIAN JUMPSTYLE (HARDJUMP)",
