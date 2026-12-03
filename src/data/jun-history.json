@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-01",
+  "updated": "2026-12-03",
   "intro": "Jumpstyle is a style of dance and a genre of electronic music. The music took shape in Belgian clubs and record labels in the 1990s. The dance, also called jumpen in Dutch, uses hops, kicks and changes of support timed to the beat. Tutorials and chart hits brought it to a wider audience in the 2000s. From there, clubs, local dance crews, online leagues and theatre companies carried the music and the steps into new settings.",
   "sections": [
     {
@@ -8,8 +8,12 @@
       "paragraphs": [
         "Belgian and Dutch clubs shared records across techno, trance and hardcore in the early 1990s. The JUN chronology places Speedy J's *Pull Over* (1991) and Rotterdam Termination Source's *Poing* (1992) among the musical antecedents of Jump. *Poing* reached number two on the Dutch Top 40. In Belgium, the Bonzai Jumps catalogue documents a dedicated imprint by the mid-1990s.",
         "Jumper Records dates its first release, Da Rick's *Attention*, to 1997. The single reached number 12 on the Flemish chart in 1998, and *Bill & Monica* reached number nine that year. Da Boy Tommy's *Halloween* spent three weeks at number one in 1999. In a 2008 interview with Nadia Van Campenhout, Da Rick recalled that a collaborator suggested the label's name after seeing a Citroën Jumper at a traffic light. The name also suited the bounce of their records.",
-        "Community accounts place early *skiën*, a ski-like action, at Cherry Moon in Lokeren. Da Rick described dancers exchanging movements from Belgian *skiën* and Dutch hardcore *hakken* at parties in the mid-1990s. His recollection documents the exchange across dance floors. The date and authorship of the first Jump steps remain open."
+        "Community accounts place early *skiën*, a ski-like action, at Cherry Moon in Lokeren. Da Rick described dancers exchanging movements from Belgian *skiën* and Dutch hardcore *hakken* at parties in the mid-1990s. The date and authorship of the first Jump steps remain open. Anthony Leclercq demonstrates the Cherry Moon steps in a later video published in 2015. A promotional VHS attributed to the club in 1999 preserves footage of the crowded dance floor."
       ],
+      "video": {
+        "id": "OzDRDtBvGfE",
+        "caption": "Anthony Leclercq demonstrates the Cherry Moon style in a video published in 2015."
+      },
       "sources": [
         { "label": "Speedy J's catalogue for Pull Over", "url": "https://speedyj.bandcamp.com/album/pull-over", "record": "010" },
         { "label": "Dutch Top 40 chart history for Poing", "url": "https://www.top40.nl/top40-artiesten/rotterdam-termination-source", "record": "013" },
@@ -19,7 +23,9 @@
         { "label": "Ultratop chart history for Bill & Monica", "url": "https://www.ultratop.be/nl/song/5740c/Da-Rick-Bill-%26-Monica", "record": "275" },
         { "label": "Ultratop singles chart, 13 November 1999", "url": "https://www.ultratop.be/nl/ultratop50/1999/19991113", "record": "033" },
         { "label": "Da Rick on the name Jumper Records", "url": "https://vi.be/files/research/2008_BA_Nadia_Van_Campenhout.pdf#page=31" },
-        { "label": "Da Rick on skiën and hakken", "url": "https://vi.be/files/research/2008_BA_Nadia_Van_Campenhout.pdf#page=39", "record": "025" }
+        { "label": "Da Rick on skiën and hakken", "url": "https://vi.be/files/research/2008_BA_Nadia_Van_Campenhout.pdf#page=39", "record": "025" },
+        { "label": "Cherry Moon promotional VHS and club recordings", "url": "https://www.youtube.com/playlist?list=PLfET32h3sklJ72Kb18xpKnfmu07wO3Xvf", "record": "469" },
+        { "label": "Anthony Leclercq's demonstration", "url": "https://www.youtube.com/watch?v=OzDRDtBvGfE&t=6s", "record": "470" }
       ]
     },
     {
@@ -49,7 +55,8 @@
       "title": "Online tutorials and the pop breakthrough, 2005–2008",
       "paragraphs": [
         "Playground footage from Lokeren in 2005 shows steps familiar from the Belgian clubs being danced outside them. JumpingJob's early YouTube tutorial and Dion Teurlings' clips gave viewers sequences they could practise at home. By January 2007, a Dutch Google Video chart published by Bright listed two videos by Patrick Pereira and Dion under the Patrick Jumpen name. The English-language lesson posted that November taught basic moves, and a second lesson followed in early 2008 with more advanced steps.",
-        "EenVandaag covered the Dutch jumpen craze in March 2007. Jeckyll & Hyde's *Freefall* reached number one on the Dutch Top 40, while Patrick Jumpen's *Holiday* peaked at number five. Patrick and Dion also taught the dance on the DVD *Jumpen Doe Je Zo!* and were on the bill at Herfstpop in Rijswijk. VPRO reported more than 14,000 attendees across the festival, where Patrick Jumpen opened with a contest and Jeckyll & Hyde also performed.",
+        "In March 2007, NOS Journaal reported on the Dutch jumpen craze spreading from West Brabant and linked to the LEGO dance video for Jeckyll & Hyde's *Frozen Flame*. EenVandaag covered the dance that same week. Jeckyll & Hyde's *Freefall* reached number one on the Dutch Top 40, while Patrick Jumpen's *Holiday* peaked at number five. Patrick and Dion also taught the dance on the DVD *Jumpen Doe Je Zo!* and were on the bill at Herfstpop in Rijswijk. VPRO reported more than 14,000 attendees across the festival, where Patrick Jumpen opened with a contest and Jeckyll & Hyde also performed.",
+        "Young dancers described learning from one another and from videos. In March 2007, VPRO’s 3voor12 reported that Jesse and Rick had started learning from shared clips the previous October. An archival television excerpt shared by Studio Brussel shows Nayim Adriaenssen explaining how he follows the beat and Glenn Hayen describing how they try new moves together. Studio Brussel recalls *Freefall* being shared over Bluetooth in schoolyards.",
         "At Highstreet in Hoogstraten, Van Campenhout observed an under-16 contest with about 70 participants and a Patrick Jumpen duet demonstration in November 2007. In Berlin the next month, dancers filmed a public meeting. Footage on Patrick Jumpen's channel also documents the dance at MIDEM in Cannes in January 2008. In May, Scooter's *Jumping All Over the World* reached number one on the UK Albums Chart."
       ],
       "video": {
@@ -62,7 +69,10 @@
         { "label": "Bright on Patrick and Dion's Google Video entries", "url": "https://www.bright.nl/nieuws/1117151/nederlanders-scoren-op-google-video-met-jumpen.html", "record": "410" },
         { "label": "English tutorial, November 2007 upload", "url": "https://www.dailymotion.com/video/x3eibv", "record": "411" },
         { "label": "English tutorial, second lesson", "url": "https://www.youtube.com/watch?v=EDAVZlGmj_8", "record": "413" },
+        { "label": "NOS Journaal report, 11 March 2007", "url": "https://web.archive.org/web/20070317034939/http://www.nos.nl/nosjournaal/artikelen/2007/3/11/110307_jumpen.html", "record": "471" },
         { "label": "EenVandaag report, 14 March 2007", "url": "https://eenvandaag.avrotros.nl/artikelen/jump-31815", "record": "277" },
+        { "label": "VPRO’s 3voor12 on the young dancers Jesse and Rick", "url": "https://3voor12.vpro.nl/lokaal/utrecht/artikelen/overzicht/2007/maart/utracks-musical-the-utrecht-story-en-jumpin-radio.html", "record": "070" },
+        { "label": "Studio Brussel's television excerpt with dancers", "url": "https://www.instagram.com/reel/Deg3TPrRaYl/", "record": "472" },
         { "label": "Dutch Top 40 on Freefall and the jumpen craze", "url": "https://www.top40.nl/nieuws-nieuws-back-to-the-zeros-wat-was-hot", "record": "069" },
         { "label": "Dutch Top 40 chart history for Holiday", "url": "https://www.top40.nl/patrick-jumpen/patrick-jumpen-holiday-7706", "record": "078" },
         { "label": "Distributor report on Jumpen Doe Je Zo!", "url": "https://www.entertainmentbusiness.nl/muziek/house-of-knowledge-levert-40-000-jump-dvds-uit/", "record": "081" },

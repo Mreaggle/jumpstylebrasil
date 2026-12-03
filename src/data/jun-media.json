@@ -1,5 +1,14 @@
 {
   "sources": {
+    "https://vlaanderenvroeger.be/discotheken/cherry-moon.html#o95": {
+      "image": {
+        "url": "https://wms.ngi.be/orthophotos_1990s/service?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=orthophoto_1995,orthophoto_1997,orthophoto_1998,orthophoto_1999&STYLES=&CRS=EPSG:3857&BBOX=439455.1,6641147.7,440251.6,6641944.1&WIDTH=900&HEIGHT=900&FORMAT=image/png",
+        "caption": "The Cherry Moon site on the Gentse Steenweg in Lokeren, in aerial imagery from 1995–1999.",
+        "credit": "Belgian National Geographic Institute / Vlaanderen Vroeger",
+        "width": 900,
+        "height": 900
+      }
+    },
     "https://noticel.com/entretenimiento/20260905/rosalia-abarroto-el-coliseo-de-puerto-rico-con-su-lux-tour/": {
       "image": {
         "url": "https://cdn.noticel.com/2026/09/05122430/Foto-Concierto-Rosalia-1.jpeg",
@@ -948,6 +957,12 @@
     }
   },
   "videos": {
+    "https://www.instagram.com/reel/Deg3TPrRaYl/": {
+      "title": "Young dancers explain jumpen — Studio Brussel archival excerpt",
+      "channel": "VRT Studio Brussel / Instagram",
+      "embed": "https://www.instagram.com/reel/Deg3TPrRaYl/embed/",
+      "portrait": true
+    },
     "https://www.bilibili.com/video/BV1BK421x7L2/": {
       "title": "Jumpstyle tutorial, part 1",
       "channel": "Morry Jumben / Bilibili",
@@ -1223,6 +1238,9 @@
     "024": [
       "https://www.jumperrecords.com/history"
     ],
+    "025": [
+      "https://www.youtube.com/watch?v=OzDRDtBvGfE&t=6s"
+    ],
     "027": [
       "https://www.jumperrecords.com/history"
     ],
@@ -1445,6 +1463,7 @@
   "highlights": {
     "1991-the-sound-begins-to-take-shape": "010",
     "1993-belgian-labels-and-clubs-build-a-home": "015",
+    "1997-the-archive-traces-an-early-dance-vocabulary-to-skien": "025",
     "1997-jumper-records-names-a-movement": "027",
     "1999-halloween-becomes-a-belgian-hit": "033",
     "2007-berlin-meetings-make-the-multijump-monumental": "071",
