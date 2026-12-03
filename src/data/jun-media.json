@@ -948,6 +948,33 @@
     }
   },
   "videos": {
+    "https://www.bilibili.com/video/BV1BK421x7L2/": {
+      "title": "Jumpstyle tutorial, part 1",
+      "channel": "Morry Jumben / Bilibili",
+      "embed": "https://player.bilibili.com/player.html?bvid=BV1BK421x7L2&cid=1473065387&page=1&autoplay=0",
+      "portrait": true
+    },
+    "https://www.bilibili.com/video/BV1AH4y1W7sE/": {
+      "title": "Jumpstyle tutorial, part 2",
+      "channel": "Morry Jumben / Bilibili",
+      "embed": "https://player.bilibili.com/player.html?bvid=BV1AH4y1W7sE&cid=1478409887&page=1&autoplay=0",
+      "portrait": true
+    },
+    "https://www.bilibili.com/video/BV1tZnReLEnQ/": {
+      "title": "Dance footage from Hardstyle CN in Guangzhou",
+      "channel": "蘇蘇_そそ / Bilibili",
+      "embed": "https://player.bilibili.com/player.html?bvid=BV1tZnReLEnQ&cid=25670911185&page=1&autoplay=0"
+    },
+    "https://www.bilibili.com/video/BV1o6qDYMEMw/": {
+      "title": "Jumpstyle duo in Yunnan",
+      "channel": "w-razor / Bilibili",
+      "embed": "https://player.bilibili.com/player.html?bvid=BV1o6qDYMEMw&cid=27292995168&page=1&autoplay=0"
+    },
+    "https://www.bilibili.com/video/BV1ccMm64ELZ/": {
+      "title": "Jumpstyle competition at Juezhan Jingji",
+      "channel": "Morry Jumben / Bilibili",
+      "embed": "https://player.bilibili.com/player.html?bvid=BV1ccMm64ELZ&cid=40628192541&page=1&autoplay=0"
+    },
     "https://eenvandaag.avrotros.nl/artikelen/jump-31815": {
       "title": "Jump! — EenVandaag, 14 March 2007",
       "channel": "AVROTROS",
