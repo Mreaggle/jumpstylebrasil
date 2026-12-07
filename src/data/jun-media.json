@@ -1,5 +1,32 @@
 {
   "sources": {
+    "https://www.cap-tain.com/agenda/jumpstyle-my-style-0": {
+      "image": {
+        "url": "https://www.cap-tain.com/sites/default/files/styles/agenda_listing/public/agenda/agenda_20230729_jumpstyle.jpg?itok=C8a8lrqx",
+        "caption": "Official flyer for Jumpstyle Is My Style at Complexe Cap’tain on July 29, 2023.",
+        "credit": "Complexe Cap’tain",
+        "width": 692,
+        "height": 960
+      }
+    },
+    "https://music.apple.com/us/song/1736130267": {
+      "image": {
+        "url": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/73/8e/68/738e686a-8f38-b93c-fe3c-6e84c85ad69e/cover_10301278.jpg/400x400bb.jpg",
+        "caption": "Cover of Sky by Papi Jumper.",
+        "credit": "Papi Records / Apple Music",
+        "width": 400,
+        "height": 400
+      }
+    },
+    "https://presse-augsburg.de/modular-festival-ski-aggu-in-augsburg-die-besten-bilder-des-abends/1166054/": {
+      "image": {
+        "url": "https://presse-augsburg.de/wp-content/uploads/2026/05/modular_125.jpg",
+        "caption": "Ski Aggu onstage at Modular Festival in Augsburg.",
+        "credit": "Christoph Bruder / Presse Augsburg",
+        "width": 2000,
+        "height": 1332
+      }
+    },
     "https://vlaanderenvroeger.be/discotheken/cherry-moon.html#o95": {
       "image": {
         "url": "https://wms.ngi.be/orthophotos_1990s/service?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=orthophoto_1995,orthophoto_1997,orthophoto_1998,orthophoto_1999&STYLES=&CRS=EPSG:3857&BBOX=439455.1,6641147.7,440251.6,6641944.1&WIDTH=900&HEIGHT=900&FORMAT=image/png",
