@@ -5,7 +5,7 @@
   "priority_sources": [
     {
       "path": "JumpstyleTimeline/Global/global-timeline.md",
-      "observed_blob_sha": "5b1ad5ff95918f5060b38c03a5fc6635d60471ae"
+      "observed_blob_sha": "d9f84b40410ebe2f2521fd6ef9f7ee0af5f78fe1"
     },
     {
       "path": "JumpstyleTimeline/Brazil/br-timeline.md",
@@ -13,7 +13,7 @@
     },
     {
       "path": "JUNToolkit/KeyFiguresWorldwide/Dance/README.md",
-      "observed_blob_sha": "73214ff84816b2b57e86372d6ce34d8917786309"
+      "observed_blob_sha": "c51abc258cefa455207fdbf2d50984f6a76935a9"
     }
   ],
   "ingestion_warning": "The repository contains templates, placeholder text, # links and incomplete entries. Do not publish placeholders such as '[Event or Contribution 1]' or '[Brief Overview of Contributions]'. Only ingest substantive, traceable material.",
