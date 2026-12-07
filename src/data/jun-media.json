@@ -1,5 +1,15 @@
 {
   "sources": {
+    "https://www.goshort.nl/festivalprogramma/film-block/festival-film?idnr=2026-1713&movieId=50977&programId=2986": {
+      "image": {
+        "url": "https://goshort.filmchief.com/f/files/Still%201%20%2829%29.jpg",
+        "caption": "A still from Oxygen by Vanessa.",
+        "alt": "Jip speaks on the phone behind a rack of clothes in Oxygen.",
+        "credit": "Vanessa Film / Go Short",
+        "width": 2048,
+        "height": 1152
+      }
+    },
     "https://www.cap-tain.com/agenda/jumpstyle-my-style-0": {
       "image": {
         "url": "https://www.cap-tain.com/sites/default/files/styles/agenda_listing/public/agenda/agenda_20230729_jumpstyle.jpg?itok=C8a8lrqx",
@@ -984,6 +994,12 @@
     }
   },
   "videos": {
+    "https://www.instagram.com/reel/DW1AH3lDQ3z/": {
+      "title": "Infinity dances in a promotional reel for Oxygen",
+      "channel": "Vanessa Film / Instagram",
+      "embed": "https://www.instagram.com/reel/DW1AH3lDQ3z/embed/",
+      "portrait": true
+    },
     "https://www.instagram.com/reel/Deg3TPrRaYl/": {
       "title": "Young dancers explain jumpen — Studio Brussel archival excerpt",
       "channel": "VRT Studio Brussel / Instagram",
