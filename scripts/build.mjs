@@ -362,7 +362,7 @@ function renderGoogleTag() {
 function renderCredit(language) {
   const label = language === "en" ? "Developed &amp; Powered-By" : "Desenvolvido e sustentado por";
   const handle = "@Mreaggle";
-  return `<div class="site-credit"><p>${label} <a href="https://instagram.com/mreaggle" target="_blank" rel="noopener noreferrer">${handle}</a></p></div>`;
+  return `<div class="site-credit"><p>${label} <a href="https://mreaggle.com/en" target="_blank" rel="noopener noreferrer">${handle}</a></p></div>`;
 }
 
 function renderHero(page) {

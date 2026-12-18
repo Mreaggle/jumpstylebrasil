@@ -23,7 +23,7 @@ for (const page of siteData.pages) {
   if (html.includes("Texto original preservado") || html.includes("Registro original")) errors.push(`Texto de bastidor exposto: ${page.route}`);
   const expectedCredit = page.route.startsWith("/JUN/") ? "Developed &amp; Powered-By" : "Desenvolvido e sustentado por";
   const expectedHandle = "@Mreaggle";
-  if (!html.includes(expectedCredit) || !html.includes(`>${expectedHandle}</a>`) || !html.includes('href="https://instagram.com/mreaggle"')) errors.push(`Credito de desenvolvimento ausente ou incorreto: ${page.route}`);
+  if (!html.includes(expectedCredit) || !html.includes(`>${expectedHandle}</a>`) || !html.includes('href="https://mreaggle.com/en"')) errors.push(`Credito de desenvolvimento ausente ou incorreto: ${page.route}`);
   if (html.indexOf('class="site-credit"') < html.lastIndexOf("</footer>")) errors.push(`Credito deve ficar abaixo do rodape: ${page.route}`);
 }
 
@@ -270,7 +270,7 @@ if (stl && stl.includes('href="/STL/assets/site.css"')) errors.push("STL ainda r
 if (stl && !stl.includes("G-930BMPYP28")) errors.push("Google tag ausente na STL montada");
 if (stl && !stl.includes("97 dated records in 14 chapters")) errors.push("STL montada ainda nao usa registros datados individualmente");
 if (!fs.existsSync("dist/STL/assets/site.css") || !fs.existsSync("dist/STL/assets/shuffle_logo.png")) errors.push("Assets publicos da STL ausentes");
-if (!fs.existsSync("dist/STL/assets/credit.css") || !stl.includes("Developed &amp; Powered-By") || !stl.includes(">@Mreaggle</a>") || !stl.includes('href="https://instagram.com/mreaggle"')) errors.push("Credito de desenvolvimento em ingles ausente da STL");
+if (!fs.existsSync("dist/STL/assets/credit.css") || !stl.includes("Developed &amp; Powered-By") || !stl.includes(">@Mreaggle</a>") || !stl.includes('href="https://mreaggle.com/en"')) errors.push("Credito de desenvolvimento em ingles ausente da STL");
 if (stl.indexOf('class="site-credit"') < stl.lastIndexOf("</footer>")) errors.push("Credito da STL deve ficar abaixo do rodape existente");
 if (!fs.existsSync("dist/STL/assets/source/shuffle-timeline-8k.jpg")) errors.push("Arte visual canonica da STL ausente");
 
